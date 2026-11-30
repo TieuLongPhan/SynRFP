@@ -36,3 +36,42 @@ The run used 20 CPU workers on the AMD Ryzen Threadripper 7970X 32-Cores for
 3.12 fit wall-clock hours. Model files are
 retained locally. Package versions, row bindings and code hashes are in the
 completion manifest.
+
+## Part D. Paired single-test comparisons
+
+The archived predictions reproduce the released task scores for all 105
+models on the original ordered test rows. The analyses use the fixed FREA
+expert test (751 reactions, training seeds 0–4), the native reagent test
+(14,215 reactions, seeds 42–46) and the native condition test (65,946
+reactions, seeds 42–46). The two SynRFP configurations are compared with
+each of the five other fingerprints. Higher deltas favour SynRFP. The
+runner uses saved predictions and performs no model fits.
+
+Feasibility uses paired DeLong tests for AUROC and exact two-sided McNemar
+tests for correctness at each model's archived calibration threshold. The
+selected-model thresholds come from the native decision receipts because
+the scalar release carries over the default thresholds in those rows.
+The five seeds reuse the same expert reactions. Median seed p-values are
+descriptive summaries.
+
+Reagent and condition tests resample reactions jointly across models with
+2,000 replacement draws (seed 0). Micro-F1 includes reference components
+outside the fitted vocabulary as false negatives. The table gives the
+observed micro-F1 difference, the mean of the bootstrap differences and
+the unadjusted 95% percentile interval. The two-sided bootstrap p-value
+counts centred draws at least as extreme as the observed difference and
+adds one to both the count and the number of draws. Holm correction
+covers the seed-level tests within each task (100 feasibility, 50 reagent
+and 50 condition). With 2,000 draws, the smallest raw bootstrap p-value
+is 1/2,001. The table retains that resolution.
+
+At Holm-adjusted p < 0.05, SynRFP has higher AUROC in 41 of 50 expert
+comparisons and higher thresholded accuracy in 30 of 50. It has higher
+micro-F1 in 44 of 50 reagent comparisons and all 50 condition comparisons.
+The other six reagent comparisons favour the baseline and also meet the
+adjusted threshold. The counts describe comparisons on the fixed test
+sets, with repeated seeds and shared reactions.
+
+See `paired_tests_single_test.csv` for seed-level results and 20
+feasibility median summaries. `PAIRED_TESTS_COMPLETE.json` records the
+request commit, input and output hashes, runtime and package versions.
