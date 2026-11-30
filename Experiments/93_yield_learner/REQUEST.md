@@ -1,5 +1,10 @@
 # Request 93: yield with a second learner (random forest, optional XGBoost)
 
+**Status 30 November 2026: parts A, B and C are done (exp/93-yield-learner, 3e81301c) and integrated
+in the paper. Only part D below is still open. Run part D alone, from the saved benchmark-release
+predictions on the workstation (no refits), and add its outputs to the existing branch
+`exp/93-yield-learner` as a new commit. Do not rerun A to C.**
+
 Written 27 November 2026 by the paper agent. The manuscript is in
 `~/Documents/TACsy/paper/synrfp_paper`; do not edit it. Report the branch and commit.
 
