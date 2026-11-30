@@ -1,0 +1,74 @@
+{
+ "rule": "classification: mixed-label share >= 1% predicts D+U > D in mean MLP MCC over 18 matched configurations; regression: resolved variance share >= 1% predicts lower mean RMSE with D+U",
+ "threshold": 0.01,
+ "predictions": [
+  {
+   "endpoint": "synepd_reaction_name",
+   "task": "classification",
+   "rows_tokenized": 1027,
+   "rows_total": 1027,
+   "mixed_label_share": 0.0,
+   "ceiling_gain_pp": 0.0,
+   "prediction": "no gain",
+   "prediction_secondary": "no gain"
+  },
+  {
+   "endpoint": "ehreact_activity",
+   "task": "classification",
+   "rows_tokenized": 1943,
+   "rows_total": 1943,
+   "mixed_label_share": 0.31960885229027275,
+   "ceiling_gain_pp": 0.7205352547606791,
+   "prediction": "gain",
+   "prediction_secondary": "gain"
+  },
+  {
+   "endpoint": "ehreact_system",
+   "task": "classification",
+   "rows_tokenized": 1943,
+   "rows_total": 1943,
+   "mixed_label_share": 0.0,
+   "ceiling_gain_pp": 0.0,
+   "prediction": "no gain",
+   "prediction_secondary": "no gain"
+  },
+  {
+   "endpoint": "hitea_reaction_class",
+   "task": "classification",
+   "rows_tokenized": 290,
+   "rows_total": 290,
+   "mixed_label_share": 0.013793103448275862,
+   "ceiling_gain_pp": 0.0,
+   "prediction": "gain",
+   "prediction_secondary": "no gain"
+  },
+  {
+   "endpoint": "rad6re_enthalpy",
+   "task": "regression",
+   "rows_tokenized": 9124,
+   "rows_total": 10000,
+   "resolved_share": 1.6469943616070692e-05,
+   "repeated_share": 0.019180184129767647,
+   "prediction": "no gain"
+  },
+  {
+   "endpoint": "hitea_yield",
+   "task": "regression",
+   "rows_tokenized": 10000,
+   "rows_total": 10000,
+   "resolved_share": 0.0003123593836911944,
+   "repeated_share": 0.6379,
+   "prediction": "no gain"
+  },
+  {
+   "endpoint": "phosphatase_conversion",
+   "task": "regression",
+   "rows_tokenized": 10000,
+   "rows_total": 10000,
+   "resolved_share": 0.17748107225165213,
+   "repeated_share": 0.661,
+   "prediction": "gain"
+  }
+ ],
+ "secondary_rule": "classification only: majority-label ceiling gain from D to D+U of at least 0.1 percentage points predicts D+U > D (benchmark: gainers 0.11 to 1.45, others at most 0.09, SI S3.4)"
+}

@@ -1,0 +1,48 @@
+[
+ {
+  "endpoint": "synepd_reaction_name",
+  "task": "classification",
+  "rows": 1027,
+  "groups": 645,
+  "classes": 24
+ },
+ {
+  "endpoint": "ehreact_activity",
+  "task": "classification",
+  "rows": 1943,
+  "groups": 186,
+  "classes": 2
+ },
+ {
+  "endpoint": "ehreact_system",
+  "task": "classification",
+  "rows": 1943,
+  "groups": 186,
+  "classes": 9
+ },
+ {
+  "endpoint": "hitea_reaction_class",
+  "task": "classification",
+  "rows": 290,
+  "groups": 178,
+  "classes": 8
+ },
+ {
+  "endpoint": "rad6re_enthalpy",
+  "task": "regression",
+  "rows": 10000,
+  "groups": 3063
+ },
+ {
+  "endpoint": "hitea_yield",
+  "task": "regression",
+  "rows": 10000,
+  "groups": 214
+ },
+ {
+  "endpoint": "phosphatase_conversion",
+  "task": "regression",
+  "rows": 10000,
+  "groups": 89
+ }
+]
