@@ -100,7 +100,7 @@ def signed_rank(summary):
     for endpoint, differences in pairs.items():
         if len(differences) != len(CONFIGS):
             raise ValueError(f"Incomplete configuration means for {endpoint}")
-        nonzero = sum(x != 0 for x in differences)
+        nonzero = sum(1 for value in differences if value != 0)
         statistic, p_value = 0.0, 1.0
         if nonzero:
             test = wilcoxon(differences, alternative="two-sided", zero_method="wilcox", method="auto")
