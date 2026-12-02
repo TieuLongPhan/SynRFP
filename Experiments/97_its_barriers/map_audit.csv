@@ -1,0 +1,10 @@
+dataset,rows,complete_map,complete_map_share,raw_complete_map,folded_h_complete_map,raw_explicit_h_rows,normalized_explicit_h_rows,no_changed_atom,d_replay_mismatches,du_replay_mismatches,map_provenance,mapped_parse_failure,raw_mapped_parse_failure,unmapped_atoms,raw_unmapped_atoms,duplicate_map_numbers,raw_duplicate_map_numbers,unequal_map_sets,raw_unequal_map_sets,element_mismatch,raw_element_mismatch,mapped_graph_refusal,raw_mapped_graph_refusal
+snar,503,0,0.0,0,0,0,0,0,0,0,archived_study40_RXNMapper_v2,0,0,503,503,0,0,0,0,0,0,0,0
+e2,1264,1264,1.0,1264,703,1264,561,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+sn2,2361,2361,1.0,2361,1770,2361,591,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+e2sn2,3625,3625,1.0,3625,2473,3625,1152,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+cyclo,5269,5269,1.0,5269,5269,0,0,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+gdb7,11926,11926,1.0,11926,9945,11916,2131,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+b97xd3,16365,16365,1.0,16365,13439,16348,3158,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+rdb7,23852,23852,1.0,23852,19890,23832,4262,0,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
+rgd1,353984,353984,1.0,353984,280690,353952,115564,516,0,0,author_atom_map,0,0,0,0,0,0,0,0,0,0,0,0
