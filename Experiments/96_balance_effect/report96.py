@@ -30,6 +30,16 @@ def load_results(root, encoding):
     recalls = defaultdict(lambda: np.zeros(2, dtype=np.int64))
     digests, completions, packages = {}, {}, {}
     selector_cache = {}
+    archive_receipt_path = root / "KNN_ARCHIVE_REUSE.json"
+    archive_receipt = read(archive_receipt_path) if archive_receipt_path.exists() else None
+    archived_sources = {}
+    if archive_receipt is not None:
+        inventory = {tuple(entry["job"]): {k: v for k, v in entry.items() if k != "job"}
+                     for entry in archive_receipt["verified_archive_sources"]}
+        archived_sources = {tuple(job): inventory[tuple(job)] for job in archive_receipt["imported_jobs"]}
+        check(len(inventory) == archive_receipt["eligible"] == 100 and
+              len(archived_sources) == archive_receipt["imported"], "Incomplete archive reuse inventory")
+    verified_archives = set()
     for dataset in ARMS:
         receipt = encoding["datasets"][dataset]
         path = checked(root / f"selectors_{dataset}.npz", receipt["selector_sha256"])
@@ -59,6 +69,14 @@ def load_results(root, encoding):
                 check(receipt["job"] == list(key) and receipt["plan_sha256"] == binding
                       and receipt["learner"] == learner and receipt["configuration"] == CONFIG,
                       f"Wrong fit identity {path}")
+                archived = learner == "knn" and key in archived_sources
+                origin = receipt.get("origin", "fresh_fit_or_search")
+                if archived:
+                    check(origin == "archived_study65_knn" and
+                          receipt["archived"] == archived_sources[key], f"Wrong archive reuse provenance {path}")
+                    verified_archives.add(key)
+                else:
+                    check(origin == "fresh_fit_or_search", f"Unexpected archive reuse {path}")
                 archive = checked(path.with_name("predictions.npz"), receipt["predictions_sha256"])
                 if learner == "mlp":
                     weight = folder / "request94_mlp/fits" / f"{dataset}__{arm}" / CONFIG / mode / f"r{repeat}_f{fold}/best.pt"
@@ -80,7 +98,7 @@ def load_results(root, encoding):
                         learner=learner, repeat=repeat, fold=fold, scope=scope, **scores,
                         n_train=receipt["n_train"], n_validation=receipt["n_validation"],
                         n_test_refused=receipt["n_test_refused"] if scope == "full" else None,
-                        seconds=receipt["seconds"]))
+                        seconds=receipt["seconds"], origin=origin))
                 # All repetitions are tested once and contribute the same
                 # class-specific denominators for a given dataset.
                 class_counts = np.bincount(actual, minlength=int(target.max()) + 1)
@@ -94,7 +112,12 @@ def load_results(root, encoding):
                     scores[repeat, rows] = pred
         digests[learner] = running_hash.hexdigest()
     check(len(cells) == 1600 and all((x >= 0).all() for x in oof.values()), "Incomplete evaluated grid")
-    return pd.DataFrame(cells), oof, recalls, selector_cache, completions, digests, packages
+    check(verified_archives == set(archived_sources), "Archive reuse grid is incomplete")
+    reuse = None
+    if archive_receipt is not None:
+        reuse = {key: archive_receipt[key] for key in ("eligible", "replayed_current", "imported")}
+        reuse["receipt_sha256"] = sha(archive_receipt_path)
+    return pd.DataFrame(cells), oof, recalls, selector_cache, completions, digests, packages, reuse
 
 
 def contrasts(cells):
@@ -228,7 +251,7 @@ def subset_diagnostics(frames):
     return details
 
 
-def write_note(path, encoding, differences, scope_info, n_examples, completions):
+def write_note(path, encoding, differences, scope_info, n_examples, completions, reuse):
     lines = [
         "# Request 96 balance-effect analysis", "",
         "The primary WL-r2 parity grid covers 800 cells across the two learners. Both",
@@ -286,6 +309,14 @@ def write_note(path, encoding, differences, scope_info, n_examples, completions)
         f"Encoding took {encoding['wall_seconds']:.1f} seconds. MLP and kNN wall times were "
         f"{completions['mlp']['wall_seconds']:.1f} and {completions['knn']['wall_seconds']:.1f} seconds.",
         "The release covers the primary WL-r2 parity protocol."])
+    if reuse is not None:
+        lines.extend(["", f"{reuse['imported']} unbalanced kNN cells reuse Study 65 predictions.",
+            "The verifier matched fingerprint bytes, refusal masks, held-out rows, split",
+            f"hashes and published MCC for {reuse['eligible']} archive cells. It also matched",
+            f"every prediction in {reuse['replayed_current']} overlap cells computed in this run.",
+            "The balanced release used different folds. The historical MLP selected its",
+            "checkpoint by validation accuracy. All MLP cells were fitted with Request 94's",
+            "validation-loss selection and the common unbalanced partitions."])
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -303,7 +334,7 @@ def main():
     for name, digest in encoding["input_sha256"].items():
         checked(HERE / "inputs" / name, digest)
     frames = {dataset: pd.read_parquet(HERE / "inputs" / f"{dataset}.parquet") for dataset in ARMS}
-    cells, oof, recall, selectors, completion, result_digest, packages = load_results(args.root, encoding)
+    cells, oof, recall, selectors, completion, result_digest, packages, reuse = load_results(args.root, encoding)
     summary, differences = contrasts(cells)
     recall_table, class_source = class_recalls(recall)
     example_table, n_examples = examples(args.root, encoding, frames, oof, selectors["schneider"])
@@ -313,12 +344,14 @@ def main():
     for file, table in tables.items():
         table.to_csv(out / file, index=False)
     scope_info = subset_diagnostics(frames)
-    write_note(out / "note.md", encoding, differences, scope_info, n_examples, completion)
+    write_note(out / "note.md", encoding, differences, scope_info, n_examples, completion, reuse)
     manifest = dict(schema="synrfp-request96-balance-effect-v1", request_commit=REQUEST,
         inputs_sha256=encoding["input_sha256"], encoding_sha256=sha(encoding_path), encoding=encoding,
         scope_diagnostics=scope_info, n_qualifying_examples=n_examples, class_names_source=class_source,
         packages=packages, platform=platform.platform(), fit_completion=completion, fit_results_digests=result_digest,
-        code_sha256={name: sha(HERE / name) for name in ("REQUEST.md", "prepare.py", "encode96.py", "fit96.py", "report96.py")},
+        knn_archive_reuse=reuse,
+        code_sha256={name: sha(HERE / name) for name in
+                     ("REQUEST.md", "prepare.py", "encode96.py", "fit96.py", "report96.py", "reuse_knn.py")},
         outputs_sha256={name: sha(out / name) for name in OUTPUTS})
     write_json(out / "COMPLETE.json", manifest)
     print(summary[summary.row_type == "prediction_contrast"].to_string(index=False), flush=True)
