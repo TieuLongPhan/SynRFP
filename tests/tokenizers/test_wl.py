@@ -3,13 +3,13 @@
 import unittest
 from collections import Counter
 from synrfp.tokenizers.wl import WLTokenizer
-from synrfp.graph.graph_data import GraphData
+from synrfp.graph.molecule import Molecule
 
 
 class TestWLTokenizer(unittest.TestCase):
     def setUp(self):
         # triangle graph 0-1-2-0
-        self.G = GraphData.from_dicts(
+        self.G = Molecule.from_dicts(
             {0: {}, 1: {}, 2: {}},
             {(0, 1): {"order": 1}, (1, 2): {"order": 1}, (0, 2): {"order": 1}},
         )
