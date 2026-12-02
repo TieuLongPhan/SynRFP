@@ -4,7 +4,7 @@ import fcntl
 from hashlib import sha256
 import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import mkdtemp
 from time import monotonic
 
 import numpy as np
@@ -79,35 +79,35 @@ def run_fit(root, name, arm, part, profile, bits, native, binding):
                 "y_val": ((y[valid] - mean) / scale).astype(np.float32)}, dense(matrix, test)
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix="native-fit-", dir=path.parent) as folder:
-        temp = Path(folder)
-        ticket = dict(dataset=name, split=part["source_split"], fingerprint=arm, plan_sha256=binding,
-            params=profile["params"], inputs=dict(encoding_sha256=profile["encoding_sha256"],
-                selector_sha256=part["selector_sha256"]))
-        write(temp/"job.json", ticket)
-        np.savez(temp/"preprocessing.npz", target_mean=np.float64(mean), target_scale=np.float64(scale))
-        scope["inputs"] = inputs
-        try:
-            scope["train"](temp)
-        finally:
-            del scope["inputs"]
-        status = read(temp/"training.json")
-        require(status["worker_sha256"] == original and status["physical_gpu"] == 0 and
-                status["job_sha256"] == digest(temp/"job.json"), "Native CUDA provenance mismatch")
-        for file, checksum in status["artifacts"].items():
-            require(digest(temp/file) == checksum, "Changed native prediction or checkpoint")
-        prediction = np.load(temp/"predictions.npy", allow_pickle=False)
-        usable = bits["flags"][test, 1] == 0
-        scores = {"full": score(y[test], prediction)}
-        if usable.sum() >= 2:
-            scores["complete_map"] = score(y[test][usable], prediction[usable])
-        files = ("best_model.pt", "predictions.npy", "training.json", "job.json", "preprocessing.npz")
-        for file in files:
-            (temp/file).replace(path.with_name(file))
-        write(path, identity | dict(metrics=scores, n_train=len(train), n_validation=len(valid),
-            n_test=len(test), n_test_complete_map=int(usable.sum()), epochs=status["epochs"],
-            selected_epoch=status["selected_epoch"], seconds=monotonic()-start,
-            artifacts_sha256={file: digest(path.with_name(file)) for file in files}))
+    temp = Path(mkdtemp(prefix="native-fit-", dir=path.parent))
+    ticket = dict(dataset=name, split=part["source_split"], fingerprint=arm, plan_sha256=binding,
+        params=profile["params"], inputs=dict(encoding_sha256=profile["encoding_sha256"],
+            selector_sha256=part["selector_sha256"]))
+    write(temp/"job.json", ticket)
+    np.savez(temp/"preprocessing.npz", target_mean=np.float64(mean), target_scale=np.float64(scale))
+    scope["inputs"] = inputs
+    try:
+        scope["train"](temp)
+    finally:
+        del scope["inputs"]
+    status = read(temp/"training.json")
+    require(status["worker_sha256"] == original and status["physical_gpu"] == 0 and
+            status["job_sha256"] == digest(temp/"job.json"), "Native CUDA provenance mismatch")
+    for file, checksum in status["artifacts"].items():
+        require(digest(temp/file) == checksum, "Changed native prediction or checkpoint")
+    prediction = np.load(temp/"predictions.npy", allow_pickle=False)
+    usable = bits["flags"][test, 1] == 0
+    scores = {"full": score(y[test], prediction)}
+    if usable.sum() >= 2:
+        scores["complete_map"] = score(y[test][usable], prediction[usable])
+    files = ("best_model.pt", "predictions.npy", "training.json", "job.json", "preprocessing.npz")
+    for file in files:
+        (temp/file).replace(path.with_name(file))
+    write(path, identity | dict(metrics=scores, n_train=len(train), n_validation=len(valid),
+        n_test=len(test), n_test_complete_map=int(usable.sum()), epochs=status["epochs"],
+        selected_epoch=status["selected_epoch"], seconds=monotonic()-start,
+        artifacts_sha256={file: digest(path.with_name(file)) for file in files}))
+    temp.rmdir()
 
 
 def lane(root, plan, name, workers, binding):
