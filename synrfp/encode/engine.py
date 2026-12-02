@@ -73,7 +73,7 @@ class SynRFP:
             >>> fp = SynRFP(tokenizer=WLTokenizer(), radius=2, sketch=ParityFold(1024))
             >>> res = fp.fingerprint(reactant_G, product_G)
 
-        :returns: Example usage string.
+        :return: Example usage string.
         :rtype: str
         """
         return (
@@ -187,7 +187,7 @@ class SynRFP:
         :type node_attrs: Sequence[str] | None
         :param edge_attrs: Optional edge attribute names for tokenizer.
         :type edge_attrs: Sequence[str] | None
-        :returns: A :class:`SynRFPResult` with tokens, support and sketch.
+        :return: A :class:`SynRFPResult` with tokens, support and sketch.
         :rtype: SynRFPResult
         :raises TypeError: If inputs are not :class:`Molecule` instances.
         :raises ValueError: If ``mode`` is invalid.
@@ -199,7 +199,25 @@ class SynRFP:
         # 1) Tokenize both sides
         tokens_R: Counter = self.tokenizer.tokens_graph(reactant, self.radius)
         tokens_P: Counter = self.tokenizer.tokens_graph(product, self.radius)
+        return self.fingerprint_from_tokens(tokens_R, tokens_P, mode=mode)
 
+    def fingerprint_from_tokens(
+        self, tokens_R: Counter, tokens_P: Counter, *, mode: str = "delta"
+    ) -> SynRFPResult:
+        """
+        Combine and sketch precomputed token counts (stages 2 and 3).
+
+        Useful when one tokenization is reused for several sketch settings.
+
+        :param tokens_R: Reactant-side token counts.
+        :type tokens_R: Counter
+        :param tokens_P: Product-side token counts.
+        :type tokens_P: Counter
+        :param mode: ``'delta'`` or ``'union'``.
+        :type mode: str
+        :return: A :class:`SynRFPResult`.
+        :rtype: SynRFPResult
+        """
         # 2) compute delta / union
         delta, support = self._compute_delta_union(tokens_R, tokens_P, mode)
 
