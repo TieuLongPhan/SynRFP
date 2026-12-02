@@ -33,6 +33,12 @@ def collect(root, plan):
         require(close["plan_sha256"] == plan_hash, f"Different fit closure {lane}")
         jobs[lane] = close
     require(sum(x["completed"] for x in jobs.values()) == plan["new_fits"], "Incomplete model lanes")
+    modes = {job.get("backend", "torch_cpu") for job in jobs.values()}
+    require(modes in ({"torch_cpu"}, {"torch_cuda"}), "Mixed backend lane receipts")
+    backend = modes.pop()
+    cuda = backend == "torch_cuda"
+    fit_root = root / "cuda" if cuda else root
+    driver = HERE / ("fit97_cuda.py" if cuda else "fit97.py")
     rows, witness_data, fit_files = [], {}, sha256()
     reused_count = trained_count = 0
     for dataset, profile in plan["profiles"].items():
@@ -53,9 +59,10 @@ def collect(root, plan):
                     reused_count += 1
                     origin = "archived_score_replayed"
                 else:
-                    path = result_path(root, dataset, arm, part)
+                    path = result_path(fit_root, dataset, arm, part)
                     result = read(path)
-                    require(result["plan_sha256"] == plan_hash and result["driver_sha256"] == digest(HERE / "fit97.py")
+                    require(result["plan_sha256"] == plan_hash and result["driver_sha256"] == digest(driver)
+                            and (not cuda or result["backend"] == "torch_cuda" and result["physical_gpu"] == 0)
                             and result["selector_sha256"] == part["selector_sha256"] and result["arm"] == arm
                             and result["dataset"] == dataset and all(result[k] == part[k] for k in ("protocol", "repeat", "fold")),
                             f"New result identity differs {path}")
@@ -65,7 +72,7 @@ def collect(root, plan):
                     pred = np.load(path.with_name("predictions.npy"), allow_pickle=False)
                     reference = result["metrics"]["full"]
                     trained_count += 1
-                    origin = "new_cpu_fit"
+                    origin = "new_cuda_fit" if cuda else "new_cpu_fit"
                 for scope, mask in masks.items():
                     if mask.sum() < 2:
                         continue
@@ -103,7 +110,7 @@ def summarize(cells):
             summaries = group[list(METRICS)] if proto == "reactant_grouped" else group.groupby("repeat")[list(METRICS)].mean()
             item = dict(dataset=dataset, arm=arm, protocol=proto, scope=scope, units=group.units.iloc[0],
                         partitions=len(group), test_occurrences=int(group.n_test.sum()),
-                        new_fits=int((group.origin == "new_cpu_fit").sum()))
+                        new_fits=int(group.origin.isin(("new_cpu_fit", "new_cuda_fit")).sum()))
             for key in METRICS:
                 values = summaries[key].to_list()
                 item[f"{key}_mean"] = mean(values)
@@ -164,16 +171,18 @@ def example_rows(witness_data, signature):
     return pd.DataFrame(rows, columns=columns)
 
 
-def note(path, plan, encoding, verdicts):
+def note(path, plan, encoding, verdicts, timings):
     p3 = [r for r in verdicts if r["prediction"] == "P3"]
     wins = sum(r["verdict"] == "held" for r in p3)
+    cuda = timings["rgd1"].get("backend") == "torch_cuda"
+    backend = "native CUDA barrier trainer on GPU 0" if cuda else "same barrier MLP on CPU"
     lines = ["# Request 97 mapped ITS and pooled context for barriers", "",
         f"The study ran {plan['new_fits']:,} new MLP fits and replayed {plan['baseline_scores_reused']:,} archived baseline fits.",
         "All arms use matched saved train, validation and test rows. The grouped folds",
         "are primary. The secondary five random repeats use five folds apiece.",
-        "The new arms use the barrier MLP on CPU, with train-only target scaling and",
+        f"The new arms use the {backend}, with train-only target scaling and",
         "unscaled bits. The retained D and D+U fits use the workstation benchmark's",
-        "original backend. A failed archive replay triggers a CPU refit. Such rows carry",
+        "original backend. A failed archive replay triggers a fresh fit. Such rows carry",
         "the published and refit RMSE in the score table.", "",
         "The joint graph superimposes the two molecular graphs by their source atom",
         "maps. This implementation uses SynKit to parse the molecular sides and",
@@ -233,11 +242,11 @@ def main():
     examples = example_rows(witnesses, signature)
     for name, table in (("cells", cells), ("summary", summary), ("examples", examples)):
         table.to_csv(out / f"{name}.csv", index=False)
-    note(out / "note.md", p, encoding, verdicts)
+    note(out / "note.md", p, encoding, verdicts, timings)
     manifest = dict(schema="synrfp-request97-its-barriers-v1", request_commit=REQUEST,
         inputs_sha256=signature["input_sha256"], archive_sha256=p["source_sha256"],
         encoding_plan_sha256=encoding["plan_sha256"], fit_plan_sha256=digest(work / "FIT_PLAN.json"),
-        code_sha256={name: digest(HERE / name) for name in ("REQUEST.md", "encode97.py", "plan97.py", "fit97.py", "report97.py")},
+        code_sha256={name: digest(HERE / name) for name in ("REQUEST.md", "encode97.py", "plan97.py", "fit97.py", "fit97_cuda.py", "report97.py")},
         n_new_fits=p["new_fits"], replayed_benchmark_scores=p["baseline_scores_reused"],
         fit_results_digest=results_hash, encoding_wall_seconds=encoding["wall_seconds"],
         fit_lanes=timings, package_versions=signature["package_versions"], platform=platform.platform(),
