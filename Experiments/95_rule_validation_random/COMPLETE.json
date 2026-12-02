@@ -1,0 +1,310 @@
+{
+  "schema": "synrfp-request95-rule-validation-random-v1",
+  "request_commit": "b1f5873e5c38566a605e60885de4dfa1ee02eab4",
+  "parent_result_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c",
+  "frozen_prediction_commit": "753ef5b619764f4a508f5b8135ecc16d2bebad47",
+  "post_hoc": true,
+  "wilcoxon": {
+    "alternative": "two-sided",
+    "zero_method": "wilcox",
+    "method": "auto",
+    "by_endpoint": {
+      "synepd_reaction_name": {
+        "statistic": 61.0,
+        "p_value": 0.30379486083984375,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 18
+      },
+      "ehreact_activity": {
+        "statistic": 56.0,
+        "p_value": 0.2121429443359375,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 18
+      },
+      "ehreact_system": {
+        "statistic": 0.0,
+        "p_value": 0.06788915486182899,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 4
+      },
+      "hitea_reaction_class": {
+        "statistic": 29.0,
+        "p_value": 0.01203155517578125,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 18
+      },
+      "rad6re_enthalpy": {
+        "statistic": 0.0,
+        "p_value": 7.62939453125e-06,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 18
+      },
+      "hitea_yield": {
+        "statistic": 72.0,
+        "p_value": 0.5798416137695312,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 18
+      },
+      "phosphatase_conversion": {
+        "statistic": 21.0,
+        "p_value": 0.00336456298828125,
+        "configuration_pairs": 18,
+        "nonzero_pairs": 18
+      }
+    }
+  },
+  "encoder_base_commit": "55181ba9058380404144dc70ea5743f53962e3a0",
+  "phase": "primary",
+  "frozen_prediction_replay": {
+    "method": "WL radius 2 with full signed and pooled tuple equality",
+    "predictions_sha256": "7e653a9d4b6326716ab5ebeb0965bd2ea8e3dc2139efc14d74c603362fbec0c5",
+    "driver_sha256": "b0935584af5ce7df8edac24b8206ed0aa6ad4f94f3aee87fca1e29623be838f5",
+    "endpoints": [
+      {
+        "endpoint": "synepd_reaction_name",
+        "rows_tokenized": 1027,
+        "rows_total": 1027,
+        "mixed_label_share": 0.0,
+        "ceiling_gain_pp": 0.0,
+        "prediction": "no gain",
+        "prediction_secondary": "no gain"
+      },
+      {
+        "endpoint": "ehreact_activity",
+        "rows_tokenized": 1943,
+        "rows_total": 1943,
+        "mixed_label_share": 0.31960885229027275,
+        "ceiling_gain_pp": 0.7205352547606791,
+        "prediction": "gain",
+        "prediction_secondary": "gain"
+      },
+      {
+        "endpoint": "ehreact_system",
+        "rows_tokenized": 1943,
+        "rows_total": 1943,
+        "mixed_label_share": 0.0,
+        "ceiling_gain_pp": 0.0,
+        "prediction": "no gain",
+        "prediction_secondary": "no gain"
+      },
+      {
+        "endpoint": "hitea_reaction_class",
+        "rows_tokenized": 290,
+        "rows_total": 290,
+        "mixed_label_share": 0.013793103448275862,
+        "ceiling_gain_pp": 0.0,
+        "prediction": "gain",
+        "prediction_secondary": "no gain"
+      },
+      {
+        "endpoint": "rad6re_enthalpy",
+        "rows_tokenized": 9124,
+        "rows_total": 10000,
+        "resolved_share": 1.6469943616070692e-05,
+        "repeated_share": 0.019180184129767647,
+        "prediction": "no gain"
+      },
+      {
+        "endpoint": "hitea_yield",
+        "rows_tokenized": 10000,
+        "rows_total": 10000,
+        "resolved_share": 0.0003123593836911944,
+        "repeated_share": 0.6379,
+        "prediction": "no gain"
+      },
+      {
+        "endpoint": "phosphatase_conversion",
+        "rows_tokenized": 10000,
+        "rows_total": 10000,
+        "resolved_share": 0.17748107225165213,
+        "repeated_share": 0.661,
+        "prediction": "gain"
+      }
+    ]
+  },
+  "frozen_prediction_replay_sha256": "69a14233a0789a7f61a0bbb583c65edb5c4b87911a5e40eb4a7f0f42088b7d9b",
+  "input_sha256": {
+    "endpoints.json": "6347728e7ba7e331565b3e6445d38133d0ac3000e1b519ca67ab5e7e72697f11",
+    "predictions.json": "7e653a9d4b6326716ab5ebeb0965bd2ea8e3dc2139efc14d74c603362fbec0c5",
+    "synepd_reaction_name.parquet": "7febeb2f78539921718afd79484c62d4e3a734439854c9ce679f11cbb03c278b",
+    "ehreact_activity.parquet": "ff204ddb6ca1fcb17839f5fb3eceb1dd849ae0db00a4966aa4c3a15747922da8",
+    "ehreact_system.parquet": "fcce9ee533fb73362d4998b2050d7a180d180d735d0d4c7f17d21ac8906d3c4d",
+    "hitea_reaction_class.parquet": "0152a03f0692e5b2a89cdd91bfcb5262edc48c9a13ebdc65c1a4ed252d7938cf",
+    "rad6re_enthalpy.parquet": "8fef4ec8afee12bca2e55744f54805d3c90aa4b32e09885b36d9e4bee4e69c65",
+    "hitea_yield.parquet": "c22345e21ec776d0e057caac5f78b1c91d6ed7d65cc510b020bc3727f7a6a042",
+    "phosphatase_conversion.parquet": "034f747607dcd6d4c2dc43169a2da566768d4f9c35bc383d7ff2414645854160"
+  },
+  "code_sha256": {
+    "95_rule_validation_random/REQUEST.md": "5f6070140c12f76c70ad7a291e4abf1ec37792b14e90ad9a7bd1ca37fc9c8120",
+    "95_rule_validation_random/fit.py": "694a7d474eb27aeb391455ab8fc214268a7eb6adb3512f86ade3157fc9c3c347",
+    "95_rule_validation_random/report.py": "437a0af7c2cec47091e0572514943a8d096de34e61140dc0f3d87e1aab688b3a",
+    "94_rule_validation/encode.py": "ba66e8932bb3ab56090906f987e6a2208549c4060e26a339a39c7a622d42a933",
+    "94_rule_validation/predict.py": "b0935584af5ce7df8edac24b8206ed0aa6ad4f94f3aee87fca1e29623be838f5"
+  },
+  "fit_plan_sha256": "13d56d4ea09a35e34acd35f7da157f57a8c159bb84512350d9bfa6f58d3d9003",
+  "fit_receipts_digest": "ebd41f93558122723cd500fd6522f8bbf7194b4f9c0a1bc1d1bb2b85b8b3d108",
+  "fit_completion": {
+    "plan_sha256": "13d56d4ea09a35e34acd35f7da157f57a8c159bb84512350d9bfa6f58d3d9003",
+    "jobs": 1260,
+    "workers": 20,
+    "wall_seconds": 6380.673348515003
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.11.15"
+  },
+  "models_verified": 1260,
+  "encoding": {
+    "encoder_sha256": "b9d1e1fc82b1e702bcbb2cef7c513c2b6389ed0dd23b20c520bfbe78fdc7231a",
+    "driver_sha256": "ba66e8932bb3ab56090906f987e6a2208549c4060e26a339a39c7a622d42a933",
+    "inputs_sha256": {
+      "endpoints.json": "6347728e7ba7e331565b3e6445d38133d0ac3000e1b519ca67ab5e7e72697f11",
+      "predictions.json": "7e653a9d4b6326716ab5ebeb0965bd2ea8e3dc2139efc14d74c603362fbec0c5",
+      "synepd_reaction_name.parquet": "7febeb2f78539921718afd79484c62d4e3a734439854c9ce679f11cbb03c278b",
+      "ehreact_activity.parquet": "ff204ddb6ca1fcb17839f5fb3eceb1dd849ae0db00a4966aa4c3a15747922da8",
+      "ehreact_system.parquet": "fcce9ee533fb73362d4998b2050d7a180d180d735d0d4c7f17d21ac8906d3c4d",
+      "hitea_reaction_class.parquet": "0152a03f0692e5b2a89cdd91bfcb5262edc48c9a13ebdc65c1a4ed252d7938cf",
+      "rad6re_enthalpy.parquet": "8fef4ec8afee12bca2e55744f54805d3c90aa4b32e09885b36d9e4bee4e69c65",
+      "hitea_yield.parquet": "c22345e21ec776d0e057caac5f78b1c91d6ed7d65cc510b020bc3727f7a6a042",
+      "phosphatase_conversion.parquet": "034f747607dcd6d4c2dc43169a2da566768d4f9c35bc383d7ff2414645854160"
+    },
+    "variants": [
+      "synrfp-wl-r2-b2048-parity-delta",
+      "synrfp-wl-r2-b2048-parity-delta_union",
+      "synrfp-wl-r2-b2048-minhash-delta",
+      "synrfp-wl-r2-b2048-minhash-delta_union",
+      "synrfp-wl-r2-b2048-cw-delta",
+      "synrfp-wl-r2-b2048-cw-delta_union",
+      "synrfp-wl-r3-b2048-parity-delta",
+      "synrfp-wl-r3-b2048-parity-delta_union",
+      "synrfp-wl-r3-b2048-minhash-delta",
+      "synrfp-wl-r3-b2048-minhash-delta_union",
+      "synrfp-wl-r3-b2048-cw-delta",
+      "synrfp-wl-r3-b2048-cw-delta_union",
+      "synrfp-morgan-r2-b2048-parity-delta",
+      "synrfp-morgan-r2-b2048-parity-delta_union",
+      "synrfp-morgan-r2-b2048-minhash-delta",
+      "synrfp-morgan-r2-b2048-minhash-delta_union",
+      "synrfp-morgan-r2-b2048-cw-delta",
+      "synrfp-morgan-r2-b2048-cw-delta_union",
+      "synrfp-morgan-r3-b2048-parity-delta",
+      "synrfp-morgan-r3-b2048-parity-delta_union",
+      "synrfp-morgan-r3-b2048-minhash-delta",
+      "synrfp-morgan-r3-b2048-minhash-delta_union",
+      "synrfp-morgan-r3-b2048-cw-delta",
+      "synrfp-morgan-r3-b2048-cw-delta_union",
+      "synrfp-path-r2-b2048-parity-delta",
+      "synrfp-path-r2-b2048-parity-delta_union",
+      "synrfp-path-r2-b2048-minhash-delta",
+      "synrfp-path-r2-b2048-minhash-delta_union",
+      "synrfp-path-r2-b2048-cw-delta",
+      "synrfp-path-r2-b2048-cw-delta_union",
+      "synrfp-path-r3-b2048-parity-delta",
+      "synrfp-path-r3-b2048-parity-delta_union",
+      "synrfp-path-r3-b2048-minhash-delta",
+      "synrfp-path-r3-b2048-minhash-delta_union",
+      "synrfp-path-r3-b2048-cw-delta",
+      "synrfp-path-r3-b2048-cw-delta_union"
+    ],
+    "outputs": {
+      "synepd_reaction_name": {
+        "rows": 1027,
+        "encoded": 1027,
+        "sha256": "5ed22fb5f0c927552727cc5e64855c8d5a6904b0ab935738dea57bfbd4a1ddfa"
+      },
+      "ehreact_activity": {
+        "rows": 1943,
+        "encoded": 1943,
+        "sha256": "c1ebb10283d8276723a2d5bcc9c4da737178f775f8f42b23bbfe8518c51fe80c"
+      },
+      "ehreact_system": {
+        "rows": 1943,
+        "encoded": 1943,
+        "sha256": "c1ebb10283d8276723a2d5bcc9c4da737178f775f8f42b23bbfe8518c51fe80c"
+      },
+      "hitea_reaction_class": {
+        "rows": 290,
+        "encoded": 290,
+        "sha256": "b8b45ebd3f083801f5f67d0df988f5849b612dc76d0097ca29c8d9ee2ecf7b8b"
+      },
+      "rad6re_enthalpy": {
+        "rows": 10000,
+        "encoded": 9124,
+        "sha256": "d66de87d0c0ef84ddf509afb1bb12d6c1c3d66939eb6fd6debaea84e5fb0b5ed"
+      },
+      "hitea_yield": {
+        "rows": 10000,
+        "encoded": 10000,
+        "sha256": "073580687bb88c9f0c66515fdbd57903ff5f66d1c810cfa7099f6fb6eebaff4a"
+      },
+      "phosphatase_conversion": {
+        "rows": 10000,
+        "encoded": 10000,
+        "sha256": "ff1ebe520c637e70c0358bbe389fd01da020038f3651fa2122d3505c57fa4d78"
+      }
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "pyarrow": "21.0.0",
+      "rdkit": "2026.3.6"
+    },
+    "jobs": 18,
+    "seconds": 54.689703091047704
+  },
+  "fit_plan": {
+    "request_commit": "b1f5873e5c38566a605e60885de4dfa1ee02eab4",
+    "parent_result_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c",
+    "frozen_prediction_commit": "753ef5b619764f4a508f5b8135ecc16d2bebad47",
+    "encoder_base_commit": "55181ba9",
+    "phase": "primary",
+    "outer_random_states": [
+      0
+    ],
+    "outer_split_by_endpoint": {
+      "synepd_reaction_name": "StratifiedKFold",
+      "ehreact_activity": "StratifiedKFold",
+      "ehreact_system": "StratifiedKFold",
+      "hitea_reaction_class": "KFold",
+      "rad6re_enthalpy": "KFold",
+      "hitea_yield": "KFold",
+      "phosphatase_conversion": "KFold"
+    },
+    "params": {
+      "hidden": 512,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 15,
+      "min_delta": 0.0001,
+      "seed": 42,
+      "validation_fraction": 0.1
+    },
+    "encoding_manifest_sha256": "f04752e0bd97adbdf88d09d85b9051d3be6836f6f249b7fc72a9a20ca8201a1e",
+    "selector_sha256": {
+      "synepd_reaction_name": "4ec2bf573e4eff8e5b5ae909c49bd0b771daa1b4105d0929dd07433260f7005d",
+      "ehreact_activity": "3a6020c4c409f1fff9cbe1cf9797fdf61e1f08ebb8be3644418d11632d28e20a",
+      "ehreact_system": "bedca6278f37bcafd3cb478508b2cb0f47da70c0f71573c10b123d5da26382bb",
+      "hitea_reaction_class": "bf1c6f2e108bab9e4b97b0cfafeaedaf83f238bec9cd1bc6d824f6a71f19ac25",
+      "rad6re_enthalpy": "e7164c1984ab2e1dc480d231a69da3db8929be0335b7a342831e93b07995cd93",
+      "hitea_yield": "e7164c1984ab2e1dc480d231a69da3db8929be0335b7a342831e93b07995cd93",
+      "phosphatase_conversion": "e7164c1984ab2e1dc480d231a69da3db8929be0335b7a342831e93b07995cd93"
+    },
+    "fit_driver_sha256": "694a7d474eb27aeb391455ab8fc214268a7eb6adb3512f86ade3157fc9c3c347",
+    "packages": {
+      "torch": "2.13.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "pyarrow": "21.0.0",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1"
+    },
+    "jobs": 1260
+  },
+  "outputs_sha256": {
+    "cells.csv": "7f0779cfc901b14d5d4422c15a2d3be73dff84e57532fe111ec9a91cbee494a2",
+    "summary.csv": "24cd5ffa17e8bc35d1d2a9ce97d7cbb5bf90757c7f5958a08826cef3ebf7475e",
+    "note.md": "c30d5b70b6badcedaa150b2396705adfe3a7794e0716b81baaab960e8ab6f9ef"
+  }
+}
