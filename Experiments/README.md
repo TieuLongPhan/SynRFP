@@ -1,9 +1,38 @@
 # SynRFP experiments
 
-Everything needed to regenerate the results of the SynRFP paper from the
-SynRXN data. Each numbered folder is one study and keeps its script next to
-its outputs in `results/`. Shared code lives in `synrfp_exp/`, settings in
-`config.yaml`, and rebuildable caches in `work/` (git-ignored).
+## Manuscript releases
+
+The benchmark publishes scalar results, protocols and provenance for seven reaction tasks. The table identifies the releases used for the manuscript at revision `37cc5e64`.
+
+| Scientific result | Where to look |
+| --- | --- |
+| Effect of tokenizer, radius, sketch and side combination | [Corrected factorial](56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md) with 20,448 primary cells and a separate [5,040-cell classification kNN analysis](56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/knn_aux/) |
+| Shared and task-selected fingerprints | [Main comparison](65_default_optimal/publication_metadata/default_optimal_v1/README.md) with 9,691 cells, [preset decisions](65_default_optimal/publication_metadata/default_optimal_v1/DECISIONS.json) and [840 class-count-blind clustering scores](65_default_optimal/publication_metadata/default_optimal_v1/clustering_blind/cells.csv) |
+| Completed architecture references | [Specialist study](72_completed_references/README.md) with 55 yield method-panel summaries, 396 matched D-MPNN fits, 70 SynCat classification fits and five SynCat feasibility fits |
+| Data preparation and scientific assumptions | [Factorial protocol](56_factorial_refresh/PROTOCOL.md), [selection protocol](65_default_optimal/PROTOCOL.md), [four-mode encoder](20_focused_factorial/encode_factorial.py) and [corrected Morgan protocol](43_morgan_ecfp_correction/PROTOCOL.md) |
+
+The factorial's `delta_union` combines signed change and pooled token support. The release calls signed change plus shared token support `roles`. Both constructions split the available bits equally between channels. The corrected Morgan feature producer used the [separately pinned profile](https://github.com/TieuLongPhan/SynRFP/tree/54cebc43c5814370c1be26220df76bbb1454f1fc). The default WL and path tokenizers are in the [source package](../synrfp/tokenizers/).
+
+### Find and verify the data
+
+From the repository root, list the four release directories or verify one study.
+
+```bash
+python -m Experiments.synrfp_exp.releases
+python -m Experiments.synrfp_exp.releases references --verify
+```
+
+Verification requires Python 3.11+ and a Git checkout containing revision `37cc5e64`. It compares the tracked export directories against that revision and checks the SHA-256 digests recorded by the individual releases. Omit the study name to verify all four. Each main task provides a per-cell CSV and a summary. The factorial also provides native scores, matched configuration contrasts and the variance decomposition. Model weights, feature matrices and row-level predictions are held at the training workstation.
+
+## Fixed-budget yield attribution
+
+The [E1 workstation guide](73_context_attribution/README.md) covers the
+matched width, context and condition-placement ablation on the classic
+Buchwald–Hartwig and Suzuki screens.
+
+## Earlier experiment pipeline
+
+The following numbered studies and commands implement the original SynRXN pipeline, including the earlier 162-construction design. Shared code is in [synrfp_exp](synrfp_exp/), settings in [config.yaml](config.yaml), and local caches in `work/`. Run the commands in this section from the `Experiments/` directory.
 
 | Folder | Question | Paper section |
 | --- | --- | --- |
@@ -18,13 +47,7 @@ its outputs in `results/`. Shared code lives in `synrfp_exp/`, settings in
 | `09_report` | Tables (CSV + LaTeX), Friedman/Nemenyi and Wilcoxon–Holm statistics, CD diagrams, granularity plots | all |
 | `external/rxnfp` | Pretrained and split-wise fine-tuned RXNFP embeddings (separate environment) | baselines |
 
-## Fixed-budget yield attribution
-
-The [E1 workstation guide](73_context_attribution/README.md) covers the
-matched width, context and condition-placement ablation on the classic
-Buchwald–Hartwig and Suzuki screens.
-
-## Setup
+### Setup
 
 ```bash
 conda activate synrfp                  # Python >= 3.11
@@ -44,10 +67,10 @@ The public SynCat Mech31k export supplies both the 63-class mechanism labels
 and its nine-class `labels_lv1` grouping. The benchmark reads this source from
 `data/mech31k.csv.gz`; `data/mech_level1_map.DRAFT.csv` remains unused.
 
-## Running
+### Running
 
 ```bash
-bash run_all.sh                        # full suite in order; restartable
+bash run_all.sh                        # original numbered pipeline in order
 # or step by step, e.g.
 python 01_data/prepare_data.py
 python 02_featurize/featurize.py --study benchmark --datasets schneider_b
@@ -70,7 +93,7 @@ conda run -n rxnfp python external/rxnfp/rxnfp_finetune.py    # per split, GPU
 Fine-tuning uses only the training (and validation) records of each split, so
 the embeddings of test records carry no test-label information.
 
-## Protocol decisions
+### Protocol decisions
 
 * **Splits.** `published` (SynRXN test set; 10 % of train as validation),
   `random` (stratified 8:1:1) and `grouped` (StratifiedGroupKFold on the Murcko
@@ -90,7 +113,7 @@ the embeddings of test records carry no test-label information.
 * **Timing pilots.** GPU MLP and CPU XGBoost timing pilots are recorded separately
   under `03_classification/results/`; short XGBoost probes are not full results.
 
-## Differences from the archived runs
+### Differences from the archived runs
 
 The archived factorial results were produced with a SynRFP version in which
 
@@ -108,7 +131,7 @@ All four are fixed here (see the commit history of `synrfp/sketchers` and the
 tests in `tests/sketchers/test_consistency.py`). CWS and XGBoost results from
 the archive should not be reused.
 
-## Data notes to check
+### Data notes to check
 
 * `mech-USPTO-31k.csv` in SynRXN has 31,364 records and 63 classes; the paper
   table lists 31,673. The reaction column is configurable
@@ -119,7 +142,7 @@ the archive should not be reused.
   configured deterministic stratified 8:1:1 split (seed 42), rather than a
   supposedly comparable external published split.
 
-## Smoke test
+### Smoke test
 
 A small configuration with a few hundred reactions per dataset exercises every
 script end to end in a few minutes; point `paths` (including `results_root`)

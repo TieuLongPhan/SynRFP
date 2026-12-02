@@ -8,7 +8,7 @@ Public API
 - SynRFP        : engine for Molecule -> SynRFPResult
 - synrfp        : top-level RSMI -> bit-vector API
 - fingerprint_from_tokens : stages 2-3 from precomputed token counts
-- SynRFPEncoder : batch encoder with optional parallelism
+- BatchEncoder : batch encoder with optional parallelism
 """
 
 from .result import SynRFPResult

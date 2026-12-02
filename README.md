@@ -9,35 +9,21 @@
 [![ZENODO](https://zenodo.org/badge/1032455620.svg)](https://doi.org/10.5281/zenodo.17563778)
 [![Stars](https://img.shields.io/github/stars/tieulongphan/synrfp.svg?style=social&label=Star)](https://github.com/tieulongphan/synrfp/stargazers)
 
-**SynRFP** is a generic, **mapping-free**, permutation-invariant framework for representing chemical transformations as fixed-length fingerprints.
+**SynRFP** computes fixed-length fingerprints from the molecular graphs on each side of a reaction. It extracts local tokens, combines their counts across sides and compresses the selected features into a bit vector.
 
-Unlike existing reaction fingerprints that conflate motif extraction, reactant–product combination, and sketch compression, SynRFP decomposes the featurization pipeline into three mathematically explicit, modular operators:
 $$\mathbf{f}_{\Theta,\omega,\Xi}(G \to H) = \mathcal{S}_{\Xi}\Bigl(\operatorname{Comb}_{\omega}\bigl(\Psi_{\Theta}(G),\, \Psi_{\Theta}(H)\bigr)\Bigr)$$
 
-![SynRFP Workflow](https://raw.githubusercontent.com/TieuLongPhan/SynRFP/main/doc/figure/synrfp.png)
+![SynRFP workflow](https://raw.githubusercontent.com/TieuLongPhan/SynRFP/main/doc/figure/synrfp.png)
 
----
+## Source guide
 
-## 🌟 Key Highlights
-
-- **Mapping-Free & Robust**: Operates directly on molecular graphs without requiring atom-to-atom mapping (AAM), condensed graph of reaction (CGR) heuristics, or transition-state calculations.
-- **Strict Invariance Guarantees**: Mathematically invariant to atom renumbering, component permutations (reactants, products, spectator reagents), and SMILES serialization artifacts.
-- **Directional & Antisymmetric**: Signed net change encoding distinguishes formed from cleaved motifs ($\Delta(H \to G) = -\Delta(G \to H)$) while automatically canceling unchanged spectator molecules.
-- **Audited representation evidence**: The current evaluation package reports
-  signed-delta, reversal, and unchanged-spectator controls, feature-validity
-  rates, paired clustering stability, and protocol metadata. See
-  [`Experiments/11_interpretation/`](Experiments/11_interpretation/).
-- **Classification and clustering benchmarks**: The current results are kept
-  split-aware and model-specific; the XGBoost and MLP queues are still being
-  completed, so no single pooled MCC headline is advertised here.
-- **Unsupervised reaction discovery**: SynRFP leads DRFP on all seven small
-  K-means endpoints by both AMI and ARI in the completed ten-seed comparison,
-  while the large-data exceptions remain visible in the audit tables.
-- **CPU-compatible implementation**: SynRFP can be encoded without a GPU;
-  measured throughput depends on tokenizer, dataset, and hardware, so this
-  README does not claim an unbenchmarked rate.
-
----
+| To work on | Start here |
+| --- | --- |
+| Encode a reaction or reuse its token counts | [Python entry points](synrfp/encode/core.py), [batch encoding](synrfp/encode/batch.py) |
+| Follow a fingerprint through the code | [Reaction parser](synrfp/graph/reaction.py) → [tokenizers](synrfp/tokenizers/) → [count combination](synrfp/encode/engine.py) → [sketchers](synrfp/sketchers/) |
+| Inspect tokenizer and sketch construction | [Encoder components](synrfp/encode/components.py) |
+| Find the paper's data and protocols | [Benchmark release index](Experiments/README.md) |
+| Test a change or build the API documentation | [Maintainer scripts](scripts/README.md), [unit tests](tests/), [Sphinx sources](doc/) |
 
 ## 🔬 Framework Architecture
 
@@ -95,39 +81,17 @@ Compresses sparse token summaries into fixed-length vectors:
 
 ---
 
-## 📊 Benchmark Performance
+## Published benchmark
 
-The repository's current comparison is generated from the split-aware
-artifacts under [`Experiments/11_interpretation/results/`](Experiments/11_interpretation/results/).
-The primary benchmark keeps scaffold-CV, fixed reference splits, and factorial
-random holdouts separate. XGBoost and MLP factorial runs are still in flight;
-the generated readiness and progress files identify which cells are complete.
+The [seven-task comparison](Experiments/65_default_optimal/publication_metadata/default_optimal_v1/README.md) evaluates classification, clustering, yield, activation barriers, feasibility, reagent prediction and condition prediction. The [factorial](Experiments/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md) compares 72 constructions at a fixed 2,048-bit budget. The [specialist reference release](Experiments/72_completed_references/README.md) adds the completed yield, D-MPNN and SynCat comparisons.
 
-> **Historical snapshot.** The table below comes from an earlier protocol and
-> must not be read as the current audited result. Use the generated audit
-> tables linked above for current comparisons.
+The shared study preset uses WL, radius 2, parity folding, signed delta, 2,048 bits and seed 1. The Python API defaults to 1,024 bits. The factorial also evaluates two-channel fingerprints and uses unit weights for CWS after count combination. Its corrected Morgan rows use the [graph-native count implementation at revision 54cebc43](https://github.com/TieuLongPhan/SynRFP/blob/54cebc43c5814370c1be26220df76bbb1454f1fc/synrfp/tokenizers/morgan.py).
 
-| Benchmark Category | Dataset | Size | Classes | DRFP (2048b) | RXNFP (fine-tuned) | **SynRFP (1024b)** |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Chemical / Patent** | `Schneider_UB` | 50,000 | 50 | 0.956 | **0.985** | 0.966 |
-| | `Schneider_B` | 50,000 | 50 | 0.925 | **0.956** | 0.944 |
-| | `USPTO_50k_UB` | 50,016 | 10 | 0.898 | **0.993** | 0.973 |
-| | `USPTO_50k_B` | 50,016 | 10 | 0.910 | **0.989** | 0.978 |
-| | `USPTO_TPL_UB` | 445,115 | 1000 | 0.977 | **0.988** | 0.952 |
-| | `USPTO_TPL_B` | 445,115 | 1000 | 0.962 | **0.971** | 0.949 |
-| | `SynTemp_R0` | 43,441 | 143 | 0.971 | **0.994** | 0.992 |
-| **Enzymatic (ECREACT)** | `ECREACT_1st` | 185,734 | 7 | 0.915 | 0.857 | **0.921** |
-| | `ECREACT_2nd` | 185,734 | 63 | 0.896 | 0.855 | **0.910** |
-| | `ECREACT_3rd` | 185,734 | 175 | 0.863 | 0.825 | **0.865** |
-| **Mechanistic** | `Mech_1st` | 31,673 | 9 | 0.860 | 0.844 | **0.990** |
-| | `Mech_2nd` | 31,673 | 63 | 0.889 | 0.859 | **0.993** |
-| **Overall Average** | *(Mean ± SD across 12 datasets)* | | | 0.918 ± 0.039 | 0.926 ± 0.067 | **0.953 ± 0.037** |
+From this benchmark checkout, list the released data directories and verify their contents with Python 3.11+ and Git.
 
-> **Historical factorial note.** The current completed kNN factorial confirms a
-> strong delta-versus-union contrast, but model-specific XGBoost and MLP
-> factorial effects are withheld until their full matrices are complete.
-
----
+```bash
+python -m Experiments.synrfp_exp.releases --verify
+```
 
 ## ⚙️ Installation
 
@@ -145,7 +109,7 @@ pip install "synrfp[parallel]"
 
 ### Install from Source (Development)
 ```bash
-git clone https://github.com/TieuLongPhan/SynRFP.git
+git clone --branch exp/reproducible-benchmark https://github.com/TieuLongPhan/SynRFP.git
 cd SynRFP
 pip install -e ".[dev,parallel]"
 ```
@@ -166,7 +130,7 @@ Compute a fixed-length binary fingerprint directly from a reaction SMILES:
 ```python
 from synrfp import synrfp
 
-# Default: WL radius 2, signed delta, 1024-bit ParityFold
+# WL radius 2, signed delta, 1,024-bit parity, with an explicit seed
 bits = synrfp(
     "CCO>>C=C.O",
     tokenizer="wl",    # "wl", "morgan", "path", "nauty", "map"
@@ -303,7 +267,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-# Train a lightweight MLP (matching paper default)
+# Train an illustrative classifier
 clf = MLPClassifier(hidden_layer_sizes=(512,), max_iter=100, random_state=42)
 clf.fit(X_train, y_train)
 
@@ -315,7 +279,7 @@ print("Test MCC:", matthews_corrcoef(y_test, y_pred))
 
 ## 📖 API Parameters Summary
 
-The top-level `synrfp(...)` function and `BatchEncoder(...)` class accept the following parameters:
+Parameters for single-reaction and batch encoding are listed below.
 
 | Parameter | Type | Default | Options / Description |
 | :--- | :--- | :--- | :--- |
@@ -326,43 +290,26 @@ The top-level `synrfp(...)` function and `BatchEncoder(...)` class accept the fo
 | `mode` | `str` | `"delta"` | Combiner mode: `"delta"` (signed net change $C_H - C_G$) or `"union"` (total count $C_H + C_G$). |
 | `seed` | `int` | `1` | Hash randomization seed for reproducible sketching. |
 | `agents` | `str` | `"both"` | Treatment of spectator agents written in SMILES: `"both"` (cancels in delta), `"reactants"`, or `"drop"`. |
-| `bbit` | `int` | `2` | Bits per sample for $b$-bit minwise hashing in MinHash/CWS. |
+| `bbit` | `int` | `2` | Bits per sample for $b$-bit minwise hashing in MinHash/CWS (single-reaction API). |
 | `n_jobs` | `int` | `1` | Number of parallel worker threads/processes (`BatchEncoder` only). |
 | `batch_size`| `int` | `None` | Chunk size for streaming memory management (`BatchEncoder` only). |
 
 ---
 
-## 📚 Reproducibility & Experiments
-
-All experiments, figures, and tables reported in the paper can be reproduced using the scripts in the [`Experiments/`](./Experiments) directory:
-
-- `Experiments/01_data`: Benchmark curation, rare-class filtering, and data audits.
-- `Experiments/02_featurize`: High-throughput reaction encoding across configurations.
-- `Experiments/03_classification`: 5-NN, XGBoost, and MLP benchmarks under fixed and repeated scaffold-grouped splits; MLP runs through the GPU queue.
-- `Experiments/04_factorial`: Factorial analysis across 162 design configurations.
-- `Experiments/05_clustering`: $k$-means, BitBIRCH, and HDBSCAN unsupervised clustering.
-- `Experiments/06_retrieval`: Metric-free k-NN similarity search across hierarchical taxonomies.
-- `Experiments/07_robustness`: Invariance checks (atom/component permutations, balanced vs. unbalanced data).
-- `Experiments/08_reaction_center`: Mechanistic localization and signed feature enrichment.
-
----
-
 ## 📜 Citation
 
-If you use **SynRFP** in your research, please cite our paper:
+The [Zenodo record for SynRFP v0.0.3](https://doi.org/10.5281/zenodo.17563778) supplies the software citation. Analyses using the seven-task benchmark should also identify [result revision `37cc5e64`](https://github.com/TieuLongPhan/SynRFP/tree/37cc5e64e6345696592d807a9c3cde5d13426a6e).
 
 ```bibtex
-@article{phan2025synrfp,
-  title={{SynRFP}: A generic graph-based framework for mapping-free construction of reaction fingerprints},
-  author={Phan, Tieu-Long and Golnik, Richard and Nguyen, Phuoc-Chung Van and Gatter, Thomas and Stadler, Peter F.},
-  journal={Journal of Chemical Information and Modeling},
-  year={2025},
-  note={Under review}
+@software{phan2025synrfp,
+  author    = {Phan, Tieu Long},
+  title     = {{TieuLongPhan/SynRFP}: Prepare release v.0.0.3},
+  year      = {2025},
+  publisher = {Zenodo},
+  version   = {v0.0.3},
+  doi       = {10.5281/zenodo.17563778}
 }
 ```
-
-A permanent archive of the release is available on Zenodo:
-[![DOI](https://zenodo.org/badge/1032455620.svg)](https://doi.org/10.5281/zenodo.17563778)
 
 ---
 

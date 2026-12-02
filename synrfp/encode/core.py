@@ -6,18 +6,12 @@ from typing import List, Optional, Sequence
 import numpy as np
 
 from synrfp.graph.reaction import Reaction
-from synrfp.tokenizers.wl import WLTokenizer
-from synrfp.tokenizers.nauty import NautyTokenizer
-from synrfp.tokenizers.morgan import MorganTokenizer
-from synrfp.tokenizers.path import PathTokenizer
-from synrfp.tokenizers.map import MAPTokenizer
-from synrfp.sketchers.parity_fold import ParityFold
-from synrfp.sketchers.minhash_sketch import MinHashSketch
-from synrfp.sketchers.cw_sketch import CWSketch
-from synrfp.sketchers.srp_sketch import SRPSketch
 from synrfp.utils import signature_to_bits
+from .components import make_engine, make_tokenizer
 from .engine import SynRFP
 from .result import SynRFPResult
+
+__all__ = ["synrfp", "fingerprint_from_tokens", "SynRFP"]
 
 
 def synrfp(
@@ -96,43 +90,16 @@ def synrfp(
     :raises RuntimeError: If an optional dependency (e.g. ``datasketch``) is
         missing.
     """
-    # 1) Parse tokenizer
-    tok_lower = tokenizer.lower()
-    if tok_lower == "wl":
-        tok = WLTokenizer(node_attrs=node_attrs, edge_attrs=edge_attrs)
-    elif tok_lower == "nauty":
-        tok = NautyTokenizer(
-            node_attrs=node_attrs,
-            edge_attrs=edge_attrs,
-        )
-    elif tok_lower == "morgan":
-        tok = MorganTokenizer(node_attrs=node_attrs, edge_attrs=edge_attrs)
-    elif tok_lower == "path":
-        tok = PathTokenizer(node_attrs=node_attrs, edge_attrs=edge_attrs)
-    elif tok_lower == "map":
-        tok = MAPTokenizer(node_attrs=node_attrs, edge_attrs=edge_attrs)
-    else:
-        raise ValueError(
-            f"Unknown tokenizer: {tokenizer!r} "
-            "(choose 'wl', 'nauty', 'morgan', 'path' or 'map')"
-        )
+    tokenizer_obj = make_tokenizer(tokenizer, node_attrs, edge_attrs)
+    engine = make_engine(
+        tokenizer_obj, radius, sketch=sketch, bits=bits, m=m, seed=seed, bbit=bbit
+    )
 
-    # 2) Parse sketcher
-    sketch_lower = sketch.lower()
-    sk, weighted, m = _make_sketcher(sketch, bits, m, seed, bbit)
-
-    # 3) Parse reaction graphs
     parsed = Reaction.from_rsmi(rsmi, agents=agents)
     if isinstance(parsed, Reaction):
         reactant_G, product_G = parsed.reactant, parsed.product
     else:
         reactant_G, product_G = parsed  # type: ignore[assignment]
-
-    # 4) Build engine and fingerprint
-    if not weighted:
-        engine = SynRFP(tokenizer=tok, radius=radius, sketch=sk)
-    else:
-        engine = SynRFP(tokenizer=tok, radius=radius, weighted_sketch=sk)
 
     res: SynRFPResult = engine.fingerprint(
         reactant_G,
@@ -142,8 +109,7 @@ def synrfp(
         edge_attrs=edge_attrs,
     )
 
-    # 5) Return binary bits
-    return _to_bits(res, sketch_lower, bits, fold)
+    return _to_bits(res, sketch.lower(), bits, fold)
 
 
 def fingerprint_from_tokens(
@@ -169,35 +135,9 @@ def fingerprint_from_tokens(
     :return: ``uint8`` array of length ``bits``.
     :rtype: numpy.ndarray
     """
-    sk, weighted, m = _make_sketcher(sketch, bits, m, seed, bbit)
-    if weighted:
-        engine = SynRFP(tokenizer=None, radius=0, weighted_sketch=sk)
-    else:
-        engine = SynRFP(tokenizer=None, radius=0, sketch=sk)
+    engine = make_engine(None, 0, sketch=sketch, bits=bits, m=m, seed=seed, bbit=bbit)
     res = engine.fingerprint_from_tokens(tokens_R, tokens_P, mode=mode)
     return np.asarray(_to_bits(res, sketch.lower(), bits, fold), dtype=np.uint8)
-
-
-def _make_sketcher(sketch: str, bits: int, m: Optional[int], seed: int, bbit: int):
-    """Instantiate a sketcher; returns ``(sketcher, weighted, m)``."""
-    s = sketch.lower()
-    if s in ("minhash", "cw") and m is None:
-        if bits % (2**bbit):
-            raise ValueError(f"bits={bits} must be divisible by 2**bbit={2**bbit}")
-        m = bits // (2**bbit)
-    if s == "srp":
-        m = bits
-    if s == "parity":
-        return ParityFold(bits=bits, seed=seed), False, m
-    if s == "minhash":
-        return MinHashSketch(m=m, seed=seed), False, m
-    if s == "cw":
-        return CWSketch(m=m, seed=seed), True, m
-    if s == "srp":
-        return SRPSketch(m=m, seed=seed, normalize=True), True, m
-    raise ValueError(
-        f"Unknown sketch: {sketch!r} (choose 'parity', 'minhash', 'cw', or 'srp')"
-    )
 
 
 def _to_bits(res: SynRFPResult, sketch_lower: str, bits: int, fold: str) -> List[int]:
