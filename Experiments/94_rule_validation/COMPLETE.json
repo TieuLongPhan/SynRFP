@@ -1,0 +1,244 @@
+{
+  "schema": "synrfp-request94-rule-validation-v1",
+  "request_commit": "753ef5b619764f4a508f5b8135ecc16d2bebad47",
+  "encoder_base_commit": "55181ba9058380404144dc70ea5743f53962e3a0",
+  "phase": "primary",
+  "frozen_prediction_replay": {
+    "method": "WL radius 2 with full signed and pooled tuple equality",
+    "predictions_sha256": "7e653a9d4b6326716ab5ebeb0965bd2ea8e3dc2139efc14d74c603362fbec0c5",
+    "driver_sha256": "b0935584af5ce7df8edac24b8206ed0aa6ad4f94f3aee87fca1e29623be838f5",
+    "endpoints": [
+      {
+        "endpoint": "synepd_reaction_name",
+        "rows_tokenized": 1027,
+        "rows_total": 1027,
+        "mixed_label_share": 0.0,
+        "ceiling_gain_pp": 0.0,
+        "prediction": "no gain",
+        "prediction_secondary": "no gain"
+      },
+      {
+        "endpoint": "ehreact_activity",
+        "rows_tokenized": 1943,
+        "rows_total": 1943,
+        "mixed_label_share": 0.31960885229027275,
+        "ceiling_gain_pp": 0.7205352547606791,
+        "prediction": "gain",
+        "prediction_secondary": "gain"
+      },
+      {
+        "endpoint": "ehreact_system",
+        "rows_tokenized": 1943,
+        "rows_total": 1943,
+        "mixed_label_share": 0.0,
+        "ceiling_gain_pp": 0.0,
+        "prediction": "no gain",
+        "prediction_secondary": "no gain"
+      },
+      {
+        "endpoint": "hitea_reaction_class",
+        "rows_tokenized": 290,
+        "rows_total": 290,
+        "mixed_label_share": 0.013793103448275862,
+        "ceiling_gain_pp": 0.0,
+        "prediction": "gain",
+        "prediction_secondary": "no gain"
+      },
+      {
+        "endpoint": "rad6re_enthalpy",
+        "rows_tokenized": 9124,
+        "rows_total": 10000,
+        "resolved_share": 1.6469943616070692e-05,
+        "repeated_share": 0.019180184129767647,
+        "prediction": "no gain"
+      },
+      {
+        "endpoint": "hitea_yield",
+        "rows_tokenized": 10000,
+        "rows_total": 10000,
+        "resolved_share": 0.0003123593836911944,
+        "repeated_share": 0.6379,
+        "prediction": "no gain"
+      },
+      {
+        "endpoint": "phosphatase_conversion",
+        "rows_tokenized": 10000,
+        "rows_total": 10000,
+        "resolved_share": 0.17748107225165213,
+        "repeated_share": 0.661,
+        "prediction": "gain"
+      }
+    ]
+  },
+  "frozen_prediction_replay_sha256": "69a14233a0789a7f61a0bbb583c65edb5c4b87911a5e40eb4a7f0f42088b7d9b",
+  "input_sha256": {
+    "endpoints.json": "6347728e7ba7e331565b3e6445d38133d0ac3000e1b519ca67ab5e7e72697f11",
+    "predictions.json": "7e653a9d4b6326716ab5ebeb0965bd2ea8e3dc2139efc14d74c603362fbec0c5",
+    "synepd_reaction_name.parquet": "7febeb2f78539921718afd79484c62d4e3a734439854c9ce679f11cbb03c278b",
+    "ehreact_activity.parquet": "ff204ddb6ca1fcb17839f5fb3eceb1dd849ae0db00a4966aa4c3a15747922da8",
+    "ehreact_system.parquet": "fcce9ee533fb73362d4998b2050d7a180d180d735d0d4c7f17d21ac8906d3c4d",
+    "hitea_reaction_class.parquet": "0152a03f0692e5b2a89cdd91bfcb5262edc48c9a13ebdc65c1a4ed252d7938cf",
+    "rad6re_enthalpy.parquet": "8fef4ec8afee12bca2e55744f54805d3c90aa4b32e09885b36d9e4bee4e69c65",
+    "hitea_yield.parquet": "c22345e21ec776d0e057caac5f78b1c91d6ed7d65cc510b020bc3727f7a6a042",
+    "phosphatase_conversion.parquet": "034f747607dcd6d4c2dc43169a2da566768d4f9c35bc383d7ff2414645854160"
+  },
+  "code_sha256": {
+    "REQUEST.md": "39a9fc9236613713687f8b6830b28dd0d81bd6e8b3e14dd055b634d67fb0795e",
+    "encode.py": "ba66e8932bb3ab56090906f987e6a2208549c4060e26a339a39c7a622d42a933",
+    "predict.py": "b0935584af5ce7df8edac24b8206ed0aa6ad4f94f3aee87fca1e29623be838f5",
+    "fit.py": "68b8840e51b02b24f970c7ab9578be06b31b9567cf5b671d558852c59082898e",
+    "report.py": "f0f0e4ad45c27bb0ca8301c25a9dc6af3cb411961a21ba5e6b0b6df95a443ccc"
+  },
+  "fit_plan_sha256": "4c2563bed511afc262414301f01943624ab5244897d22a8662a89c606468ad92",
+  "fit_receipts_digest": "40757ee77e8c046beff778487076fb10e9f3990db7eb6e7120fea3bd8ba98c7b",
+  "fit_completion": {
+    "plan_sha256": "4c2563bed511afc262414301f01943624ab5244897d22a8662a89c606468ad92",
+    "jobs": 1260,
+    "workers": 20,
+    "wall_seconds": 6379.514671063051
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.11.15"
+  },
+  "models_verified": 1260,
+  "encoding": {
+    "encoder_sha256": "b9d1e1fc82b1e702bcbb2cef7c513c2b6389ed0dd23b20c520bfbe78fdc7231a",
+    "driver_sha256": "ba66e8932bb3ab56090906f987e6a2208549c4060e26a339a39c7a622d42a933",
+    "inputs_sha256": {
+      "endpoints.json": "6347728e7ba7e331565b3e6445d38133d0ac3000e1b519ca67ab5e7e72697f11",
+      "predictions.json": "7e653a9d4b6326716ab5ebeb0965bd2ea8e3dc2139efc14d74c603362fbec0c5",
+      "synepd_reaction_name.parquet": "7febeb2f78539921718afd79484c62d4e3a734439854c9ce679f11cbb03c278b",
+      "ehreact_activity.parquet": "ff204ddb6ca1fcb17839f5fb3eceb1dd849ae0db00a4966aa4c3a15747922da8",
+      "ehreact_system.parquet": "fcce9ee533fb73362d4998b2050d7a180d180d735d0d4c7f17d21ac8906d3c4d",
+      "hitea_reaction_class.parquet": "0152a03f0692e5b2a89cdd91bfcb5262edc48c9a13ebdc65c1a4ed252d7938cf",
+      "rad6re_enthalpy.parquet": "8fef4ec8afee12bca2e55744f54805d3c90aa4b32e09885b36d9e4bee4e69c65",
+      "hitea_yield.parquet": "c22345e21ec776d0e057caac5f78b1c91d6ed7d65cc510b020bc3727f7a6a042",
+      "phosphatase_conversion.parquet": "034f747607dcd6d4c2dc43169a2da566768d4f9c35bc383d7ff2414645854160"
+    },
+    "variants": [
+      "synrfp-wl-r2-b2048-parity-delta",
+      "synrfp-wl-r2-b2048-parity-delta_union",
+      "synrfp-wl-r2-b2048-minhash-delta",
+      "synrfp-wl-r2-b2048-minhash-delta_union",
+      "synrfp-wl-r2-b2048-cw-delta",
+      "synrfp-wl-r2-b2048-cw-delta_union",
+      "synrfp-wl-r3-b2048-parity-delta",
+      "synrfp-wl-r3-b2048-parity-delta_union",
+      "synrfp-wl-r3-b2048-minhash-delta",
+      "synrfp-wl-r3-b2048-minhash-delta_union",
+      "synrfp-wl-r3-b2048-cw-delta",
+      "synrfp-wl-r3-b2048-cw-delta_union",
+      "synrfp-morgan-r2-b2048-parity-delta",
+      "synrfp-morgan-r2-b2048-parity-delta_union",
+      "synrfp-morgan-r2-b2048-minhash-delta",
+      "synrfp-morgan-r2-b2048-minhash-delta_union",
+      "synrfp-morgan-r2-b2048-cw-delta",
+      "synrfp-morgan-r2-b2048-cw-delta_union",
+      "synrfp-morgan-r3-b2048-parity-delta",
+      "synrfp-morgan-r3-b2048-parity-delta_union",
+      "synrfp-morgan-r3-b2048-minhash-delta",
+      "synrfp-morgan-r3-b2048-minhash-delta_union",
+      "synrfp-morgan-r3-b2048-cw-delta",
+      "synrfp-morgan-r3-b2048-cw-delta_union",
+      "synrfp-path-r2-b2048-parity-delta",
+      "synrfp-path-r2-b2048-parity-delta_union",
+      "synrfp-path-r2-b2048-minhash-delta",
+      "synrfp-path-r2-b2048-minhash-delta_union",
+      "synrfp-path-r2-b2048-cw-delta",
+      "synrfp-path-r2-b2048-cw-delta_union",
+      "synrfp-path-r3-b2048-parity-delta",
+      "synrfp-path-r3-b2048-parity-delta_union",
+      "synrfp-path-r3-b2048-minhash-delta",
+      "synrfp-path-r3-b2048-minhash-delta_union",
+      "synrfp-path-r3-b2048-cw-delta",
+      "synrfp-path-r3-b2048-cw-delta_union"
+    ],
+    "outputs": {
+      "synepd_reaction_name": {
+        "rows": 1027,
+        "encoded": 1027,
+        "sha256": "5ed22fb5f0c927552727cc5e64855c8d5a6904b0ab935738dea57bfbd4a1ddfa"
+      },
+      "ehreact_activity": {
+        "rows": 1943,
+        "encoded": 1943,
+        "sha256": "c1ebb10283d8276723a2d5bcc9c4da737178f775f8f42b23bbfe8518c51fe80c"
+      },
+      "ehreact_system": {
+        "rows": 1943,
+        "encoded": 1943,
+        "sha256": "c1ebb10283d8276723a2d5bcc9c4da737178f775f8f42b23bbfe8518c51fe80c"
+      },
+      "hitea_reaction_class": {
+        "rows": 290,
+        "encoded": 290,
+        "sha256": "b8b45ebd3f083801f5f67d0df988f5849b612dc76d0097ca29c8d9ee2ecf7b8b"
+      },
+      "rad6re_enthalpy": {
+        "rows": 10000,
+        "encoded": 9124,
+        "sha256": "d66de87d0c0ef84ddf509afb1bb12d6c1c3d66939eb6fd6debaea84e5fb0b5ed"
+      },
+      "hitea_yield": {
+        "rows": 10000,
+        "encoded": 10000,
+        "sha256": "073580687bb88c9f0c66515fdbd57903ff5f66d1c810cfa7099f6fb6eebaff4a"
+      },
+      "phosphatase_conversion": {
+        "rows": 10000,
+        "encoded": 10000,
+        "sha256": "ff1ebe520c637e70c0358bbe389fd01da020038f3651fa2122d3505c57fa4d78"
+      }
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "pyarrow": "21.0.0",
+      "rdkit": "2026.3.6"
+    },
+    "jobs": 18,
+    "seconds": 54.689703091047704
+  },
+  "fit_plan": {
+    "request_commit": "753ef5b619764f4a508f5b8135ecc16d2bebad47",
+    "encoder_base_commit": "55181ba9",
+    "phase": "primary",
+    "params": {
+      "hidden": 512,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 15,
+      "min_delta": 0.0001,
+      "seed": 42,
+      "validation_fraction": 0.1
+    },
+    "encoding_manifest_sha256": "f04752e0bd97adbdf88d09d85b9051d3be6836f6f249b7fc72a9a20ca8201a1e",
+    "selector_sha256": {
+      "synepd_reaction_name": "fb53ce764e2671067575bf6ba795c66890888e9f88d784c1d6444409377fe76c",
+      "ehreact_activity": "09125bda53628553c6faa68bd37a061aa94271cb7d4838e2862b62be6368178e",
+      "ehreact_system": "dff116e578acd6ce8153c2a82364b66480ba6e1c8466047a6aaffbe7d669bc8c",
+      "hitea_reaction_class": "2a4615008bed91369acc0876cdcadb6ef96ac0cc286e73fa328fa91ca07a6289",
+      "rad6re_enthalpy": "a291da2f52635a20ae79bd964527898e883f92cfa51e86546adedb8120b46ee6",
+      "hitea_yield": "773f47418599d21a9a05412b0e4e251888be9f6e1b52b57f7429d3f88012d1a0",
+      "phosphatase_conversion": "5a34f5479a9a6ec68cebfcd1e117d397a388f45f8fc42a34446485791b587378"
+    },
+    "fit_driver_sha256": "68b8840e51b02b24f970c7ab9578be06b31b9567cf5b671d558852c59082898e",
+    "packages": {
+      "torch": "2.13.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "pyarrow": "21.0.0",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1"
+    },
+    "jobs": 1260
+  },
+  "outputs_sha256": {
+    "cells.csv": "282d2e6aba75775c038175491dbcfa0f8d1453d8e9693f95dc8e0e5f82b593b1",
+    "summary.csv": "f0d94a425f8b5b3dff5bdb05b69558be129f67e8b51b8713bccfc82470408ee5",
+    "note.md": "d9630bb95e8d080a8149f644cea3a48c591a692f161fabb924f1f4888588c27d"
+  }
+}
