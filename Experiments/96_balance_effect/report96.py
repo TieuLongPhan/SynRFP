@@ -251,7 +251,7 @@ def subset_diagnostics(frames):
     return details
 
 
-def write_note(path, encoding, differences, scope_info, n_examples, completions, reuse):
+def write_note(path, encoding, differences, scope_info, n_examples, completions, reuse, assist):
     lines = [
         "# Request 96 balance-effect analysis", "",
         "The primary WL-r2 parity grid covers 800 cells across the two learners. Both",
@@ -317,6 +317,9 @@ def write_note(path, encoding, differences, scope_info, n_examples, completions,
             "The balanced release used different folds. The historical MLP selected its",
             "checkpoint by validation accuracy. All MLP cells were fitted with Request 94's",
             "validation-loss selection and the common unbalanced partitions."])
+    if assist is not None:
+        lines.extend(["", f"The CPU assist lane fitted {assist['imported_cells']} cells using the",
+            "same sealed MLP inputs, training driver and prediction checks."])
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -344,12 +347,23 @@ def main():
     for file, table in tables.items():
         table.to_csv(out / file, index=False)
     scope_info = subset_diagnostics(frames)
-    write_note(out / "note.md", encoding, differences, scope_info, n_examples, completion, reuse)
+    assist = None
+    assist_path = args.root / "MLP_ASSIST_PROGRESS.json"
+    if assist_path.exists():
+        audit = read(assist_path)
+        imported = {tuple(job) for job in audit["imported"]}
+        check(len(imported) == len(audit["imported"]) and
+              audit["primary_plan_sha256"] == completion["mlp"]["plan_sha256"] and
+              all(read(result_path(args.root / "mlp", job))["job"] == list(job) for job in imported),
+              "Different imported MLP assist grid")
+        assist = {"imported_cells": len(imported), "progress_sha256": sha(assist_path),
+                  "driver_sha256": sha(HERE / "help96.py")}
+    write_note(out / "note.md", encoding, differences, scope_info, n_examples, completion, reuse, assist)
     manifest = dict(schema="synrfp-request96-balance-effect-v1", request_commit=REQUEST,
         inputs_sha256=encoding["input_sha256"], encoding_sha256=sha(encoding_path), encoding=encoding,
         scope_diagnostics=scope_info, n_qualifying_examples=n_examples, class_names_source=class_source,
         packages=packages, platform=platform.platform(), fit_completion=completion, fit_results_digests=result_digest,
-        knn_archive_reuse=reuse,
+        knn_archive_reuse=reuse, mlp_cpu_assist=assist,
         code_sha256={name: sha(HERE / name) for name in
                      ("REQUEST.md", "prepare.py", "encode96.py", "fit96.py", "report96.py", "reuse_knn.py")},
         outputs_sha256={name: sha(out / name) for name in OUTPUTS})
