@@ -1,0 +1,56 @@
+{
+  "schneider": {
+    "sha256": {
+      "schneider50k_balanced.csv.gz": "30cdc91c278ef0cbb6bf5ebd2931a37fa80710b59347d152efc71e909a153cc2",
+      "schneider50k_unbalanced.csv.gz": "7f1ef7e2890bddf1458ccd954aa7a4a82c991ade906d10f7b704d7a4496d9aed"
+    },
+    "columns_b": [
+      "R-id",
+      "reactions",
+      "id",
+      "split",
+      "y"
+    ],
+    "columns_ub": [
+      "rxn_class",
+      "source",
+      "rxn",
+      "split",
+      "y"
+    ],
+    "rows_b": 50000,
+    "rows_ub": 50000,
+    "ub_reactants_in_b": 0.78058,
+    "ub_products_in_b": 0.9992,
+    "emptied": 6e-05,
+    "share_with_reagents": 0.74658,
+    "share_with_added_reactants": 0.43172,
+    "share_with_added_products": 0.85142,
+    "output_sha256": "11f04619fc85cdfe27501802451f485d71c9e45c4f3e57605dfffca8b59cbce8"
+  },
+  "uspto50k": {
+    "sha256": {
+      "USPTO_50k_balanced.csv.gz": "c3f203c2340bdf242b66390bdaeb1db4e974860a20d23800984db1d51a5883cb",
+      "USPTO_50k_unbalanced.csv.gz": "45aaae51f2be2f4e299ffc157cf36e5cb72c536ec441cc9079ffc8dbfdfa8d6f"
+    },
+    "columns_b": [
+      "reactions",
+      "new_class",
+      "split"
+    ],
+    "columns_ub": [
+      "reactions",
+      "new_class",
+      "split"
+    ],
+    "rows_b": 50016,
+    "rows_ub": 50016,
+    "ub_reactants_in_b": 1.0,
+    "ub_products_in_b": 1.0,
+    "emptied": 3.99872040946897e-05,
+    "share_with_reagents": 5.998080614203455e-05,
+    "share_with_added_reactants": 0.29802463211772234,
+    "share_with_added_products": 0.9412587971849008,
+    "output_sha256": "152ff951ccc744cfac1827bc47442eab4f718acf61b9c4452d23be3e9262995c"
+  }
+}
