@@ -31,8 +31,8 @@ BARRIER = {
 }
 YIELD = {"bh_classic":"Buchwald-Hartwig HTE","ncs_bh":"Buchwald-Hartwig HTE",
          "suzuki_hte":"Suzuki-Miyaura HTE","uspto_yield":"USPTO yield"}
-CLASS = {"ecreact":"ECReact","mech":"Mech","schneider":"Schneider",
-         "syntemp":"SynTemp","tpl":"TPL","uspto50k":"USPTO50K"}
+CLASS = {"ecreact":"ECReact",
+         **dict.fromkeys(("mech","schneider","syntemp","tpl","uspto50k"),"USPTO patents")}
 
 
 def family(task, endpoint):

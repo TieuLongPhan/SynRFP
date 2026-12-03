@@ -2,29 +2,29 @@ task,source_family,endpoint,protocols
 classification,ECReact,ecreact_1,grouped_5_repeats_5_folds
 classification,ECReact,ecreact_2,grouped_5_repeats_5_folds
 classification,ECReact,ecreact_3,grouped_5_repeats_5_folds
-classification,Mech,mech_1,grouped_5_repeats_5_folds
-classification,Mech,mech_2,grouped_5_repeats_5_folds
-classification,Schneider,schneider_b,grouped_5_repeats_5_folds
-classification,Schneider,schneider_ub,grouped_5_repeats_5_folds
-classification,SynTemp,syntemp_r0,grouped_5_repeats_5_folds
-classification,SynTemp,syntemp_r1,grouped_5_repeats_5_folds
-classification,SynTemp,syntemp_r2,grouped_5_repeats_5_folds
-classification,TPL,tpl_b,grouped_5_repeats_5_folds
-classification,TPL,tpl_ub,grouped_5_repeats_5_folds
-classification,USPTO50K,uspto50k_b,grouped_5_repeats_5_folds
-classification,USPTO50K,uspto50k_ub,grouped_5_repeats_5_folds
+classification,USPTO patents,mech_1,grouped_5_repeats_5_folds
+classification,USPTO patents,mech_2,grouped_5_repeats_5_folds
+classification,USPTO patents,schneider_b,grouped_5_repeats_5_folds
+classification,USPTO patents,schneider_ub,grouped_5_repeats_5_folds
+classification,USPTO patents,syntemp_r0,grouped_5_repeats_5_folds
+classification,USPTO patents,syntemp_r1,grouped_5_repeats_5_folds
+classification,USPTO patents,syntemp_r2,grouped_5_repeats_5_folds
+classification,USPTO patents,tpl_b,grouped_5_repeats_5_folds
+classification,USPTO patents,tpl_ub,grouped_5_repeats_5_folds
+classification,USPTO patents,uspto50k_b,grouped_5_repeats_5_folds
+classification,USPTO patents,uspto50k_ub,grouped_5_repeats_5_folds
 clustering,ECReact,ecreact_1,known_k_10_seeds
 clustering,ECReact,ecreact_2,known_k_10_seeds
 clustering,ECReact,ecreact_3,known_k_10_seeds
-clustering,Mech,mech_1,known_k_10_seeds
-clustering,Mech,mech_2,known_k_10_seeds
-clustering,Schneider,schneider_b,known_k_10_seeds
-clustering,Schneider,schneider_ub,known_k_10_seeds
-clustering,SynTemp,syntemp_r0,known_k_10_seeds
-clustering,TPL,tpl_b,known_k_10_seeds
-clustering,TPL,tpl_ub,known_k_10_seeds
-clustering,USPTO50K,uspto50k_b,known_k_10_seeds
-clustering,USPTO50K,uspto50k_ub,known_k_10_seeds
+clustering,USPTO patents,mech_1,known_k_10_seeds
+clustering,USPTO patents,mech_2,known_k_10_seeds
+clustering,USPTO patents,schneider_b,known_k_10_seeds
+clustering,USPTO patents,schneider_ub,known_k_10_seeds
+clustering,USPTO patents,syntemp_r0,known_k_10_seeds
+clustering,USPTO patents,tpl_b,known_k_10_seeds
+clustering,USPTO patents,tpl_ub,known_k_10_seeds
+clustering,USPTO patents,uspto50k_b,known_k_10_seeds
+clustering,USPTO patents,uspto50k_ub,known_k_10_seeds
 yield,Buchwald-Hartwig HTE,bh_classic,bh_published_ood;bh_random
 yield,Buchwald-Hartwig HTE,ncs_bh,ncs_cluster_ood
 yield,Suzuki-Miyaura HTE,suzuki_hte,suzuki_random
