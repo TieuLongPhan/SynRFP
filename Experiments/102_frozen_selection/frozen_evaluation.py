@@ -19,6 +19,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -316,6 +317,14 @@ def summarize_outer(outer, root):
     same_or_write(root/"policy_secondary.json",secondary)
 
 
+def fit_with_storage_reserve(job):
+    import fit as F
+    floor=(40*1024+256)*1024**2
+    if shutil.disk_usage(F.STATE["root"]).free < floor:
+        raise RuntimeError("Local output volume has reached its reserve")
+    return F.fit_job(job)
+
+
 def fit(args, manifest):
     import fit as F
 
@@ -346,7 +355,11 @@ def fit(args, manifest):
             indicators=np.empty((len(y),0),np.float32),folds=folds)})
         jobs=[(name,CONFIG,arm,r,f) for (r,f),arm in product(folds,ARMS)]
         with ProcessPoolExecutor(max_workers=args.jobs,initializer=F.init_worker) as pool:
-            cells=list(pool.map(F.fit_job,jobs))
+            cells=[]
+            for i,result in enumerate(pool.map(fit_with_storage_reserve,jobs),1):
+                cells.append(result)
+                if i%25==0:
+                    print(name,args.placement,f"{i}/300 verified fits",flush=True)
         assert len(cells)==300
         c=pd.DataFrame(cells)
         metric="mcc" if classification else "rmse"
