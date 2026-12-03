@@ -1,24 +1,52 @@
 {
   "schema": "synrfp-request102a-source-audit-v1",
-  "status": "candidate_audit_complete_frozen_roster_pending",
+  "status": "eligible_source_list_awaiting_confirmation",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "request94_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c",
   "audit_script_release": "6e368a75f15ee11ee3d227cfa58307452736f987",
-  "candidate_cohorts": 9,
+  "candidate_cohorts": 12,
   "benchmark_rosters": 29,
   "benchmark_table_rows": 1986209,
-  "candidate_roster_rows": 261,
+  "candidate_roster_rows": 348,
   "features": 0,
   "fits": 0,
   "environment": {
     "python": "3.12.7",
     "rdkit": "2025.3.3",
-    "pyarrow": "21.0.0"
+    "pyarrow": "21.0.0",
+    "scaffold_python": "3.11.15",
+    "scaffold_rdkit": "2026.03.4",
+    "scaffold_sklearn": "1.9.0",
+    "openpyxl": "3.1.5"
   },
   "outputs_sha256": {
+    "audit_chemlex.json": "b006b6162193a07e45748a20dc1e88e6fb93798a4276c8e48d22ca2239e5b2a8",
     "audit_expanded.json": "8808bd18d35504d49c9904b38fce125ab02b909482ab06a713cba6ffe4e84c66",
-    "candidates.csv": "bbe5abd1d60eb4d3ed274aefdc88624c61563e04e9094f2fcd996e3dfd433c9b",
-    "note.md": "37fe87e1a9096ef9d5fa41dddb52e95e68dfb19400945d704b8748fa72185f54",
-    "overlap_expanded.csv": "3b8baba3d2e3cf86729f52fce824a743801eaea3785a92e2784953ada7f33004"
+    "audit_mannich.json": "b5ea2814900aa4fde70c84c7042e5f76e9a855a13c49faff56af43249733a569",
+    "audit_phase_ii.json": "1825c225d90239bca8584d823786cbadedae11a29974fa92f8ff0651febfd378",
+    "candidates.csv": "f38f01295b26c105aeb5d9f199d555759b04dbaaf1cb32ac011e5c0c6d86cade",
+    "eligible_sources.json": "8740221dd9b312269dac971aedccfc5aaa62d3fdf7aeee57b15e2c80ba8a4b91",
+    "nicolit_refusals_overlap_bound.csv": "3a9c9b54dab5eb2abf8c4533fbd7802b45cb5fc33e8407f0963eae8e286d6246",
+    "note.md": "f1289d88df85ecfd857dca27694bb3d10597e118f7094a80a6b6e0301b014760",
+    "overlap_chemlex.csv": "bedc4396f02f948635ac18298ec61439b4a36ad7e9b71c801823a70eb65b658d",
+    "overlap_expanded.csv": "3b8baba3d2e3cf86729f52fce824a743801eaea3785a92e2784953ada7f33004",
+    "overlap_mannich.csv": "721af07659e00e055982406854181e63a7d6c43c760625622b6f03835cdc24dd",
+    "overlap_phase_ii.csv": "e2300edd354d968cfaf04d4a6f900293a24444587d7dd1162b820c9456e51345",
+    "reference_refusals_overlap_bound.csv": "a714d2e8bcb38f24c368ab3a0acfc0290b62aa2a9d76be42e480cac1882fd5d3",
+    "scaffold_folds.csv": "b98b054f3ad0086a4ea2919cc1e5e67b67fa6c0494558f685fa41a05295b29dd"
+  },
+  "selected_sources": 8,
+  "selected_classification_sources": 3,
+  "selected_regression_sources": 5,
+  "selected_labeled_rows": 27618,
+  "selected_source_roster_rows": 232,
+  "nicolit_refusal_bound_rows": 145,
+  "reference_refusal_bound_rows": 48,
+  "source_tools_sha256": {
+    "audit_nicolit_refusals.py": "eed1703bd91e4693173aa47e723f0bbdb9b3d188232e75bf92f803f8edf2a65e",
+    "audit_reference_refusals.py": "8005295caf6416c4317496f5aeac7bf8a35b924255514e2ebaa4c26e540cfe22",
+    "audit_scaffolds.py": "2fe0e180a83cb8a9033828c1a45f50fb7236e268a65b75eebf08a5965a2fce52",
+    "audit_sources.py": "70753453795839db2723d0c61e7377d7c96881cf255a7178dfb4d5da4d651ccc",
+    "freeze_sources.py": "13a0e4b953bfcddf275d9a1e2ebc1806109735a1667bd86da6a6c2b0dbdf9093"
   }
 }

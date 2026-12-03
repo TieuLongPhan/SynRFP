@@ -1,0 +1,343 @@
+{
+  "rdkit": "2025.03.3",
+  "candidates": {
+    "chemlex_amide_conversion": {
+      "task": "regression",
+      "released_files_sha256": {
+        "chemlex_Chemlex_Acidamine_Wetlab_Data.xlsx": "a744e3404140cd198d4b4beb85890545763a23e6cca140d21d93e91c8bcf9773"
+      },
+      "rows": 11669,
+      "target_classes": null,
+      "missing_targets": 0,
+      "distinct_structural_keys": 8091,
+      "unresolved_rows": 0
+    }
+  },
+  "benchmark_tables": [
+    {
+      "roster": "classification/schneider_u",
+      "endpoints": [
+        "schneider_ub"
+      ],
+      "source_file": "schneider_u.csv.gz",
+      "sha256": "69d81c5acb669244eec4c31214e947782775564e286cd6f5f9e10856e5c10c29",
+      "rows": 50000,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 50000
+    },
+    {
+      "roster": "classification/schneider_b",
+      "endpoints": [
+        "schneider_b"
+      ],
+      "source_file": "schneider_b.csv.gz",
+      "sha256": "17306273a5e9fd2e6dc198dffdf25471b6009f8de4172b797b65d086e71d3bcf",
+      "rows": 50000,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 50000
+    },
+    {
+      "roster": "classification/tpl_u",
+      "endpoints": [
+        "tpl_ub"
+      ],
+      "source_file": "tpl_u.csv.gz",
+      "sha256": "1376cc2dcdbe4e1cb94228dde6b3ba7bde76cf64e056bce34e1b5c99969f38e6",
+      "rows": 445115,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 445114
+    },
+    {
+      "roster": "classification/tpl_b",
+      "endpoints": [
+        "tpl_b"
+      ],
+      "source_file": "tpl_b.csv.gz",
+      "sha256": "b56ec94b4a68938cf5b789bddc192f68846de8a9f7673da979b1793436365300",
+      "rows": 445115,
+      "unresolved_rows": 1,
+      "product_prescreen_exclusions": 445114
+    },
+    {
+      "roster": "classification/uspto_50k_u",
+      "endpoints": [
+        "uspto50k_ub"
+      ],
+      "source_file": "uspto_50k_u.csv.gz",
+      "sha256": "07d64516778000bc93a1ad96537364263492d812c451aec9d2057b01d9acc20e",
+      "rows": 50016,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 50016
+    },
+    {
+      "roster": "classification/uspto_50k_b",
+      "endpoints": [
+        "uspto50k_b"
+      ],
+      "source_file": "uspto_50k_b.csv.gz",
+      "sha256": "ea7770bacaeaf23c7ecb456e7a1550ebc154091e7ef7b911ad09e0c32304c76f",
+      "rows": 50016,
+      "unresolved_rows": 3,
+      "product_prescreen_exclusions": 50013
+    },
+    {
+      "roster": "classification/syntemp",
+      "endpoints": [
+        "syntemp_r0",
+        "syntemp_r1",
+        "syntemp_r2"
+      ],
+      "source_file": "syntemp.csv.gz",
+      "sha256": "ef93462353bcf2c9d855f9255a6c837355e70ea21221d90df8d0ba50a0689cab",
+      "rows": 43441,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 43441
+    },
+    {
+      "roster": "classification/ecreact",
+      "endpoints": [
+        "ecreact_1",
+        "ecreact_2",
+        "ecreact_3"
+      ],
+      "source_file": "ecreact.csv.gz",
+      "sha256": "ff6b45dd11ad2e3c9e0061bbdb19def4521b6ee5d84688f32a03250f29670241",
+      "rows": 185734,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 185734
+    },
+    {
+      "roster": "classification/mech",
+      "endpoints": [
+        "mech_1",
+        "mech_2"
+      ],
+      "source_file": "mech.csv.gz",
+      "sha256": "2014745c8a555dc23b9f82901895d32a976c35be8d4e595d148f46c81f2000ec",
+      "rows": 31673,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 31673
+    },
+    {
+      "roster": "barrier/gdb7",
+      "endpoints": [
+        "gdb7"
+      ],
+      "source_file": "gdb7.csv.gz",
+      "sha256": "1ae8aa6e6cdaca183a3923d26d2612ae42a14cc4540d4dae4fdd82773591eace",
+      "rows": 11926,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 11926
+    },
+    {
+      "roster": "barrier/cyclo",
+      "endpoints": [
+        "cyclo"
+      ],
+      "source_file": "cyclo.csv.gz",
+      "sha256": "f0a9431516df1edf3dd24a0a6d3054213b5315c2ada084f6f58c2ff936b38ecf",
+      "rows": 5269,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 5269
+    },
+    {
+      "roster": "barrier/snar",
+      "endpoints": [
+        "snar"
+      ],
+      "source_file": "snar.csv.gz",
+      "sha256": "3c825bf650d62f7ff3fee56a480729c378a76a982c1df133f4a90bd258fd71d2",
+      "rows": 503,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 503
+    },
+    {
+      "roster": "barrier/e2",
+      "endpoints": [
+        "e2"
+      ],
+      "source_file": "e2.csv.gz",
+      "sha256": "34e13354e90af80964e7a7a22ce5a02417e8562702ce42f935b80b2026f3574b",
+      "rows": 1264,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 1264
+    },
+    {
+      "roster": "barrier/sn2",
+      "endpoints": [
+        "sn2"
+      ],
+      "source_file": "sn2.csv.gz",
+      "sha256": "09b97b8e714adc93fa91174d55ec2e90c9d01609f0a2ad08072e67c9fd4b4f00",
+      "rows": 2361,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 2361
+    },
+    {
+      "roster": "barrier/e2sn2",
+      "endpoints": [
+        "e2sn2"
+      ],
+      "source_file": "e2sn2.csv.gz",
+      "sha256": "31aea308a93047222193f5a2c22df5e1c572d8ddd1b463cbd822084fe874479e",
+      "rows": 3625,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 3625
+    },
+    {
+      "roster": "barrier/b97xd3",
+      "endpoints": [
+        "b97xd3"
+      ],
+      "source_file": "b97xd3.csv.gz",
+      "sha256": "00cc066a7417e7336f36b4062c6fcfc450a5e1ec328e9cb92dbe936eef900bdc",
+      "rows": 16365,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 16365
+    },
+    {
+      "roster": "barrier/rdb7",
+      "endpoints": [
+        "rdb7"
+      ],
+      "source_file": "rdb7.csv.gz",
+      "sha256": "380680441990a353b7b54baa598ba4647902a9b42ac1f0d0ec873d7edcab13f1",
+      "rows": 23852,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 23852
+    },
+    {
+      "roster": "barrier/rgd1",
+      "endpoints": [
+        "rgd1"
+      ],
+      "source_file": "rgd1.csv.gz",
+      "sha256": "8daebf7cb7c66aa611dd32fdc01296d1f9a52c5ba44715ec44998c6484596847",
+      "rows": 353984,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 353984
+    },
+    {
+      "roster": "yield/bh_classic",
+      "endpoints": [
+        "bh_random",
+        "bh_published_ood"
+      ],
+      "source_file": "bh_classic.csv.gz",
+      "sha256": "8b728455669eb474bf210e499d778cd4fb572512eb8f4635163cc4c3d11c2d09",
+      "rows": 3955,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 3955
+    },
+    {
+      "roster": "yield/ncs_bh",
+      "endpoints": [
+        "ncs_cluster_ood"
+      ],
+      "source_file": "ncs_bh.csv.gz",
+      "sha256": "81f69510f9e75c00a15e88dc443bf52fec9b1ceeedc6ca73be6dab9eddd012e8",
+      "rows": 27497,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 27497
+    },
+    {
+      "roster": "yield/suzuki_hte",
+      "endpoints": [
+        "suzuki_random"
+      ],
+      "source_file": "suzuki_hte.csv.gz",
+      "sha256": "58dbb4d14c7551d5aeeeaaa88ec19bf4d2e7a727f0bbd547876686313d4e9262",
+      "rows": 5760,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 5760
+    },
+    {
+      "roster": "yield/uspto_yield",
+      "endpoints": [
+        "uspto_grouped"
+      ],
+      "source_file": "uspto_yield.csv.gz",
+      "sha256": "7a63083ff65e0bd1c27750d01a5204665ab919108c19748d5263521038866df8",
+      "rows": 143535,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 143535
+    },
+    {
+      "roster": "request94/ehreact_activity",
+      "endpoints": [
+        "ehreact_activity"
+      ],
+      "source_file": "ehreact_activity.parquet",
+      "sha256": "ff204ddb6ca1fcb17839f5fb3eceb1dd849ae0db00a4966aa4c3a15747922da8",
+      "rows": 1943,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 1943
+    },
+    {
+      "roster": "request94/ehreact_system",
+      "endpoints": [
+        "ehreact_system"
+      ],
+      "source_file": "ehreact_system.parquet",
+      "sha256": "fcce9ee533fb73362d4998b2050d7a180d180d735d0d4c7f17d21ac8906d3c4d",
+      "rows": 1943,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 1943
+    },
+    {
+      "roster": "request94/hitea_reaction_class",
+      "endpoints": [
+        "hitea_reaction_class"
+      ],
+      "source_file": "hitea_reaction_class.parquet",
+      "sha256": "0152a03f0692e5b2a89cdd91bfcb5262edc48c9a13ebdc65c1a4ed252d7938cf",
+      "rows": 290,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 290
+    },
+    {
+      "roster": "request94/hitea_yield",
+      "endpoints": [
+        "hitea_yield"
+      ],
+      "source_file": "hitea_yield.parquet",
+      "sha256": "c22345e21ec776d0e057caac5f78b1c91d6ed7d65cc510b020bc3727f7a6a042",
+      "rows": 10000,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 10000
+    },
+    {
+      "roster": "request94/phosphatase_conversion",
+      "endpoints": [
+        "phosphatase_conversion"
+      ],
+      "source_file": "phosphatase_conversion.parquet",
+      "sha256": "034f747607dcd6d4c2dc43169a2da566768d4f9c35bc383d7ff2414645854160",
+      "rows": 10000,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 10000
+    },
+    {
+      "roster": "request94/rad6re_enthalpy",
+      "endpoints": [
+        "rad6re_enthalpy"
+      ],
+      "source_file": "rad6re_enthalpy.parquet",
+      "sha256": "8fef4ec8afee12bca2e55744f54805d3c90aa4b32e09885b36d9e4bee4e69c65",
+      "rows": 10000,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 10000
+    },
+    {
+      "roster": "request94/synepd_reaction_name",
+      "endpoints": [
+        "synepd_reaction_name"
+      ],
+      "source_file": "synepd_reaction_name.parquet",
+      "sha256": "7febeb2f78539921718afd79484c62d4e3a734439854c9ce679f11cbb03c278b",
+      "rows": 1027,
+      "unresolved_rows": 0,
+      "product_prescreen_exclusions": 1027
+    }
+  ]
+}

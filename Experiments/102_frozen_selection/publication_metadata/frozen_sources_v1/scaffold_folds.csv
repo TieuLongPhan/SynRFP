@@ -1,0 +1,9 @@
+source_id,release_rows,evaluation_rows,scaffold_groups,acyclic_product_rows,smallest_outer_train_groups,smallest_outer_test_rows,smallest_inner_train_groups,smallest_inner_test_rows,outer_folds,inner_folds,missing_training_class_folds,classification_constant_test_folds,selector_sha256,status
+marts_db_mechanism,3395,3395,610,781,488,430,390,245,25,125,41,0,67de697208037b53d827f5ddd129251c002617edae083f9747a8589612d110bf,eligible
+nicolit_mechanism,1813,1813,207,0,165,109,132,47,25,125,3,0,110bf60bc051819a4273fb5c9a657e83b4ef4ac486b22da334655d7dbef0e60a,eligible
+metxbiodb_human_phase_ii,614,614,358,15,286,81,228,64,25,125,147,0,8c34812a64e0166ff64ee55c5807e58ed2d6e76e99cc0fdeebc3363f6689c855,eligible
+general_scope_aryl_yield,1536,1536,35,0,28,168,22,120,25,125,0,0,309c89e539fa4db4ca20911ae36ad8ade293661672f064d5d9bdc107c8505d20,eligible
+hte_os_suzuki_lc_area,3426,3426,7,0,5,180,4,180,25,125,0,0,ee6e8534e22e29609922ab4df0dbb4c11e5d509f607331c35b0a399d7a33a28b,eligible
+slap_lcms_ratio,1152,1150,242,0,193,89,154,78,25,125,0,0,83e8c2c5190eb6c0d7d034aeafcb367c9ae9930aedf7d229801638fe48b1ebc5,eligible
+mannich_enantiomeric_excess,4015,4015,442,24,353,454,282,309,25,125,0,0,8af04d63eb526da249d8685b93c3aed1bf0e461f98b5fc5cb4e8a15132cc987c,eligible
+chemlex_amide_conversion,11669,11669,5475,63,4380,2132,3504,1682,25,125,0,0,8abd294258bd5ccc5e941a15116b88568bcf20196ca96ef95721ce7b169c9b37,eligible

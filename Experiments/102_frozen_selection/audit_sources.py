@@ -11,7 +11,6 @@ import math
 import re
 from pathlib import Path
 
-import pyarrow.parquet as pq
 from rdkit import Chem, RDLogger, rdBase
 
 
@@ -47,8 +46,25 @@ def sha256(path):
 
 def rows(path, delimiter=","):
     if path.suffix == ".parquet":
+        import pyarrow.parquet as pq
+
         return (row for batch in pq.ParquetFile(path).iter_batches() for row in batch.to_pylist())
+    if path.suffix == ".xlsx":
+        return workbook_rows(path)
     return delimited_rows(path, delimiter)
+
+
+def workbook_rows(path):
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        values = workbook["Sheet1"].iter_rows(values_only=True)
+        header = next(values)
+        for row in values:
+            yield dict(zip(header, row, strict=True))
+    finally:
+        workbook.close()
 
 
 def delimited_rows(path, delimiter):
@@ -194,6 +210,10 @@ def additional_candidates(folder):
          "product_1_area%"),
         ("slap_lcms_ratio", "regression", "slap_S1.csv",
          ("Aldehyde 1", "bifunctional reagent", "Aldehyde 2"), ("Product",), (), "lcms_ratio"),
+        ("chemlex_amide_conversion", "regression", "chemlex_Chemlex_Acidamine_Wetlab_Data.xlsx",
+         ("Acid", "Amine"), ("Products",), ("Reagents", "Solvent"), "Conversion"),
+        ("mannich_enantiomeric_excess", "regression", "mannich_dataset.csv",
+         ("electrophile", "nucleophile"), ("product",), ("organocatalyst",), "ee"),
     )
     for name, kind, file, substrates, products, agents, target in definitions:
         path = folder / file
@@ -275,7 +295,7 @@ def audit(folder, runroot, r94, output, selected):
             "rows": len(records),
             "target_classes": len(labels) if kind == "classification" else None,
             "missing_targets": labels.get("", 0) if kind == "classification" else sum(
-                count for target, count in labels.items() if not target or not math.isfinite(float(target))
+                count for target, count in labels.items() if target in (None, "") or not math.isfinite(float(target))
             ),
             "distinct_structural_keys": len(lookups[2]),
             "unresolved_rows": refused,
