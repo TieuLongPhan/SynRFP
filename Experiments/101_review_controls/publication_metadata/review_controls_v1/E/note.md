@@ -1,0 +1,3 @@
+# D-MPNN test membership
+
+All 270 ordered test-row lists match across the nine activation-barrier endpoints, 25 random folds and five grouped folds per endpoint. The fingerprint is the manuscript's WL radius-2, parity D+U default. The two Study 14 reference endpoints are Cyclo and GDB7. The other references use the published Study 40 archive with the full-row RGD1 overlay. For these seven endpoints, source-table crosswalks convert the fingerprint archive's zero-based row IDs into the reference's named IDs. The scalar ledger records both counts, intersection sizes, and prediction archive hashes. No fits were started.

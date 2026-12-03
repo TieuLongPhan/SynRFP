@@ -1,5 +1,4 @@
 """Read-only decomposition and barrier test-membership replay for Request 101."""
-import csv
 from hashlib import file_digest
 import json
 from pathlib import Path
@@ -130,53 +129,67 @@ def membership(out):
     dp_path = P72/"dmpnn/all_matched_cells.csv"
     f = pd.read_csv(fp_path,keep_default_na=False)
     d = pd.read_csv(dp_path,keep_default_na=False)
-    f = f[(f.method=="synrfp_default") & f.split.str.fullmatch(r"(group_cv_f[0-4]|cv_r[0-4]_f[0-4])")]
-    d["dataset"]=d.dataset.replace({"cycloadd":"cyclo"})
+    full_cv = r"(group_cv_f[0-4]|cv_r[0-4]_f[0-4])"
+    f = f[(f.method=="synrfp_optimal") & f.split.str.fullmatch(full_cv)]
+    assert f.configuration.eq("synrfp-wl-r2-b2048-parity-delta_union").all()
     targets=d.dataset.map(TARGET)
-    d = d[(d.target==targets) & d.split.str.fullmatch(r"(group_cv_f[0-4]|cv_r[0-4]_f[0-4])")]
-    assert len(f)==270 and len(d)==240
+    d = d[(d.target==targets) & d.split.str.fullmatch(full_cv)]
+    assert len(f)==270 and len(d)==210
     d = {(r.dataset,r.split): r for r in d.itertuples(index=False)}
     grouped_path = P72/"dmpnn/grouped_cyclo_gdb7/cells.csv"
-    gdb7 = pd.read_csv(grouped_path).query("dataset == 'gdb7'").set_index("split")
+    random_path = P72/"dmpnn/primary14_random_5x5_cells.csv"
+    primary_grouped = pd.read_csv(grouped_path).set_index(["dataset","split"])
+    primary_random = pd.read_csv(random_path).set_index(["dataset","split"])
+    native = Path("/var/tmp/synrfp-labhhc4-storage/runs")
+    crosswalks, inputs = {}, {}
+    for dataset in set(TARGET)-{"cyclo","gdb7"}:
+        source = native/"properties_allfps_v1/tables"/f"{dataset}.csv.gz"
+        table = pd.read_csv(source,usecols=["row_id","r_id"],dtype={"r_id":str})
+        assert table.row_id.is_unique and table.r_id.is_unique
+        crosswalks[dataset] = table.set_index("row_id").r_id
+        inputs[dataset] = sha(source)
     rows=[]
     for r in f.itertuples(index=False):
         dataset,split=r.dataset,r.split
-        protocol = "reactant_grouped" if split.startswith("group") else "random"
-        ids,fp_h = get_rows(r)
-        ref = d.get((dataset,split))
-        row=dict(dataset=dataset,protocol=protocol,split=split,n_fingerprint=len(ids),fingerprint_evaluation_sha256=fp_h)
-        if ref is None:
-            assert dataset=="gdb7"
-            folder = (Path("/var/tmp/synrfp-labhhc4-storage/runs/barrier_allfps_v1/models/gdb7")
-                      /f"{split}_f100"/"chemprop_v2_default")
-            wrapper = read(folder/"result.json")
-            result = read(folder/"chemprop/result.json")
-            e = artifact(folder/"chemprop/result.json",result,"test_predictions.npz")
+        grouped = split.startswith("group")
+        protocol = "reactant_grouped" if grouped else "random"
+        ids, fp_h = get_rows(r)
+        if dataset in ("cyclo","gdb7"):
+            check = (primary_grouped if grouped else primary_random).loc[(dataset,split)]
+            folder = native/"barrier_allfps_v1/models"/dataset/f"{split}_f100"/"chemprop_v2_default"
+            wrapper = folder/"result.json"
+            checked(wrapper,check.native_result_sha256 if grouped else check.result_sha256)
+            metadata = read(wrapper)
+            p = folder/"chemprop/result.json"
+            checked(p,metadata["artifacts"]["chemprop/result.json"])
+            assert metadata["split_sha256"] == r.split_sha256 == check.split_sha256
+            result = read(p)
             assert result["checkpoint_replay_bit_identical"] and result["split_id"] == split
-            if protocol == "reactant_grouped":
-                check = gdb7.loc[split]
-                assert sha(folder/"result.json") == check.native_result_sha256
-                assert sha(folder/"chemprop/result.json") == check.chemprop_result_sha256
-                assert sha(e) == check.test_predictions_sha256
-            assert wrapper["split_sha256"] == r.split_sha256
-            ids2 = array(e,"r_id").astype(str)
-            assert len(ids2) == result["n_test"] and len(set(ids2)) == len(ids2)
-            intersection = len(set(ids)&set(ids2))
-            row.update(n_dmpnn=len(ids2),n_intersection=intersection,
-                       status="identical" if intersection==len(ids)==len(ids2) else "different_membership",
-                       dmpnn_evaluation_sha256=sha(e))
+            e = artifact(p,result,"test_predictions.npz")
+            if grouped:
+                checked(p,check.chemprop_result_sha256)
+                checked(e,check.test_predictions_sha256)
+            expected_n = int(result["n_test"])
+            comparison_archive = "study14"
         else:
-            p=checked(ref.result_path,ref.result_sha256)
-            e=artifact(p,read(p),"test_predictions.npz")
-            ids2=array(e,"r_id").astype(str)
-            assert len(ids2)==int(ref.n_test) and len(set(ids2))==len(ids2)
-            intersection=len(set(ids)&set(ids2))
-            row.update(n_dmpnn=len(ids2),n_intersection=intersection,
-                       status="identical" if intersection==len(ids)==len(ids2) else "different_membership",
-                       dmpnn_evaluation_sha256=sha(e))
-        rows.append(row)
+            ref = d[dataset,split]
+            p = checked(ref.result_path,ref.result_sha256)
+            e = artifact(p,read(p),"test_predictions.npz")
+            ids = crosswalks[dataset].loc[ids.astype(int)].to_numpy(str)
+            expected_n = int(ref.n_test)
+            comparison_archive = "study40_or_fullrow_rgd1"
+        ids2 = array(e,"r_id").astype(str)
+        assert len(ids2)==expected_n and len(set(ids2))==len(ids2)
+        intersection=len(set(ids)&set(ids2))
+        rows.append(dict(dataset=dataset,protocol=protocol,split=split,n_fingerprint=len(ids),
+                         n_dmpnn=len(ids2),n_intersection=intersection,
+                         status="identical" if intersection==len(ids)==len(ids2) else "different_membership",
+                         ordered_rows_match=bool(np.array_equal(ids,ids2)),comparison_archive=comparison_archive,
+                         fingerprint_evaluation_sha256=fp_h,dmpnn_evaluation_sha256=sha(e)))
     pd.DataFrame(rows).sort_values(["dataset","protocol","split"]).to_csv(out/"barrier_test_membership.csv",index=False)
-    return {"fingerprint_table_sha256":sha(fp_path),"dmpnn_table_sha256":sha(dp_path)}
+    return {"fingerprint_table_sha256":sha(fp_path),"dmpnn_table_sha256":sha(dp_path),
+            "cyclo_gdb7_grouped_table_sha256":sha(grouped_path),
+            "cyclo_gdb7_random_table_sha256":sha(random_path),"source_crosswalks_sha256":inputs}
 
 
 if __name__ == "__main__":

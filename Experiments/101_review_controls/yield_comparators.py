@@ -202,8 +202,9 @@ def expanded_fit(task):
 
 
 def expanded_panel(args):
-    from fit98 import initialize
-    from prepare98 import sha
+    def sha(path):
+        with Path(path).open("rb") as stream:
+            return file_digest(stream,"sha256").hexdigest()
 
     plan_path = args.expanded_plan
     plan = json.loads(plan_path.read_text())
@@ -226,6 +227,10 @@ def expanded_panel(args):
         np.testing.assert_array_equal(actual,expected)
         np.savez(args.out/"expanded_features.npz",concatenated_sides=sides,mirji_morgan=morgan,
                  plan_sha256=sha(plan_path),script_sha256=sha(__file__))
+    print(f"Verified {len(y)} D+U rows against Request 98",flush=True)
+    if args.encode_only:
+        return
+    from fit98 import initialize
     STATE.update(out=args.out, y=y, DU=expected, concatenated_sides=sides, mirji_morgan=morgan)
     parts = [p for p in plan["splits"] if p["dataset"]=="ncs_bh"]
     assert len(parts)==40
@@ -251,6 +256,7 @@ def main():
     p.add_argument("mode",choices=("matched","expanded"))
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--jobs",type=int,required=True)
+    p.add_argument("--encode-only",action="store_true")
     for flag in ("e1-data","e1-archive","expanded-plan","expanded-table"):
         p.add_argument(f"--{flag}",type=Path)
     args=p.parse_args()

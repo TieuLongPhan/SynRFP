@@ -4,11 +4,11 @@
   "complete": [
     "A",
     "B",
-    "D"
+    "C",
+    "D",
+    "E"
   ],
   "in_progress": [
-    "C",
-    "E",
     "F_filter_lineage",
     "G"
   ],
@@ -22,10 +22,16 @@
     "B/identity_bootstrap.csv": "cd2b575e14ef86f3907a65ad3c6069320189bc99d5c9359f5db5ac63766b0800",
     "B/identity_classes.csv": "9fcc68c18e639a53af715b5d2a958ed26abece92b69924ba043814977689c74f",
     "B/identity_gaps.csv": "9eab420a6367be07f896deda237714b769ff11558bd8e94763dc4a9a24e4278d",
-    "B/note.md": "ced79236efa8f917623b859477785291bfa78b35b5ca790b335b81305d3157e4",
+    "B/note.md": "314a4348cd68396d8365058a3b3cf1eed99acc3a0dba6b6f2ac3de797cec1e7f",
+    "C/note.md": "0357b9a3e5dc1ae9ceafb95f383cadf05e575f7a5a9373dcb18e43074449e381",
+    "C/unseen_yield_cells.csv": "5270bfe8a17b834417bc3011ca1cc5d564a0ce466b7ac04bd6e1927a5c2e432d",
+    "C/unseen_yield_tests.csv": "bb2882f650e88bdbd2c00adca73acbda8fb9f4ae10b7d2dd63afa39059c22c3a",
     "D/decomposition_receipt.json": "2d8615e9557052fc035c12c9c585bd8c9cd7b5bad8ab1f18d180651e070f5c5d",
     "D/note.md": "5a297db59bff32315af29116a070d9e77c1963c2b09d6f84c252833f3158b783",
     "D/target_gain_decomposition.csv": "295884029562e64bf171013ff67d9fed05197dd0a3a78cbdf96680fbdbc470f4",
+    "E/barrier_test_membership.csv": "84cbbc620f6aaaaa4717d773438eed951e43ec499ebd144e147ea8ccd1ab00da",
+    "E/membership_receipt.json": "9a98f0fd030103037eb8a1e75e8a8d2cea49cf31c28faadb9d545d7f4f2f85d8",
+    "E/note.md": "18fc48c64d29ae35cb0a0f42015e3113d665da37573ab705e2d08bf428321aee",
     "F/note.md": "6172404d81dcf0880df2a954127356e26353c2e052650dac378c7e285a32f6bf",
     "F/snar_counts.csv": "1cc54e3ad107c1da00826aabf5ea31f30223d7e6fd954cc29300832cb37ec2f0",
     "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c"
