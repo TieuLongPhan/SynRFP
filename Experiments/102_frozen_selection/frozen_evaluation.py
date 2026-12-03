@@ -10,6 +10,7 @@ that JSON under Experiments/102_frozen_selection/publication_metadata.
 """
 
 import argparse
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import file_digest
 from importlib.metadata import version
@@ -84,10 +85,40 @@ def scaffold(rxn):
     molecules=[Chem.MolFromSmiles(s) for s in product.split(".")]
     if not all(molecules):
         raise ValueError(f"Cannot assign a scaffold to the released equation: {rxn}")
+    for mol in molecules:
+        for atom in mol.GetAtoms():
+            atom.SetAtomMapNum(0)
     mol=max(molecules,key=lambda m:(m.GetNumHeavyAtoms(),Chem.MolToSmiles(m)))
-    for atom in mol.GetAtoms():
-        atom.SetAtomMapNum(0)
-    return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or Chem.MolToSmiles(mol,isomericSmiles=False)
+    return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or Chem.MolToSmiles(mol)
+
+
+def literal_precursor_tokens(left, tok, EF):
+    from synkit.IO.mol_to_graph import MolToGraph
+    from synrfp.graph.molecule import Molecule
+
+    counts=Counter()
+    recovered=0
+    for component in left.split("."):
+        mol=Chem.MolFromSmiles(component)
+        if mol is None:
+            mol=Chem.MolFromSmiles(component,sanitize=False)
+            if mol is None:
+                raise ValueError("The pinned literal precursor has unreadable atom or bond syntax")
+            mol.UpdatePropertyCache(strict=False)
+            Chem.GetSymmSSSR(mol)
+            # Preserve every written bond and formal charge. Use this descriptor
+            # only for the exact D diagnostic, never the strict fit archive.
+            graph=MolToGraph(node_attrs=EF.NODE_ATTRS,edge_attrs=EF.EDGE_ATTRS,
+                             include_stereo_descriptors=False).transform(mol,drop_non_aam=False)
+            assert graph.number_of_nodes()==mol.GetNumAtoms()
+            assert graph.number_of_edges()==mol.GetNumBonds()
+            counts.update(tok.tokens_graph(Molecule.from_nx_graph(graph),2))
+            recovered+=1
+        else:
+            strict=EF.Reaction.from_rsmi(component+">>"+component,agents=EF.AGENTS)
+            counts.update(tok.tokens_graph(strict.reactant,2))
+    assert recovered==1, "Expected one independently audited literal precursor component"
+    return counts
 
 
 def encode(args, manifest):
@@ -109,13 +140,37 @@ def encode(args, manifest):
         has_agents=frame.rxn.str.split(">").str[1].ne("").any()
         if has_agents and entry.get("middle_policy")!="both":
             raise ValueError(f"An audited spectator convention is required for the middle field of {name}")
+        refused=set(entry.get("strict_refusal_rows",[]))
+        literal=set(entry.get("literal_precursor_rows",[]))
+        if refused and (not classification or not literal<=refused):
+            raise ValueError("The audited refusal profile is scoped to classification")
+        refused_rxn={frame.rxn.iat[i]: i in literal for i in refused}
+        assert set(np.flatnonzero(frame.rxn.isin(refused_rxn)))==refused
+        observed_refused=set()
         unique={}
         for reaction in dict.fromkeys(frame.rxn):
-            mol=EF.Reaction.from_rsmi(reaction,agents=EF.AGENTS)
-            r,p=(tok.tokens_graph(side,2) for side in (mol.reactant,mol.product))
+            try:
+                mol=EF.Reaction.from_rsmi(reaction,agents=EF.AGENTS)
+            except ValueError:
+                if reaction not in refused_rxn:
+                    raise
+                observed_refused.add(reaction)
+                left,_,right=reaction.split(">")
+                if refused_rxn[reaction]:
+                    r=literal_precursor_tokens(left,tok,EF)
+                    endpoint=EF.Reaction.from_rsmi(right+">>"+right,agents="drop")
+                    p=tok.tokens_graph(endpoint.product,2)
+                else:
+                    # The same separately listed spectators cancel from full D.
+                    endpoints=EF.Reaction.from_rsmi(reaction,agents="drop")
+                    r,p=(tok.tokens_graph(side,2) for side in (endpoints.reactant,endpoints.product))
+                enc={arm:np.zeros(256,np.uint8) for arm in ARMS}
+            else:
+                r,p=(tok.tokens_graph(side,2) for side in (mol.reactant,mol.product))
+                enc=EF.encode_tokens(r,p,"parity")
             d,u,_=EF.token_algebra(r,p)
-            enc=EF.encode_tokens(r,p,"parity")
             unique[reaction]=tuple(sorted(d.items())),tuple(sorted(u.items())),enc,scaffold(reaction)
+        assert observed_refused==set(refused_rxn), f"Changed strict encoder refusal roster for {name}"
         d=group_ids(unique[r][0] for r in frame.rxn)
         du=group_ids(unique[r][:2] for r in frame.rxn)
         if classification:
@@ -127,13 +182,15 @@ def encode(args, manifest):
             value=max(0.0,(within(values,d)-within(values,du))/total)
         path=args.out/f"features_{name}.npz"
         arrays={f"{CONFIG}-{arm}":np.stack([unique[r][2][arm] for r in frame.rxn]) for arm in ARMS}
-        arrays.update(target=y,groups=np.array([unique[r][3] for r in frame.rxn],dtype=str))
+        arrays.update(target=y,groups=np.array([unique[r][3] for r in frame.rxn],dtype=str),
+                      ok=(~frame.rxn.isin(observed_refused)).to_numpy(bool))
         temp=path.with_suffix(".tmp.npz")
         np.savez_compressed(temp,**arrays)
         temp.replace(path)
         summaries.append(dict(source_id=name,rows=len(y),task=entry["task"],
                               statistic=STAT_FIELDS[not classification],share=value,
                               middle_policy="both" if has_agents else "as_released",
+                              strict_feature_refusals=len(refused),literal_precursor_rows=len(literal),
                               features_sha256=sha(path)))
         print(name,len(y),value,flush=True)
     same_or_write(args.out/"PREFIT.json",dict(source_commit=args.source_commit,source_statistics=summaries,
@@ -212,12 +269,13 @@ def fit(args, manifest):
         path=args.out/f"features_{name}.npz"
         assert sha(path)==audit["features_sha256"]
         with np.load(path,allow_pickle=False) as z:
-            y,groups=z["target"],z["groups"]
+            y,groups,ok=z["target"],z["groups"],z["ok"]
+            assert np.count_nonzero(~ok)==audit["strict_feature_refusals"]
             arrays={k:z[k] for k in z.files if k.startswith(CONFIG)}
         classification=entry["task"]=="classification"
         folds=make_selectors(F,groups,y,classification)
         F.STATE.update(root=args.out,plan_hash=plan_hash,endpoints={name:dict(
-            task=entry["task"],target=y,arrays=arrays,ok=np.ones(len(y),bool),
+            task=entry["task"],target=y,arrays=arrays,ok=ok,
             indicators=np.empty((len(y),0),np.float32),folds=folds)})
         jobs=[(name,CONFIG,arm,r,f) for (r,f),arm in product(folds,ARMS)]
         with ProcessPoolExecutor(max_workers=args.jobs,initializer=F.init_worker) as pool:
