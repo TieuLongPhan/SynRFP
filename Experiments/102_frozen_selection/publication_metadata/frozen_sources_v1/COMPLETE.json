@@ -1,0 +1,24 @@
+{
+  "schema": "synrfp-request102a-source-audit-v1",
+  "status": "candidate_audit_complete_frozen_roster_pending",
+  "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
+  "request94_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c",
+  "audit_script_release": "6e368a75f15ee11ee3d227cfa58307452736f987",
+  "candidate_cohorts": 9,
+  "benchmark_rosters": 29,
+  "benchmark_table_rows": 1986209,
+  "candidate_roster_rows": 261,
+  "features": 0,
+  "fits": 0,
+  "environment": {
+    "python": "3.12.7",
+    "rdkit": "2025.3.3",
+    "pyarrow": "21.0.0"
+  },
+  "outputs_sha256": {
+    "audit_expanded.json": "8808bd18d35504d49c9904b38fce125ab02b909482ab06a713cba6ffe4e84c66",
+    "candidates.csv": "bbe5abd1d60eb4d3ed274aefdc88624c61563e04e9094f2fcd996e3dfd433c9b",
+    "note.md": "37fe87e1a9096ef9d5fa41dddb52e95e68dfb19400945d704b8748fa72185f54",
+    "overlap_expanded.csv": "3b8baba3d2e3cf86729f52fce824a743801eaea3785a92e2784953ada7f33004"
+  }
+}

@@ -141,8 +141,12 @@ def candidate_rows(folder):
 
     path = folder / "metxbiodb_19365341_metxbiodb.csv"
     if path.exists():
-        data = [metx_record(r) for r in rows(path)]
+        original = list(rows(path))
+        data = [metx_record(r) for r in original]
         yield "metxbiodb_reaction_type", "classification", (path,), data
+        phase_two = [record for r, record in zip(original, data)
+                     if r["biotransformation_type"] == "Human Phase II"]
+        yield "metxbiodb_human_phase_ii", "classification", (path,), phase_two
 
     yield from additional_candidates(folder)
     paths = (folder / "rhea-reaction-smiles.tsv", folder / "rhea_ec")
@@ -258,10 +262,12 @@ def lookup_matches(sides, lookups, candidate_products, candidate_elements):
     return [lk.get(k, set()) | lk.get(r, set()) for lk, k, r in zip(lookups, keys, rev)]
 
 
-def audit(folder, runroot, r94, output):
+def audit(folder, runroot, r94, output, selected):
     RDLogger.DisableLog("rdApp.*")
     specs, indexes = {}, [defaultdict(set) for _ in range(3)]
     for name, kind, paths, records in candidate_rows(folder):
+        if selected and name not in selected:
+            continue
         lookups, labels, refused = scan_candidate(records)
         specs[name] = {
             "task": kind,
@@ -277,8 +283,8 @@ def audit(folder, runroot, r94, output):
         for all_keys, cand_keys in zip(indexes, lookups):
             for key, idxs in cand_keys.items():
                 all_keys[key].update((name, idx) for idx in idxs)
-    if not specs:
-        raise ValueError("No candidate inputs")
+    if not specs or (selected and set(specs) != set(selected)):
+        raise ValueError(f"Candidate inputs are missing: {set(selected or ()) - set(specs)}")
     benchmarks, overlaps = [], []
     candidate_products = {side for lookup in indexes for key in lookup for side in (key[0], key[-1])}
     candidate_elements = {heavy_atoms(".".join(side)) for side in candidate_products}
@@ -322,7 +328,7 @@ def audit(folder, runroot, r94, output):
         print(roster, counts["rows"], "rows", counts["unresolved_rows"], "unresolved", flush=True)
         receipt = {"rdkit": rdBase.rdkitVersion, "candidates": specs, "benchmark_tables": benchmarks}
         with (output / "overlap.csv.tmp").open("w", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(overlaps[0]))
+            writer = csv.DictWriter(stream, fieldnames=list(overlaps[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(overlaps)
         (output / "overlap.csv.tmp").replace(output / "overlap.csv")
@@ -336,8 +342,9 @@ def main():
     parser.add_argument("--run-root", type=Path, required=True)
     parser.add_argument("--request94-inputs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--candidate", action="append", default=[])
     args = parser.parse_args()
-    audit(args.input_dir, args.run_root, args.request94_inputs, args.out)
+    audit(args.input_dir, args.run_root, args.request94_inputs, args.out, args.candidate)
 
 
 if __name__ == "__main__":

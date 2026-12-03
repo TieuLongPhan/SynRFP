@@ -11,3 +11,14 @@ AstraZeneca ELN is part of the already benchmarked expanded Buchwald–Hartwig s
 The public numeric targets use the authors’ reported measurements. LC area and chromatographic response ratios have their own meanings and units. Minerva's two documented Nickel Suzuki scopes use a single structural product, which also prevents product-scaffold grouping into five folds for that campaign.
 
 The complete approved source roster and its frozen WL statistics remain pending. This preflight computes no fingerprints, mixed-label shares, resolved variance shares or fitted scores.
+
+## Expanded audit
+
+The first complete sweep covers nine candidate cohorts and 1,986,209 reference table rows. The 261 candidate–roster comparisons appear in `overlap_expanded.csv`. Balanced TPL contributed five unresolved reference rows whose products passed the prescreen, so the output reports observed overlap on the compared domain. The audit JSON records the individual roster byte hashes and scope.
+
+- Full MetXBioDB matched one candidate row in USPTO50K UB and 13 in ECReact with the same released roles. Three additional rows lack complete substrate structure.
+- AIChemEco had zero same-role matches. The pooled-precursor check matched one candidate row in each TPL view. The reactant–product-only check matched 236 candidate assay rows in each of USPTO50K UB and Mech. This matters for interpreting independence when datasets put agents on different sides.
+- AZ ELN had two matched candidate rows after combining precursors in expanded Buchwald–Hartwig. AZ ELN is also explicitly included in that source.
+- MARTS, NiCOlit, Minerva, Doyle's imidazole arylation, HTE OS Suzuki and SLAP had zero observed matches under all three comparisons. NiCOlit has five unresolved candidate reactions and SLAP has two missing LCMS response values. Minerva cannot form five spatially disjoint product-scaffold partitions from its single product.
+
+The complete-case stage cannot be released as an eight-source frozen roster from this sweep. The author-described MetXBioDB Human Phase II cohort is being audited separately. At most one MetXBioDB cohort can be used. No external fingerprint or training job was launched.
