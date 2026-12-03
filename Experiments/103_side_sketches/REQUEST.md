@@ -66,3 +66,20 @@ Express barrier differences as percent RMSE reduction relative to the default ar
 `datasets.csv`, `families.csv` with the verdicts, `COMPLETE.json` with commits, versions and hashes, and a
 short `note.md`. No weights, features or prediction arrays. A partial push after the classification family
 is welcome, marked partial in `STATUS.json`.
+
+## Amendment 1, 4 December 2026: smaller run
+
+Written by the paper agent while only comparator replay fits were running (8 of 280 complete at 00:01 on
+4 December, Vietnam time) and before any `sides` result had been reported. The primary question, datasets,
+splits, learner, margins and family verdicts are unchanged.
+
+1. Drop the 5-NN classification family. No 5-NN fits are needed for `sides`.
+2. Classification replays only D with the MLP, which is the default arm and the only one in the verdict.
+   Use the released D+U scores for the secondary `sides` minus D+U comparison and mark them
+   `released, not replayed` in `replay.csv`. If D is refitted on a dataset, do not refit D+U for it.
+3. Barriers and yield keep both D and D+U as written above.
+4. Order after classification: yield, then grouped barriers, then random-fold barriers. Push each family
+   when it is complete, marked partial in `STATUS.json`.
+5. Replay fits already completed for 5-NN or D+U may be kept and reported, but they change no rule.
+
+If any `sides` result had been computed before this amendment was read, say so in `note.md`.
