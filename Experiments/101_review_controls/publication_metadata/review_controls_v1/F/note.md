@@ -1,3 +1,10 @@
 # SNAr cohorts
 
-The historical mapped SynProp fold-0 files contain 354 training, 44 validation, and 45 test rows. Together, the 443 rows give 221 distinct exact signed WL radius-2 vectors and 221 parity-folded vectors at 2,048 bits. The current SynRXN-derived benchmark table has 503 rows and 237 distinct vectors by either count. The old mapped equations include coproducts absent from the current records. With complete sides and maps erased, none of the unique equations matches exactly. Matching the full reactant side, largest product, and barrier gives 380 matched records. The 443-row release-selection rule is still being checked.
+| Cohort | Rows | Exact signed WL radius-2 vectors | Parity-folded vectors, 2,048 bits |
+|---|---:|---:|---:|
+| Historical mapped Heid release | 443 | 221 | 221 |
+| Current SynRXN benchmark | 503 | 237 | 237 |
+
+The author source contains 518 observations. SynRXN keeps all 503 with experimental activation energies, in the original order. This includes 446 marked modelled, 48 marked not modelled, six marked failed, and three marked removed. The other 15 have missing barriers. [Jorner et al.](https://pubs.rsc.org/en/content/articlehtml/2021/sc/d0sc04896h), [pinned SynRXN data](https://raw.githubusercontent.com/TieuLongPhan/SynRXN/e7c03766bd6a405da468e281d922cf1beccdd56a/Data/property/snar.csv.gz)
+
+The author's 443 modeling cases use 440 individual observations and average three pairs measured under identical reaction, solvent and temperature conditions. The Heid–Green archive matches all 443 by experimental activation energy, computed transition-state barrier and five solvent descriptors. Its mapped equations include leaving-group coproducts absent from the current benchmark, so canonical equality of the full released equations does not establish this crosswalk. [Jorner source files](https://pmc-oa-opendata.s3.amazonaws.com/PMC9528810.1/SC-012-D0SC04896H-s002.zip), [pinned Heid–Green archive](https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data_splits/snar.tar.gz)

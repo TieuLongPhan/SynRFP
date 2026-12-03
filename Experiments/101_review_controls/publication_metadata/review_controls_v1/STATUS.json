@@ -6,10 +6,10 @@
     "B",
     "C",
     "D",
-    "E"
+    "E",
+    "F"
   ],
   "in_progress": [
-    "F_filter_lineage",
     "G"
   ],
   "request_commit": "cecafef2683dd91153e8894f639b2dea82af4ca4",
@@ -32,8 +32,9 @@
     "E/barrier_test_membership.csv": "84cbbc620f6aaaaa4717d773438eed951e43ec499ebd144e147ea8ccd1ab00da",
     "E/membership_receipt.json": "9a98f0fd030103037eb8a1e75e8a8d2cea49cf31c28faadb9d545d7f4f2f85d8",
     "E/note.md": "18fc48c64d29ae35cb0a0f42015e3113d665da37573ab705e2d08bf428321aee",
-    "F/note.md": "6172404d81dcf0880df2a954127356e26353c2e052650dac378c7e285a32f6bf",
+    "F/note.md": "0369714003ed4c2429fce69c6214e95aff75bd61ab6fe4ff3bbe295c1cf885f3",
     "F/snar_counts.csv": "1cc54e3ad107c1da00826aabf5ea31f30223d7e6fd954cc29300832cb37ec2f0",
+    "F/snar_lineage_receipt.json": "d3ce24b116a79a32d4ae4faeb69a9144e8c26280b52e1bb58b6f61f3d2929446",
     "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c"
   }
 }

@@ -1,0 +1,71 @@
+{
+  "archives_sha256": {
+    "heid_snar_tar_gz": "0fd7715a6334ae82ea19a9c3e0d97190518c14c756a3c31f8d1e6b05f63f0652",
+    "jorner_supplement": "ce339248e5d4db6c3939624d08e5a7fdf8a83bcff8f3ddb0543721638641aa8e",
+    "synrxn_snar_csv_gz": "df8df5b8bc8b74910c7fe9960a8dd200182c5ef1bf91de906286cb71bfe60bcd"
+  },
+  "author_full_rows": 518,
+  "author_model_flags": {
+    "failed": 6,
+    "missing data": 15,
+    "modelled": 446,
+    "not modelled": 48,
+    "removed": 3
+  },
+  "author_model_same_condition_means": [
+    {
+      "author_entry_ids": [
+        27,
+        109
+      ],
+      "mean_model_activation_energy": "14.185",
+      "source_activation_energies": [
+        "14.46",
+        "13.91"
+      ]
+    },
+    {
+      "author_entry_ids": [
+        140,
+        490
+      ],
+      "mean_model_activation_energy": "19.85",
+      "source_activation_energies": [
+        "19.9",
+        "19.8"
+      ]
+    },
+    {
+      "author_entry_ids": [
+        223,
+        468
+      ],
+      "mean_model_activation_energy": "18.105",
+      "source_activation_energies": [
+        "18.92",
+        "17.29"
+      ]
+    }
+  ],
+  "author_model_single_measurement_rows": 440,
+  "heid_author_canonical_reaction_matches_within_model_cohort": 408,
+  "heid_fold_0_members_sha256": {
+    "aam_test.csv": "3e2c3e92c8699f3b5b493dd40492a26fe7a6d2c3cbe48142c9dc73d597eb58b4",
+    "aam_train.csv": "6c09bd5bccb4879c00b4767a66cf3dc22417af1b436ed991662ec91315daf474",
+    "aam_val.csv": "afd133d4ce305428e5679efd2d32fe352e8892061ef1cacff34703d8d733269e",
+    "features_test.csv": "587327871c1dec3e28bcc366a51c552dd2154d1ab340d66cb3f2b5b25e91756f",
+    "features_train.csv": "a79d988f6821a500f79a74ea66cbd94975c1546464a43df5bc93728b9bf6ef2c",
+    "features_val.csv": "3fde37bbb16bdc06140d10b147175c0f62abcd4f49f64ab8c85c67479cd5dc08"
+  },
+  "heid_release_commit": "74094e26f42538ea7b7139e4db20abf80e5f0b38",
+  "heid_unique_experimental_energy_solvent_pcs_and_computed_energy_matches": 443,
+  "jorner_members_sha256": {
+    "SC-012-D0SC04896H-s050.csv": "590153f74fd27a1414cf6d1cdae3758e68cc9e137da81bd58fa84cc5c9750107",
+    "SC-012-D0SC04896H-s115.csv": "c99d21c6ed4a6f456104782e980dcbac3b3a22c1bdd3d707d7a6c9eb469efbb1",
+    "SC-012-D0SC04896H-s149.csv": "64121c1e4835bc3030c23f4be2b4b95fb47bc6a84ec5812f4b056979e24e0cca"
+  },
+  "missing_activation_energy_rows": 15,
+  "rdkit_version": "2026.03.6",
+  "synrxn_nonmissing_verified_same_order_reaction_and_target": 503,
+  "synrxn_release_commit": "e7c03766bd6a405da468e281d922cf1beccdd56a"
+}
