@@ -1,0 +1,11 @@
+dataset,split,train_kept,validation_kept,test_kept
+sn2,group_cv_f0,1245,136,344
+sn2,group_cv_f1,1215,150,360
+sn2,group_cv_f2,1263,135,327
+sn2,group_cv_f3,1243,139,343
+sn2,group_cv_f4,1237,137,351
+e2sn2,group_cv_f0,2143,254,592
+e2sn2,group_cv_f1,2144,244,601
+e2sn2,group_cv_f2,2169,236,584
+e2sn2,group_cv_f3,2129,246,614
+e2sn2,group_cv_f4,2156,235,598

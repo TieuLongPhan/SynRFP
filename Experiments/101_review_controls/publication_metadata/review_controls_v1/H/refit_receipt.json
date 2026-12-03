@@ -1,0 +1,19 @@
+{
+  "backend": "torch_cpu",
+  "fits": 360,
+  "outputs_sha256": {
+    "barrier_no_identity_cells.csv": "c59a8fb3601f6ff8a12c389a7c41b99818ca83499cb097e5a18b00a2ec811442",
+    "barrier_no_identity_fit_summary.csv": "52fb4f4d83a11979eb439e5bde7b08b7a503e9b1735f56f4cdc19e8c4562e6a3",
+    "barrier_no_identity_partition_counts.csv": "8068a0b4c96ef18090a15e07edf1b7b879840f6583893adfc6f49fa12dbeec8b"
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.13.0"
+  },
+  "paired_cells": 180,
+  "phase": "complete",
+  "plan_sha256": "c86f6b609b333a6083027bd47bf6f9797fafd43db8ca5f8de56cdd3693874c00",
+  "request_revision": "30a3f14392e46a73fcfa1f78e8ac81c28398a315",
+  "wall_seconds": 936.9308762039291
+}

@@ -8,12 +8,11 @@
     "D",
     "E",
     "F",
-    "H_counts",
-    "G_matched"
+    "G_matched",
+    "H"
   ],
   "in_progress": [
-    "G_expanded",
-    "H_fits"
+    "G_expanded"
   ],
   "request_commit": "30a3f14392e46a73fcfa1f78e8ac81c28398a315",
   "e3_encoder_commit": "5f949724",
@@ -42,10 +41,16 @@
     "G/matched_cells.csv": "c2b38f1797535997ffd79ad614dcf582252cb509e1f6d2b185b6a7b233d3d457",
     "G/matched_tests.csv": "5b0f4ce53045cb861cb5e82bec177243b34b830a68bfaae4dcc6399369b80db7",
     "G/note.md": "1ada3a68590160508028187d7d53081ee602b37c4546b4fe4ad6657986aaf3cc",
+    "H/barrier_no_identity_cells.csv": "c59a8fb3601f6ff8a12c389a7c41b99818ca83499cb097e5a18b00a2ec811442",
     "H/barrier_no_identity_cohorts.csv": "9709cb3a6d9e8d306102011bf8b87ee0fe8e74a75dddb7bb1a446aef3bae2c77",
     "H/barrier_no_identity_count_receipt.json": "5539ef3ea164ddfe416b02acfb83563b26c68e6d6996e0892067b9ccebee9e5e",
+    "H/barrier_no_identity_fit_summary.csv": "52fb4f4d83a11979eb439e5bde7b08b7a503e9b1735f56f4cdc19e8c4562e6a3",
+    "H/barrier_no_identity_partition_counts.csv": "8068a0b4c96ef18090a15e07edf1b7b879840f6583893adfc6f49fa12dbeec8b",
     "H/barrier_no_identity_variance.csv": "3346ee7daed0bcffcc618304665c0d5f75f699a973294b424439d99280a59334",
+    "H/barrier_no_identity_variance_refitted.csv": "9799b14e94d795c3f9931f0c454f587477f4db1e24bd237aad02f394c25f0c7d",
     "H/correlations_original_rmse.json": "8aeb147756917eeb74ad08f68a691b0906c9155e854e74dc69b2a35e4e470bb0",
-    "H/note.md": "f8aed60bb8fa8682ab1d3d5aad4a1c373a2775684a1bcd7da90869649496bbf3"
+    "H/correlations_refitted_rmse.json": "c786d0cf28039cd0987dae2819cc7771e1bbf8be31d4bc267b9d73033ba9f678",
+    "H/note.md": "d850d2a61cc233dedeef99285f7e401eb8cc17a02fd3b70635af17dcb539dfe8",
+    "H/refit_receipt.json": "c5447501b2d26f07d627d3dc29784920fb266a27ae882cb312839c6eaea3d5cb"
   }
 }
