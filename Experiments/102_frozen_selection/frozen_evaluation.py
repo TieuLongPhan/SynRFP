@@ -89,6 +89,7 @@ def scaffold(rxn):
         for atom in mol.GetAtoms():
             atom.SetAtomMapNum(0)
     mol=max(molecules,key=lambda m:(m.GetNumHeavyAtoms(),Chem.MolToSmiles(m)))
+    Chem.RemoveStereochemistry(mol)
     return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or Chem.MolToSmiles(mol)
 
 
