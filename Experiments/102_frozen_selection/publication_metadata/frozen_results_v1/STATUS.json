@@ -1,24 +1,47 @@
 {
-  "schema": "synrfp-request102b-interim-v1",
-  "status": "partial",
   "complete": [
     "C",
     "D",
     "A_prefit",
-    "B"
+    "B",
+    "A"
   ],
-  "in_progress": [
-    "A_fits"
-  ],
-  "external_fits_status": "primary_and_sensitivity_running",
-  "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
+  "external_fits_planned": {
+    "primary": 2400,
+    "sensitivity": 1500
+  },
+  "external_fits_status": "primary_and_sensitivity_verified",
+  "frozen_source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "in_progress": [],
   "outputs_sha256": {
+    "A/COMPLETE.json": "1f128b055be0f89550b4abb60648a2bddd90e97e1d5528ef20c99618756e1575",
     "A/note.md": "108bfb72b74d1c053000bdc115da361669bb20d1f4c8a1d5e36540bafa372647",
     "A/prefit/COMPLETE.json": "17c138cbf1231498c8cc80ed7b54723fdc5ae9051ca658a4a7d6ba6b19f2241a",
     "A/prefit/primary_receipt.json": "25c987b264b7b78dff8c2eb0a115be56a4fc5c2e6652c98922ad1220bd9b88f8",
     "A/prefit/primary_statistics.csv": "e61a41ed1db60afb31c4af6f9de7ca6c3a7b70fb0999adf03d9801c52d79ab88",
     "A/prefit/sensitivity_receipt.json": "a62b64023dc3a332651d38ca42100311f7991af72fd633168b0aa66a8e2d643a",
     "A/prefit/sensitivity_statistics.csv": "5649b2d5e577ba6b8100f17dadc20892f4df4ea2289a7cafbd1e66cec5b1ff6f",
+    "A/primary/FIT_COMPLETE.json": "d333bc902f3ff730c55d4e5e72398584da8c7cefc68b45bc33df8f60a5004954",
+    "A/primary/FIT_PLAN.json": "17daf8c33ba6295ac40e7610810dda737d6983835556fa5f73d2eace4494c76f",
+    "A/primary/fit_cells.csv": "144db22e4643860e85ffc2d6607a414e592b5694429b201b9fb6e7860a85b8e3",
+    "A/primary/frozen_statistics.csv": "e61a41ed1db60afb31c4af6f9de7ca6c3a7b70fb0999adf03d9801c52d79ab88",
+    "A/primary/outer_policy_cells.csv": "693440f3f73437675183e8226fbe8771f67ae002a8d9a899cbfe2b79d67b4dd4",
+    "A/primary/policy_secondary.json": "77fd41cb70031502ebbcc1e84a0b4cb2ad5d3a29310ec74802f390d16043bdeb",
+    "A/primary/policy_summary.csv": "a8fec0cb8d6c17b6e2434c8aa514c84d48c01e46ce1d00aad812599ab52ed071",
+    "A/primary/source_policy_effects.csv": "c15da860160cccfdd52fd7466eac12956c5d318af5ca00e9fa506695ff51171a",
+    "A/sensitivity_complete_roster/fit_provenance.csv": "30787a7ee5572bd8702212f811f5b6b554041fb193a9b1c3758cf4effc12f2a1",
+    "A/sensitivity_complete_roster/outer_policy_cells.csv": "dec8b4713269a526a4aaeeba848cd080cf6f9f7dab9913465abfabbf5aa5dfef",
+    "A/sensitivity_complete_roster/policy_secondary.json": "4e2a2afab1d956be4b377886f8e990fa38e7663ea7b2b28cdd085560ad5aacb8",
+    "A/sensitivity_complete_roster/policy_summary.csv": "481bc34aa47c590dda5378b6754ac305c0170e05b85241b2e23d2859711476b7",
+    "A/sensitivity_complete_roster/source_policy_effects.csv": "f7e36f2bbbb8d1f0b97896d42fe208485728bc77dd1499321793f9831f7fd03a",
+    "A/sensitivity_refitted/FIT_COMPLETE.json": "11d6e51e8b32e539b71bcfa2afd6cef4f1f97dc71e18be244085a4a92a7d5bc4",
+    "A/sensitivity_refitted/FIT_PLAN.json": "f6d68f6129522a3b98695a2143872f8937277188bfbf72a9307dcd1255f8e7c1",
+    "A/sensitivity_refitted/fit_cells.csv": "b3ba090abc1c92a97d70a2a1645ecc70478481dada53bed9a971106170db1ce3",
+    "A/sensitivity_refitted/frozen_statistics.csv": "5649b2d5e577ba6b8100f17dadc20892f4df4ea2289a7cafbd1e66cec5b1ff6f",
+    "A/sensitivity_refitted/outer_policy_cells.csv": "ee570a731c6117d05414ada567b8c33bbafd35705b18b3a99fc3cd804155255a",
+    "A/sensitivity_refitted/policy_secondary.json": "9e92e13a8038362a0381a7d8b9963e7af6b4c7b0a8ee5a9e83b6d7253bcc5630",
+    "A/sensitivity_refitted/policy_summary.csv": "db3ae5302736750e75793485dd197148478612bf56812a9deacfa6f86582c010",
+    "A/sensitivity_refitted/source_policy_effects.csv": "73f43d70c060e05a805b06470d8100d0cffa957e58c02d4da0fc20d18c54bd13",
     "B/COMPLETE.json": "d7d153bd39373c7512609f69fea70fc7577d05d772957417d2b6484b7414b78b",
     "B/EXPANDED_REPLAY.json": "2b596466e83e2c8c06bc98032275982e761a27474ee00edcf99915f82b0d7899",
     "B/expanded_cells.csv": "b4c8319db8a24339c4745d5cf34f5541095cda387576d44ed286f37c7e77b3ce",
@@ -34,11 +57,9 @@
     "D/tokenizer_one_atom.csv": "dbd1624cb3f7074010d53d1b6785bf6398a1d43250e2681d26b591912f41321c",
     "archive_receipt.json": "6c028f973c0dc5f3ab9a2edfff7c9c8a1eb3b34ff2a3603c50893dffe8b3d104"
   },
-  "stage_2_runner": "prepared_and_synthetic_controls_only",
-  "frozen_source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
-  "external_fits_planned": {
-    "primary": 2400,
-    "sensitivity": 1500
-  },
-  "prefit_published_commit": "5da1f71df6f51ba26c36aa13cdf7f7d6ec25c4ef"
+  "prefit_published_commit": "5da1f71df6f51ba26c36aa13cdf7f7d6ec25c4ef",
+  "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
+  "schema": "synrfp-request102b-interim-v1",
+  "stage_2_runner": "2400_primary_and_1500_sensitivity_fits_verified",
+  "status": "complete"
 }

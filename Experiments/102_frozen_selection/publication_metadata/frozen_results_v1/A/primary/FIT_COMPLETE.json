@@ -1,0 +1,12 @@
+{
+  "source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "placement": "primary",
+  "sources": 8,
+  "fits": 2400,
+  "outputs_sha256": {
+    "frozen_statistics.csv": "e61a41ed1db60afb31c4af6f9de7ca6c3a7b70fb0999adf03d9801c52d79ab88",
+    "outer_policy_cells.csv": "693440f3f73437675183e8226fbe8771f67ae002a8d9a899cbfe2b79d67b4dd4",
+    "source_policy_effects.csv": "c15da860160cccfdd52fd7466eac12956c5d318af5ca00e9fa506695ff51171a",
+    "policy_summary.csv": "a8fec0cb8d6c17b6e2434c8aa514c84d48c01e46ce1d00aad812599ab52ed071"
+  }
+}

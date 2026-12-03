@@ -1,0 +1,9 @@
+source_id,model_grid,unique_sensitivity_fits,primary_fits_reused
+marts_db_mechanism,primary,0,300
+metxbiodb_human_phase_ii,primary,0,300
+nicolit_mechanism,sensitivity_refitted,300,0
+chemlex_amide_conversion,sensitivity_refitted,300,0
+general_scope_aryl_yield,sensitivity_refitted,300,0
+hte_os_suzuki_lc_area,sensitivity_refitted,300,0
+mannich_enantiomeric_excess,sensitivity_refitted,300,0
+slap_lcms_ratio,primary,0,300

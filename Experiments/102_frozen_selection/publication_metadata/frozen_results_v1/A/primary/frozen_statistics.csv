@@ -1,0 +1,9 @@
+source_id,rows,task,statistic,share,middle_policy,placement,strict_feature_refusals,literal_precursor_rows
+marts_db_mechanism,3395,classification,mixed_label_share,0.0035346097201767305,as_released,primary,0,0
+metxbiodb_human_phase_ii,614,classification,mixed_label_share,0.38273615635179153,as_released,primary,0,0
+nicolit_mechanism,1813,classification,mixed_label_share,0.0,reactants,primary,5,1
+chemlex_amide_conversion,11669,regression,resolved_within_d_variance_share,0.05003216908630748,reactants,primary,0,0
+general_scope_aryl_yield,1536,regression,resolved_within_d_variance_share,0.028604466492144116,reactants,primary,0,0
+hte_os_suzuki_lc_area,3426,regression,resolved_within_d_variance_share,0.0,reactants,primary,0,0
+mannich_enantiomeric_excess,4015,regression,resolved_within_d_variance_share,0.019541931278922783,reactants,primary,0,0
+slap_lcms_ratio,1150,regression,resolved_within_d_variance_share,0.1468543128157765,as_released,primary,0,0

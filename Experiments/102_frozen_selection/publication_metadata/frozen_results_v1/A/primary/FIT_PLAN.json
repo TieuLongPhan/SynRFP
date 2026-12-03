@@ -1,0 +1,25 @@
+{
+  "statistics_sha256": "25c987b264b7b78dff8c2eb0a115be56a4fc5c2e6652c98922ad1220bd9b88f8",
+  "code_sha256": "d07c71f6b19f0c44c253d998d47e182877d8b6dad99b6dc16ca3b57b1d897372",
+  "source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "placement": "primary",
+  "params": {
+    "hidden": 512,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 200,
+    "patience": 15,
+    "min_delta": 0.0001,
+    "seed": 42,
+    "validation_fraction": 0.1
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0",
+    "torch": "2.13.0",
+    "rdkit": "2026.3.4",
+    "synkit": "1.6.0"
+  }
+}
