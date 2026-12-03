@@ -70,6 +70,16 @@ them. Follow the role-aware preprint (Mirji et al., 2026) if it fixes these choi
 which was used. Primary comparison: D+U minus this descriptor in R2, with the bootstrap or Wilcoxon test
 already used for that panel.
 
+## H. Barrier gain without the identity substitutions (added before any result)
+
+Remove the 636 identity substitutions (empty radius-2 signed delta with matching unmapped sides) from SN2 and
+E2/SN2, and keep every other row of both datasets.
+
+* No fits: recompute the resolved within-group variance share, raw and degrees-of-freedom adjusted, and the exact
+  permutation Spearman correlation with RMSE reduction over the nine barrier datasets.
+* Fits: D and D+U over the 18 matched designs on the released grouped splits restricted to the kept rows, same
+  learner. Primary quantity: percent RMSE reduction with D+U per dataset, averaged over designs and folds.
+
 ## Outputs (publication_metadata/review_controls_v1)
 
 Scalar CSV files, `COMPLETE.json` with commits, package versions and file hashes, and a short `note.md` per
