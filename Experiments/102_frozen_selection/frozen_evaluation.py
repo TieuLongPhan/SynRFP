@@ -12,7 +12,7 @@ that JSON under Experiments/102_frozen_selection/publication_metadata.
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from importlib.metadata import version
 from itertools import product
 import json
@@ -217,6 +217,17 @@ def make_selectors(F, groups, target, classification):
     return outer|inner
 
 
+def selector_digest(folds):
+    result=sha256()
+    for repeat,fold in product(range(5),repeat=2):
+        selections=[folds[repeat,fold], *(folds[5+5*repeat+fold,i] for i in range(5))]
+        for partition in selections:
+            for index in partition:
+                result.update(np.array([len(index)],dtype="<u8").tobytes())
+                result.update(np.asarray(index,dtype="<u8").tobytes())
+    return result.hexdigest()
+
+
 def summarize_outer(outer, root):
     rows=[]
     for source,group in outer.groupby("source_id",sort=True):
@@ -275,6 +286,8 @@ def fit(args, manifest):
             arrays={k:z[k] for k in z.files if k.startswith(CONFIG)}
         classification=entry["task"]=="classification"
         folds=make_selectors(F,groups,y,classification)
+        assert np.unique(groups).size==entry["scaffold_groups"]
+        assert selector_digest(folds)==entry["selector_sha256"], f"Unmatched frozen selectors for {name}"
         F.STATE.update(root=args.out,plan_hash=plan_hash,endpoints={name:dict(
             task=entry["task"],target=y,arrays=arrays,ok=ok,
             indicators=np.empty((len(y),0),np.float32),folds=folds)})
