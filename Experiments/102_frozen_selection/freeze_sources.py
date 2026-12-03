@@ -17,6 +17,11 @@ from audit_sources import candidate_rows, canonical_keys, sha256, split_sides
 
 AUDITS = ("expanded", "phaseii", "mannich", "chemlex")
 REQUEST = "5b4648929683c1ab8a47acf10087783680843e68"
+CONFIRMED_SOURCE_COMMIT = "a723a922532822fb0a07c82320aed023b335046c"
+MIDDLE_FIELD_SOURCES = {
+    "nicolit_mechanism", "chemlex_amide_conversion", "general_scope_aryl_yield",
+    "hte_os_suzuki_lc_area", "mannich_enantiomeric_excess",
+}
 NI_REFUSALS = [281, 282, 283, 617, 1656]
 PROFILES = ("same_roles", "all_precursors", "reactant_product_only")
 
@@ -137,7 +142,7 @@ def release(args):
         "classification": 3, "regression": 5,
     }:
         raise ValueError("Eight eligible independent sources are required")
-    return {
+    manifest = {
         "schema": "synrfp-request102a-eligible-source-list-v1",
         "status": "eligible_source_list",
         "approval_status": "awaiting_paper_agent_confirmation",
@@ -148,6 +153,22 @@ def release(args):
         "parquet_writer_pyarrow": version("pyarrow"),
         "sources": sorted(sources, key=lambda item: (item["task"], item["source_id"])),
     }
+    if args.confirmed_source_commit:
+        explicit = {entry["source_id"] for entry in sources if entry["middle_policy"] == "both"}
+        if explicit != MIDDLE_FIELD_SOURCES:
+            raise ValueError("Explicit middle fields differ from the confirmed roster")
+        manifest["approval_status"] = "confirmed"
+        manifest["confirmation"] = {
+            "confirmed_source_commit": args.confirmed_source_commit,
+            "scope": "Sources, source rows, file hashes and scaffold folds",
+            "primary_middle_policy": "reactants",
+            "sensitivity_middle_policy": "both",
+        }
+        for entry in sources:
+            if entry["source_id"] in MIDDLE_FIELD_SOURCES:
+                entry["middle_policy"] = "reactants"
+                entry["middle_policy_sensitivity"] = "both"
+    return manifest
 
 
 def main():
@@ -156,6 +177,7 @@ def main():
     parser.add_argument("--candidates", type=Path, required=True)
     parser.add_argument("--local-tables", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--confirmed-source-commit", choices=[CONFIRMED_SOURCE_COMMIT])
     args = parser.parse_args()
     contents = json.dumps(release(args), indent=2, allow_nan=False) + "\n"
     if args.out.exists() and args.out.read_text() != contents:

@@ -1,7 +1,7 @@
 {
   "schema": "synrfp-request102a-eligible-source-list-v1",
   "status": "eligible_source_list",
-  "approval_status": "awaiting_paper_agent_confirmation",
+  "approval_status": "confirmed",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "benchmark_rosters": 29,
   "feature_calculations": 0,
@@ -67,7 +67,7 @@
       "distinct_canonical_reactant_product_pairs_readable": 876,
       "canonical_overlap": 0,
       "agent_convention": "Mechanism on author Research_Article ORD release; substrate and effective coupling partner left; reported SMILES catalyst/reagents/ligand/solvent middle; product right",
-      "middle_policy": "both",
+      "middle_policy": "reactants",
       "target_absent_release_rows": [],
       "strict_refusal_rows": [
         281,
@@ -89,7 +89,8 @@
         "283": "middle",
         "617": "middle",
         "1656": "left"
-      }
+      },
+      "middle_policy_sensitivity": "both"
     },
     {
       "source_id": "chemlex_amide_conversion",
@@ -105,13 +106,14 @@
       "distinct_canonical_reactant_product_pairs_readable": 8091,
       "canonical_overlap": 0,
       "agent_convention": "Acid and Amine on the left; Reagents and Solvent in middle; Products on the right; author Conversion column",
-      "middle_policy": "both",
+      "middle_policy": "reactants",
       "target_absent_release_rows": [],
       "strict_refusal_rows": [],
       "smallest_outer_train_groups": 4380,
       "scaffold_groups": 5475,
       "selector_sha256": "8abd294258bd5ccc5e941a15116b88568bcf20196ca96ef95721ce7b169c9b37",
-      "table_sha256": "d022485cb25903ea19935d2fa78bac704be50be00f94154eb5748fbc9fab2a02"
+      "table_sha256": "d022485cb25903ea19935d2fa78bac704be50be00f94154eb5748fbc9fab2a02",
+      "middle_policy_sensitivity": "both"
     },
     {
       "source_id": "general_scope_aryl_yield",
@@ -127,13 +129,14 @@
       "distinct_canonical_reactant_product_pairs_readable": 64,
       "canonical_overlap": 0,
       "agent_convention": "Electrophile and nucleophile left; published ligand middle; product right; reported yield",
-      "middle_policy": "both",
+      "middle_policy": "reactants",
       "target_absent_release_rows": [],
       "strict_refusal_rows": [],
       "smallest_outer_train_groups": 28,
       "scaffold_groups": 35,
       "selector_sha256": "309c89e539fa4db4ca20911ae36ad8ade293661672f064d5d9bdc107c8505d20",
-      "table_sha256": "de687ed5fd223a71ac28d41ff5b72e9655eb6652eb1a21d25c163f21496d185a"
+      "table_sha256": "de687ed5fd223a71ac28d41ff5b72e9655eb6652eb1a21d25c163f21496d185a",
+      "middle_policy_sensitivity": "both"
     },
     {
       "source_id": "hte_os_suzuki_lc_area",
@@ -149,13 +152,14 @@
       "distinct_canonical_reactant_product_pairs_readable": 7,
       "canonical_overlap": 0,
       "agent_convention": "Two starting material fields left; author reagent, catalyst, ligand and solvent fields middle; product field right; product LC area%",
-      "middle_policy": "both",
+      "middle_policy": "reactants",
       "target_absent_release_rows": [],
       "strict_refusal_rows": [],
       "smallest_outer_train_groups": 5,
       "scaffold_groups": 7,
       "selector_sha256": "ee6e8534e22e29609922ab4df0dbb4c11e5d509f607331c35b0a399d7a33a28b",
-      "table_sha256": "7dc63a0ca39b4b20f762c02f193f103705ef4b3aa654ad4d9608dadcc8197a0a"
+      "table_sha256": "7dc63a0ca39b4b20f762c02f193f103705ef4b3aa654ad4d9608dadcc8197a0a",
+      "middle_policy_sensitivity": "both"
     },
     {
       "source_id": "mannich_enantiomeric_excess",
@@ -171,13 +175,14 @@
       "distinct_canonical_reactant_product_pairs_readable": 2089,
       "canonical_overlap": 0,
       "agent_convention": "Electrophile and nucleophile on the left; reported organocatalyst SMILES in middle; product on the right; measured ee",
-      "middle_policy": "both",
+      "middle_policy": "reactants",
       "target_absent_release_rows": [],
       "strict_refusal_rows": [],
       "smallest_outer_train_groups": 353,
       "scaffold_groups": 442,
       "selector_sha256": "8af04d63eb526da249d8685b93c3aed1bf0e461f98b5fc5cb4e8a15132cc987c",
-      "table_sha256": "7bf9c84ac2e62dc923dfcd5306e504d067695d1979b5d43661008453826fbe4e"
+      "table_sha256": "7bf9c84ac2e62dc923dfcd5306e504d067695d1979b5d43661008453826fbe4e",
+      "middle_policy_sensitivity": "both"
     },
     {
       "source_id": "slap_lcms_ratio",
@@ -204,5 +209,11 @@
       "selector_sha256": "83e8c2c5190eb6c0d7d034aeafcb367c9ae9930aedf7d229801638fe48b1ebc5",
       "table_sha256": "b8724b5b04dc5f43b19692789515b35ee9b3d098c07f4282b0a29c6909ee9982"
     }
-  ]
+  ],
+  "confirmation": {
+    "confirmed_source_commit": "a723a922532822fb0a07c82320aed023b335046c",
+    "scope": "Sources, source rows, file hashes and scaffold folds",
+    "primary_middle_policy": "reactants",
+    "sensitivity_middle_policy": "both"
+  }
 }

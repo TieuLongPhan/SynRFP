@@ -1,6 +1,6 @@
 {
   "schema": "synrfp-request102a-source-audit-v1",
-  "status": "eligible_source_list_awaiting_confirmation",
+  "status": "eligible_source_list_confirmed_middle_placement_amended",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "request94_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c",
   "audit_script_release": "6e368a75f15ee11ee3d227cfa58307452736f987",
@@ -25,9 +25,9 @@
     "audit_mannich.json": "b5ea2814900aa4fde70c84c7042e5f76e9a855a13c49faff56af43249733a569",
     "audit_phase_ii.json": "1825c225d90239bca8584d823786cbadedae11a29974fa92f8ff0651febfd378",
     "candidates.csv": "f38f01295b26c105aeb5d9f199d555759b04dbaaf1cb32ac011e5c0c6d86cade",
-    "eligible_sources.json": "8740221dd9b312269dac971aedccfc5aaa62d3fdf7aeee57b15e2c80ba8a4b91",
+    "eligible_sources.json": "17b8cc25158b40322944cff008bb6b54a9c16b6c04fc5776eb9fb3d6008fc418",
     "nicolit_refusals_overlap_bound.csv": "3a9c9b54dab5eb2abf8c4533fbd7802b45cb5fc33e8407f0963eae8e286d6246",
-    "note.md": "f1289d88df85ecfd857dca27694bb3d10597e118f7094a80a6b6e0301b014760",
+    "note.md": "f5f378a03beda01e490fbaf60d993b40474186d40d8205f1f4a0d8d2cb4f935e",
     "overlap_chemlex.csv": "bedc4396f02f948635ac18298ec61439b4a36ad7e9b71c801823a70eb65b658d",
     "overlap_expanded.csv": "3b8baba3d2e3cf86729f52fce824a743801eaea3785a92e2784953ada7f33004",
     "overlap_mannich.csv": "721af07659e00e055982406854181e63a7d6c43c760625622b6f03835cdc24dd",
@@ -47,6 +47,12 @@
     "audit_reference_refusals.py": "8005295caf6416c4317496f5aeac7bf8a35b924255514e2ebaa4c26e540cfe22",
     "audit_scaffolds.py": "2fe0e180a83cb8a9033828c1a45f50fb7236e268a65b75eebf08a5965a2fce52",
     "audit_sources.py": "70753453795839db2723d0c61e7377d7c96881cf255a7178dfb4d5da4d651ccc",
-    "freeze_sources.py": "13a0e4b953bfcddf275d9a1e2ebc1806109735a1667bd86da6a6c2b0dbdf9093"
+    "freeze_sources.py": "a7eaa21fcee99c6de2c27e59c7472de0ea120c26dd8688f16c5f8ea181779d88"
+  },
+  "source_confirmation": {
+    "confirmed_source_commit": "a723a922532822fb0a07c82320aed023b335046c",
+    "scope": "Sources, source rows, file hashes and scaffold folds",
+    "primary_middle_policy": "reactants",
+    "sensitivity_middle_policy": "both"
   }
 }
