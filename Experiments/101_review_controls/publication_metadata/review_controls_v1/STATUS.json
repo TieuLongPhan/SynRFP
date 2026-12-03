@@ -7,12 +7,14 @@
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "H_counts"
   ],
   "in_progress": [
-    "G"
+    "G",
+    "H_fits"
   ],
-  "request_commit": "cecafef2683dd91153e8894f639b2dea82af4ca4",
+  "request_commit": "30a3f14392e46a73fcfa1f78e8ac81c28398a315",
   "e3_encoder_commit": "5f949724",
   "expanded_encoder_commit": "89f3fb0b",
   "outputs_sha256": {
@@ -35,6 +37,11 @@
     "F/note.md": "0369714003ed4c2429fce69c6214e95aff75bd61ab6fe4ff3bbe295c1cf885f3",
     "F/snar_counts.csv": "1cc54e3ad107c1da00826aabf5ea31f30223d7e6fd954cc29300832cb37ec2f0",
     "F/snar_lineage_receipt.json": "d3ce24b116a79a32d4ae4faeb69a9144e8c26280b52e1bb58b6f61f3d2929446",
-    "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c"
+    "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c",
+    "H/barrier_no_identity_cohorts.csv": "9709cb3a6d9e8d306102011bf8b87ee0fe8e74a75dddb7bb1a446aef3bae2c77",
+    "H/barrier_no_identity_count_receipt.json": "5539ef3ea164ddfe416b02acfb83563b26c68e6d6996e0892067b9ccebee9e5e",
+    "H/barrier_no_identity_variance.csv": "3346ee7daed0bcffcc618304665c0d5f75f699a973294b424439d99280a59334",
+    "H/correlations_original_rmse.json": "8aeb147756917eeb74ad08f68a691b0906c9155e854e74dc69b2a35e4e470bb0",
+    "H/note.md": "f8aed60bb8fa8682ab1d3d5aad4a1c373a2775684a1bcd7da90869649496bbf3"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "comparison_uses_refits": false,
+  "results": {
+    "pooled_variance_reduction_fraction_of_dataset": {
+      "asymptotic_p": 0.5123137210419288,
+      "exact_permutation_p": 0.5085978835978836,
+      "label_permutations": 362880,
+      "n": 9,
+      "spearman_rho": -0.25241260113576186
+    },
+    "within_variance_reduction_fraction_of_dataset": {
+      "asymptotic_p": 0.7040117279821829,
+      "exact_permutation_p": 0.7025132275132275,
+      "label_permutations": 362880,
+      "n": 9,
+      "spearman_rho": -0.14796600756234315
+    }
+  }
+}

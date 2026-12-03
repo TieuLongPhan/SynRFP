@@ -1,0 +1,27 @@
+{
+  "identical_removed_multiset_across_endpoints": true,
+  "input_sha256": {
+    "/home/labhhc4/.local/share/synrfp-runs/coverage_refits_v1/plan.json": "0361dd9ea471c4a097da5623677c8145c540cd4aae6c77fd0901b8c43abc2aff",
+    "/home/labhhc4/.local/share/synrfp-runs/coverage_refits_v1/plan_seal.json": "e56a6e26861661867f0dda3d68077378cbd24705d918f299140ad1bca37a5e49",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/e2sn2/synrfp-wl-r2-b2048-parity-delta.json": "1e4f47cc2d2f19638724f8216059a086abe81534c9719f887c385e9a4ae7d347",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/e2sn2/synrfp-wl-r2-b2048-parity-delta.npz": "2c226be5847eb8006c847596c004ab309de0a29729dd557a14a0c345136f6193",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/e2sn2/synrfp-wl-r2-b2048-parity-delta_union.json": "61c2edde40d04274d15ebe7197549373f99b9f873f99c93473c730d1656e791e",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/e2sn2/synrfp-wl-r2-b2048-parity-delta_union.npz": "d51a0695c47d56b2977f881fb4978eea055c2128e98a92a7c93c6be50f262869",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/sn2/synrfp-wl-r2-b2048-parity-delta.json": "6cf05d8fa1d56fb2619e5548622c15d5a2f3f151fc6fff47785c0d49ac381d99",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/sn2/synrfp-wl-r2-b2048-parity-delta.npz": "0987769ecb70dbcad41d4ff5841b595616f324a5c38763217dc257cbef67e675",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/sn2/synrfp-wl-r2-b2048-parity-delta_union.json": "833d6b8849f4263c7757dab332800266a535ab743b9ad1f94a5afee6bed7aaf0",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/features/sn2/synrfp-wl-r2-b2048-parity-delta_union.npz": "04231d445e362911aebacec160f4c19b1d0b0200697adfd21206a7ed55b8523d",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/plan.json": "077b5065a96c1073b6f0cba91814f9d842d804fc02097f7166fa210c70f40bf9",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/plan_seal.json": "76562a92ab574ee1347a9c949f795623f23e1d21aa1a7dd8776fb0d161b8eae8",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/populations/e2sn2.npy": "29b479b86934770b4584fdef3d6fc9681898f270155042d80657771e29126d1b",
+    "/home/labhhc4/.local/share/synrfp-runs/cross_task_factorial_v1/populations/sn2.npy": "7563b016282f429923c547e81c594096aa70219a4d8b9faaa83fb0e5a70b8765",
+    "/home/labhhc4/Documents/Workspace/Long/SynRFP-clustering-barrier-ceiling/Experiments/20_focused_factorial/encode_factorial.py": "b9d1e1fc82b1e702bcbb2cef7c513c2b6389ed0dd23b20c520bfbe78fdc7231a",
+    "/home/labhhc4/Documents/Workspace/Long/SynRFP/Experiments/13_yield/bh_features.py": "d9816ed6766e30579fd1af4fbf027c2de027e9db4d9bebaa98bbfa6914d1199b",
+    "/var/tmp/synrfp-labhhc4-storage/runs/properties_allfps_v1/tables/e2sn2.csv.gz": "31aea308a93047222193f5a2c22df5e1c572d8ddd1b463cbd822084fe874479e",
+    "/var/tmp/synrfp-labhhc4-storage/runs/properties_allfps_v1/tables/sn2.csv.gz": "09b97b8e714adc93fa91174d55ec2e90c9d01609f0a2ad08072e67c9fd4b4f00",
+    "git:ac83ccfe58088a9eea0a16547876b37840547098:data/benchmark_refresh/source_data/context_score_changes.csv": "59294634e8c1d42676bc08001da2f47cf9097d411db1d40896d82407ea4e3734"
+  },
+  "request78_audit_sha256": "95b286e3231ec07d6fb35cf227726b6822b2fe3b13884f4cc0b513ca72f0fcd7",
+  "request78_summary_sha256": "ae8d3db5ac6ecc819e9d9789f276d1fe8c63b54a46d6f6eb7bef9c8e6ead49a3",
+  "selector_sha256": "a6f0f4ccb100b90ae196d701d6717ad1f47b4852eee31a7241d4ac83680e0bc4"
+}
