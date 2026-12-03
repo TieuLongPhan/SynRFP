@@ -2,7 +2,9 @@
 
 The selected-source JSON has status 'eligible_source_list', and a sources list
 with source_id, task ('classification' or 'regression'), rows, canonical_overlap,
-table_sha256 and agent_convention per source. A corresponding local parquet
+table_sha256 and agent_convention per source. Sources with an explicit middle
+field also declare middle_policy="both" for spectator context on both sides.
+A corresponding local parquet
 has rxn, y and exactly the pinned rows. The source-list commit must include
 that JSON under Experiments/102_frozen_selection/publication_metadata.
 """
@@ -91,9 +93,8 @@ def scaffold(rxn):
 def encode(args, manifest):
     from predict import EF, group_ids, within
 
-    # Preserve a released middle field in the local parquet. The benchmark
-    # uses a two-side design, so include those agents on their declared side
-    # only if the source's audited adapter has already placed them there.
+    # Keep the original side placement in the table. Explicit middle-field
+    # spectators use the pinned benchmark adapter only when declared before fits.
     tok=EF._tokenizer("wl",EF.NODE_ATTRS,EF.EDGE_ATTRS)
     summaries=[]
     for entry in manifest["sources"]:
@@ -105,8 +106,9 @@ def encode(args, manifest):
         assert np.isfinite(y).all() and (not classification or np.unique(y).size==entry["classes"])
         if not frame.rxn.str.count(">").eq(2).all():
             raise ValueError(f"Invalid released reaction string for {name}")
-        if not frame.rxn.str.split(">").str[1].eq("").all():
-            raise ValueError(f"An explicit adapter is required for the declared middle-field convention of {name}")
+        has_agents=frame.rxn.str.split(">").str[1].ne("").any()
+        if has_agents and entry.get("middle_policy")!="both":
+            raise ValueError(f"An audited spectator convention is required for the middle field of {name}")
         unique={}
         for reaction in dict.fromkeys(frame.rxn):
             mol=EF.Reaction.from_rsmi(reaction,agents=EF.AGENTS)
@@ -131,6 +133,7 @@ def encode(args, manifest):
         temp.replace(path)
         summaries.append(dict(source_id=name,rows=len(y),task=entry["task"],
                               statistic=STAT_FIELDS[not classification],share=value,
+                              middle_policy="both" if has_agents else "as_released",
                               features_sha256=sha(path)))
         print(name,len(y),value,flush=True)
     same_or_write(args.out/"PREFIT.json",dict(source_commit=args.source_commit,source_statistics=summaries,
