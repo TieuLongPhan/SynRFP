@@ -1,0 +1,24 @@
+{
+  "inputs_sha256": {
+    "aam_train.csv": "6c09bd5bccb4879c00b4767a66cf3dc22417af1b436ed991662ec91315daf474",
+    "aam_val.csv": "afd133d4ce305428e5679efd2d32fe352e8892061ef1cacff34703d8d733269e",
+    "aam_test.csv": "3e2c3e92c8699f3b5b493dd40492a26fe7a6d2c3cbe48142c9dc73d597eb58b4",
+    "snar.csv.gz": "3c825bf650d62f7ff3fee56a480729c378a76a982c1df133f4a90bd258fd71d2",
+    "author_snar.csv": "590153f74fd27a1414cf6d1cdae3758e68cc9e137da81bd58fa84cc5c9750107"
+  },
+  "historical_partition_counts": [
+    354,
+    44,
+    45
+  ],
+  "author_table_rows": 518,
+  "author_model_flag_counts": {
+    "modelled": 446,
+    "not modelled": 48,
+    "missing data": 15,
+    "failed": 6,
+    "removed": 3
+  },
+  "strict_unique_canonical_overlap": 0,
+  "comparison_after_largest_product_and_energy_key": 380
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "synrfp-request101-interim-v1",
+  "status": "partial",
+  "complete": [
+    "A",
+    "B",
+    "D"
+  ],
+  "in_progress": [
+    "C",
+    "E",
+    "F_filter_lineage",
+    "G"
+  ],
+  "request_commit": "cecafef2683dd91153e8894f639b2dea82af4ca4",
+  "e3_encoder_commit": "5f949724",
+  "expanded_encoder_commit": "89f3fb0b",
+  "outputs_sha256": {
+    "A/note.md": "f32dafb9414a584dff96bc1f2edc948ec20d2f213d78fa7754fa82cdef5c2774",
+    "A/unsigned_cells.csv": "c3be5406f9014452fad6daec844a3e03c7d6a51dadb00d0adbafd8aa39e37cb2",
+    "A/unsigned_tests.csv": "aa7dcc7c3e13564e2bd0c687da187810f742e9cfa67ffd2d407301952396e672",
+    "B/identity_bootstrap.csv": "cd2b575e14ef86f3907a65ad3c6069320189bc99d5c9359f5db5ac63766b0800",
+    "B/identity_classes.csv": "9fcc68c18e639a53af715b5d2a958ed26abece92b69924ba043814977689c74f",
+    "B/identity_gaps.csv": "9eab420a6367be07f896deda237714b769ff11558bd8e94763dc4a9a24e4278d",
+    "B/note.md": "ced79236efa8f917623b859477785291bfa78b35b5ca790b335b81305d3157e4",
+    "D/decomposition_receipt.json": "2d8615e9557052fc035c12c9c585bd8c9cd7b5bad8ab1f18d180651e070f5c5d",
+    "D/note.md": "5a297db59bff32315af29116a070d9e77c1963c2b09d6f84c252833f3158b783",
+    "D/target_gain_decomposition.csv": "295884029562e64bf171013ff67d9fed05197dd0a3a78cbdf96680fbdbc470f4",
+    "F/note.md": "6172404d81dcf0880df2a954127356e26353c2e052650dac378c7e285a32f6bf",
+    "F/snar_counts.csv": "1cc54e3ad107c1da00826aabf5ea31f30223d7e6fd954cc29300832cb37ec2f0",
+    "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c"
+  }
+}

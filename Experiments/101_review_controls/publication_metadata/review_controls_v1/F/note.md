@@ -1,0 +1,3 @@
+# SNAr cohorts
+
+The historical mapped SynProp fold-0 files contain 354 training, 44 validation, and 45 test rows. Together, the 443 rows give 221 distinct exact signed WL radius-2 vectors and 221 parity-folded vectors at 2,048 bits. The current SynRXN-derived benchmark table has 503 rows and 237 distinct vectors by either count. The old mapped equations include coproducts absent from the current records. With complete sides and maps erased, none of the unique equations matches exactly. Matching the full reactant side, largest product, and barrier gives 380 matched records. The 443-row release-selection rule is still being checked.
