@@ -3,7 +3,7 @@
 The selected-source JSON has status 'eligible_source_list', and a sources list
 with source_id, task ('classification' or 'regression'), rows, canonical_overlap,
 table_sha256 and agent_convention per source. Sources with an explicit middle
-field also declare middle_policy="both" for spectator context on both sides.
+field declare a reactants-only primary policy and a both-sides sensitivity.
 A corresponding local parquet
 has rxn, y and exactly the pinned rows. The source-list commit must include
 that JSON under Experiments/102_frozen_selection/publication_metadata.
@@ -122,15 +122,40 @@ def literal_precursor_tokens(left, tok, EF):
     return counts
 
 
+def placement_entries(args, manifest):
+    if args.placement=="primary":
+        return manifest["sources"]
+    return [entry for entry in manifest["sources"] if "middle_policy_sensitivity" in entry]
+
+
+def middle_policy(args, entry):
+    return entry["middle_policy" if args.placement=="primary" else "middle_policy_sensitivity"]
+
+
+def exact_middle_tokens(middle, tok, EF):
+    # Legacy isolated positive ions in the frozen NiCOlit audit use repeated
+    # plus notation. Numeric charges preserve the same element and formal
+    # charge without altering the source or the strict feature mask.
+    parts = middle.split(".")
+    def spell_ion(component):
+        m=re.fullmatch(r"\[([A-Z][a-z]?)(\+{3,})\]",component)
+        return f"[{m[1]}+{len(m[2])}]" if m else component
+
+    numeric=".".join(spell_ion(component) for component in parts)
+    mol=EF.Reaction.from_rsmi(numeric+">>"+numeric,agents="drop")
+    return tok.tokens_graph(mol.reactant,2)
+
+
 def encode(args, manifest):
     from predict import EF, group_ids, within
 
-    # Keep the original side placement in the table. Explicit middle-field
-    # spectators use the pinned benchmark adapter only when declared before fits.
+    # Keep the released three-field strings in the table. Apply only the
+    # placement convention declared in the confirmed roster amendment.
     tok=EF._tokenizer("wl",EF.NODE_ATTRS,EF.EDGE_ATTRS)
     summaries=[]
-    for entry in manifest["sources"]:
+    for entry in placement_entries(args,manifest):
         name=entry["source_id"]
+        policy=middle_policy(args,entry)
         frame=pd.read_parquet(args.data_dir/f"{name}.parquet",columns=["rxn","y"])
         assert len(frame)==entry["rows"] and not frame.isna().any().any()
         classification=entry["task"]=="classification"
@@ -139,8 +164,11 @@ def encode(args, manifest):
         if not frame.rxn.str.count(">").eq(2).all():
             raise ValueError(f"Invalid released reaction string for {name}")
         has_agents=frame.rxn.str.split(">").str[1].ne("").any()
-        if has_agents and entry.get("middle_policy")!="both":
-            raise ValueError(f"An audited spectator convention is required for the middle field of {name}")
+        if has_agents and policy not in ("reactants","both"):
+            raise ValueError(f"An amended agent convention is required for {name}")
+        if not has_agents and policy!="as_released":
+            raise ValueError(f"Unexpected agent policy for the two-field release {name}")
+        agents=policy if has_agents else "drop"
         refused=set(entry.get("strict_refusal_rows",[]))
         literal=set(entry.get("literal_precursor_rows",[]))
         if refused and (not classification or not literal<=refused):
@@ -151,20 +179,23 @@ def encode(args, manifest):
         unique={}
         for reaction in dict.fromkeys(frame.rxn):
             try:
-                mol=EF.Reaction.from_rsmi(reaction,agents=EF.AGENTS)
+                mol=EF.Reaction.from_rsmi(reaction,agents=agents)
             except ValueError:
                 if reaction not in refused_rxn:
                     raise
                 observed_refused.add(reaction)
-                left,_,right=reaction.split(">")
+                left,middle,right=reaction.split(">")
                 if refused_rxn[reaction]:
                     r=literal_precursor_tokens(left,tok,EF)
                     endpoint=EF.Reaction.from_rsmi(right+">>"+right,agents="drop")
                     p=tok.tokens_graph(endpoint.product,2)
                 else:
-                    # The same separately listed spectators cancel from full D.
                     endpoints=EF.Reaction.from_rsmi(reaction,agents="drop")
                     r,p=(tok.tokens_graph(side,2) for side in (endpoints.reactant,endpoints.product))
+                if agents=="reactants" and middle:
+                    r=r+exact_middle_tokens(middle,tok,EF)
+                # Under the both-sides convention the separately listed
+                # spectators cancel from the exact classification D statistic.
                 enc={arm:np.zeros(256,np.uint8) for arm in ARMS}
             else:
                 r,p=(tok.tokens_graph(side,2) for side in (mol.reactant,mol.product))
@@ -190,12 +221,12 @@ def encode(args, manifest):
         temp.replace(path)
         summaries.append(dict(source_id=name,rows=len(y),task=entry["task"],
                               statistic=STAT_FIELDS[not classification],share=value,
-                              middle_policy="both" if has_agents else "as_released",
+                              middle_policy=policy,placement=args.placement,
                               strict_feature_refusals=len(refused),literal_precursor_rows=len(literal),
                               features_sha256=sha(path)))
         print(name,len(y),value,flush=True)
     same_or_write(args.out/"PREFIT.json",dict(source_commit=args.source_commit,source_statistics=summaries,
-                                              request94_commit=RELEASE))
+                                              placement=args.placement,request94_commit=RELEASE))
     pd.DataFrame(summaries).drop(columns="features_sha256").to_csv(args.out/"frozen_statistics.csv",index=False)
 
 
@@ -268,14 +299,14 @@ def fit(args, manifest):
 
     assert args.confirmed_source_commit==args.source_commit, "Wait for the paper agent to confirm this exact source commit"
     stats=read(args.out/"PREFIT.json")
-    assert stats["source_commit"]==args.source_commit
+    assert stats["source_commit"]==args.source_commit and stats["placement"]==args.placement
     plan=dict(statistics_sha256=sha(args.out/"PREFIT.json"),code_sha256=sha(Path(__file__)),
-              source_commit=args.source_commit,params=F.PARAMS,
+              source_commit=args.source_commit,placement=args.placement,params=F.PARAMS,
               packages={k:version(k) for k in ("numpy","pandas","scikit-learn","torch","rdkit","synkit")})
     same_or_write(args.out/"FIT_PLAN.json",plan)
     plan_hash=sha(args.out/"FIT_PLAN.json")
     outer_results=[]
-    for entry, audit in zip(manifest["sources"],stats["source_statistics"],strict=True):
+    for entry, audit in zip(placement_entries(args,manifest),stats["source_statistics"],strict=True):
         name=entry["source_id"]
         assert audit["source_id"]==name
         path=args.out/f"features_{name}.npz"
@@ -313,11 +344,15 @@ def fit(args, manifest):
     outer=pd.DataFrame(outer_results)
     outer.to_csv(args.out/"outer_policy_cells.csv",index=False)
     summarize_outer(outer,args.out)
+    same_or_write(args.out/"FIT_COMPLETE.json",dict(source_commit=args.source_commit,placement=args.placement,
+                    sources=len(placement_entries(args,manifest)),fits=300*len(placement_entries(args,manifest)),
+                    outputs_sha256={p.name:sha(p) for p in args.out.glob("*") if p.suffix==".csv"}))
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=("encode_after_selection","fit_after_confirmation"))
+    p.add_argument("--placement",choices=("primary","sensitivity"),required=True)
     p.add_argument("--source-commit",required=True)
     p.add_argument("--source-manifest",required=True)
     p.add_argument("--confirmed-source-commit")
