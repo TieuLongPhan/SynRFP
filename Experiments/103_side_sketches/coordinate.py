@@ -19,7 +19,7 @@ REPO = HERE.parents[1]
 EXPERIMENT = HERE.relative_to(REPO)
 RESULTS = EXPERIMENT / "publication_metadata"
 BRANCH = "exp/103-side-sketches"
-REQUEST = "75da64b3ca4f4659b504d40bbf98c54622bdab86"
+REQUEST = "53fe99af70860227f377e5c37ad27a6789cadd0b"
 R101 = Path.home() / ".local/share/synrfp-runs/request101_review_controls_v1"
 R102 = Path("/var/tmp/synrfp-labhhc4-storage/runs/request102b_external_amended_v2")
 GIB = 1024**3
@@ -132,7 +132,7 @@ def available_memory():
     raise ValueError("Workstation memory status unavailable")
 
 
-def execute_stage(args, runner, initial_allowance, env, overlap=False):
+def execute_stage(args, runner, initial_allowance, env, overlap=False, runner_arguments=()):
     allowance = initial_allowance
     while True:
         storage_wait(args.runtime, allowance)
@@ -142,7 +142,8 @@ def execute_stage(args, runner, initial_allowance, env, overlap=False):
         if args.unit:
             quota = 3 if overlap and not (args.runtime / "ADMITTED.json").is_file() else args.jobs
             run("systemctl", "--user", "set-property", "--runtime", args.unit, f"CPUQuota={quota * 100}%")
-        command = [sys.executable, "-u", str(HERE / runner), "--out", str(args.runtime), "--jobs", str(args.jobs)]
+        command = [sys.executable, "-u", str(HERE / runner), "--out", str(args.runtime), "--jobs", str(args.jobs),
+                   *runner_arguments]
         problem = None
         with subprocess.Popen(command, cwd=REPO, env=env, text=True, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT) as process:
@@ -190,17 +191,19 @@ def publish(runtime):
             time.sleep(30)
 
 
-def stage(args, runner, families, allowance, overlap=False):
+def stage(args, runner, family, allowance, overlap=False):
     runtime = args.runtime
-    if not all((runtime / family / "COMPLETE.json").is_file() for family in families):
+    if not (runtime / family / "COMPLETE.json").is_file():
         env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(REPO),
                "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
-        paths = [runtime / family for family in families]
+        paths = [runtime / family]
+        runner_arguments = ()
         if runner == "run_barriers.py":
-            paths.append(runtime / "barrier_local")
+            paths.append(runtime / "barrier_local/models" / family)
+            runner_arguments = ("--family", family)
         retained = sum(path.stat().st_size for folder in paths for path in folder.rglob("*")
                        if path.is_file() and path.suffix in {".pt", ".npy", ".npz"})
-        execute_stage(args, runner, max(GIB // 4, allowance - retained), env, overlap)
+        execute_stage(args, runner, max(GIB // 4, allowance - retained), env, overlap, runner_arguments)
     publish(runtime)
 
 
@@ -212,7 +215,7 @@ def promote_after_prior(args, worker):
 
 def queued_stages(args, worker):
     runtime = args.runtime
-    classification = ("run_classification.py", ("classification",), 2250 * 1024**2)
+    classification = ("run_classification.py", "classification", 1900 * 1024**2)
     if args.overlap_classification:
         wait_prior(runtime, worker, classification_only=True)
         # A daemon thread can wait through Request 102 without serializing the classifier.
@@ -224,8 +227,9 @@ def queued_stages(args, worker):
     else:
         wait_prior(runtime, worker)
         stage(args, *classification)
-    stage(args, "run_yield.py", ("yield",), 1100 * 1024**2)
-    stage(args, "run_barriers.py", ("barriers_grouped", "barriers_random"), 2378 * 1024**2)
+    stage(args, "run_yield.py", "yield", 1100 * 1024**2)
+    stage(args, "run_barriers.py", "barriers_grouped", 803 * 1024**2)
+    stage(args, "run_barriers.py", "barriers_random", 1575 * 1024**2)
 
 
 def main():

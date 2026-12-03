@@ -28,7 +28,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 WORKSPACE = REPO.parent
-REQUEST = "75da64b3ca4f4659b504d40bbf98c54622bdab86"
+REQUEST = "53fe99af70860227f377e5c37ad27a6789cadd0b"
 PREDECESSOR = "04f067552101d2c8ef670f3924394de6a2d5ef43"
 PREDECESSOR_DIR = WORKSPACE / "SynRFP-its-barriers"
 R97 = Path.home()/".local/share/synrfp-runs/request97_its_barriers_v2"
@@ -118,13 +118,13 @@ def fit_budget(root,jobs,stage,features=0):
     budget(root,need)
 
 
-def mandatory_jobs(profiles):
-    for family,(protocol,_) in FAMILIES.items():
-        for name,p in profiles.items():
-            for part in p["parts"]:
-                if part["protocol"]==protocol:
-                    for arm in ARMS if part["repeat"]==0 else ("sides",):
-                        yield family,name,part,arm
+def mandatory_jobs(profiles, family):
+    protocol, _ = FAMILIES[family]
+    for name, profile in profiles.items():
+        for part in profile["parts"]:
+            if part["protocol"] == protocol:
+                for arm in ARMS if part["repeat"] == 0 else ("sides",):
+                    yield family, name, part, arm
 
 
 def load_helpers():
@@ -484,8 +484,7 @@ def family_schedule(out,family,protocol,expected,pool):
         fit_queue.extend((family,dataset,q,"sides") for q in parts)
     directory=out/family
     directory.mkdir(parents=True,exist_ok=True)
-    # Both families close their comparator decision ledgers before either
-    # family evaluates the sides arm.
+    # Freeze this family's comparator decisions before its sides fits.
     write_csv(directory/"replay.csv",decisions)
     return final,fit_queue,decisions,start
 
@@ -559,6 +558,7 @@ def main():
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--artifacts",type=Path)
     parser.add_argument("--jobs",type=int,required=True)
+    parser.add_argument("--family", choices=tuple(FAMILIES))
     parser.add_argument("--device",choices=("cpu","cuda0"),default="cpu")
     parser.add_argument("--audit-only",action="store_true")
     parser.add_argument("--encode-child-plan",help=argparse.SUPPRESS)
@@ -574,6 +574,11 @@ def main():
     if args.encode_child_plan:
         run_encoder_child(root,admission,args.device,args.encode_child_plan,args.jobs)
         return
+    if not args.audit_only:
+        require(args.family is not None, "Select one amended barrier family")
+        if args.family == "barriers_random":
+            require((args.out/"barriers_grouped/COMPLETE.json").is_file(),
+                    "Grouped barriers must finish before the random folds")
     with (root/"run.lock").open("a+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         binding=source_inputs()|{"device":args.device,"admission_sha256":admission}
@@ -587,8 +592,9 @@ def main():
             return
         budget(args.out)
         profiles=STATE["profiles"]
-        initial=list(mandatory_jobs(profiles))
-        require(len(initial)==450,"Wrong mandatory 180-replay and 270-side grid")
+        protocol, expected = FAMILIES[args.family]
+        initial = list(mandatory_jobs(profiles, args.family))
+        require(len(initial) == 9*(10+expected), "Wrong mandatory family replay and side grid")
         feature_overhead=0 if (root/"FEATURES_COMPLETE.json").is_file() else FEATURE_BUDGET
         fit_budget(root,initial,"known jobs before replay",features=feature_overhead)
         plan_sha=sha(plan)
@@ -604,12 +610,9 @@ def main():
             pool=(ProcessPoolExecutor(max_workers=args.jobs,initializer=init_cpu)
                   if args.device=="cpu" else nullcontext())
             with pool as worker:
-                schedules={family:family_schedule(args.out,family,protocol,expected,worker)
-                           for family,(protocol,expected) in FAMILIES.items()}
-                final_jobs=[job for _,jobs,_,_ in schedules.values() for job in jobs]
-                fit_budget(root,final_jobs,"sides and actual triggered refits")
-                for family,(_,expected) in FAMILIES.items():
-                    finish_family(args.out,family,expected,worker,schedules[family])
+                schedule = family_schedule(args.out, args.family, protocol, expected, worker)
+                fit_budget(root, schedule[1], "sides and actual triggered refits")
+                finish_family(args.out, args.family, expected, worker, schedule)
 
 
 if __name__=="__main__":

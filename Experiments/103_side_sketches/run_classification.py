@@ -25,7 +25,7 @@ NATIVE_REPO = REPO.with_name("SynRFP")
 RUNS = Path.home() / ".local/share/synrfp-runs"
 NATIVE_FEATURES = Path("/var/tmp/synrfp-labhhc4-storage/runs/classification_r2_2048_v1/features")
 ENCODING_PYTHON = Path.home() / "anaconda3/envs/synrfp/bin/python"
-REQUEST = "75da64b3ca4f4659b504d40bbf98c54622bdab86"
+REQUEST = "53fe99af70860227f377e5c37ad27a6789cadd0b"
 PLAN_HASH = "a2039c8234a4785cdf198402a0ba5c44eda63a51ecf767063d54d55195ad2130"
 RELEASE_HASH = "69129717a84e257228bed73293c8c49f9cd2fd58b7f39ba786df69f00b60807d"
 D = "synrfp-wl-r2-b2048-parity-delta"
@@ -99,15 +99,15 @@ def native_sources():
 def read_archives(plan):
     release = REPO / "Experiments/65_default_optimal/publication_metadata/default_optimal_v1/classification/cells.csv"
     frame = pd.read_csv(checked(release, RELEASE_HASH))
-    frame = frame.loc[frame.method.isin(("synrfp_default", "synrfp_optimal"))]
-    require(len(frame) == 1400 and not frame.duplicated(["dataset", "model", "method", "seed"]).any(),
+    frame = frame.loc[frame.model.eq("mlp") & frame.method.isin(("synrfp_default", "synrfp_optimal"))]
+    require(len(frame) == 700 and not frame.duplicated(["dataset", "method", "seed"]).any(),
             "Missing or duplicate Study 65 classification anchors")
     rows = {}
     for row in frame.itertuples(index=False):
         arm = "D" if row.method == "synrfp_default" else "DU"
         panel = plan["panels"][row.dataset]
         require(row.configuration == (D if arm == "D" else DU), "Wrong release configuration")
-        require(row.model in ("mlp", "knn") and 0 <= row.seed < 25, "Wrong release fit key")
+        require(0 <= row.seed < 25, "Wrong release fit key")
         native = read(checked(row.source_result_path, row.source_result_sha256))
         feature = native.get("identity", native)["feature_sha256"]
         require(int(native["seed"]) == row.seed and native["dataset"] == row.dataset and native["model"] == row.model and
@@ -123,7 +123,8 @@ def read_archives(plan):
             feature_sha256=feature, split_sha256=split_hash, mcc=float(row.mcc), n_train=int(row.n_train),
             n_test=int(row.n_test), n_unfeaturised_test=native["n_unfeaturised_test"],
             repaired_test_rows=int(recovery),
-            runtime_seconds=native.get("elapsed_seconds"), metric_source="study65_release",
+            runtime_seconds=native.get("elapsed_seconds"),
+            metric_source="released, not replayed" if arm == "DU" else "study65_release",
             source_result_sha256=row.source_result_sha256,
         )
     return rows
@@ -224,17 +225,6 @@ def source_sides(out, source, frame, arrays, ok, bindings, jobs, encoder, repair
     return path, proof["sha256"]
 
 
-def knn(packed, source_positions, train, test, labels):
-    from synrfp_exp.models import similarity_topk, _vote
-    from threadpoolctl import threadpool_limits
-
-    reference = np.unpackbits(packed[source_positions[train]], axis=1).astype(np.float32)
-    query = np.unpackbits(packed[source_positions[test]], axis=1).astype(np.float32)
-    with threadpool_limits(limits=STATE["threads"]):
-        indices, _ = similarity_topk(query, reference, 5, tanimoto=True, block=256)
-    return _vote(labels[train][indices])
-
-
 def lightweight_predictions(path, predictions):
     temp = path.with_suffix(".tmp")
     with temp.open("wb") as handle:
@@ -244,6 +234,7 @@ def lightweight_predictions(path, predictions):
 
 def fit(job):
     dataset, learner, arm, seed = job
+    require(learner == "mlp" and arm in {"D", "sides"}, "Amendment 1 admits only MLP D and sides fits")
     bindings, helpers, panel, codes, labels, positions = (STATE[k] for k in
         ("bindings", "helpers", "panel", "codes", "labels", "positions"))
     code = codes[seed]
@@ -268,53 +259,47 @@ def fit(job):
     disk_guard(root)
     start = monotonic()
     outputs = {}
-    if learner == "mlp":
-        import torch
+    import torch
 
-        torch.set_num_threads(STATE["threads"])
-        torch.use_deterministic_algorithms(True)
-        if STATE["device"] == "cuda:0":
-            torch.backends.cuda.matmul.allow_tf32 = False
-            torch.backends.cudnn.allow_tf32 = False
-            torch.cuda.reset_peak_memory_stats(0)
-        attempt = root / f"attempt-{len(list(root.glob('attempt-*'))) + 1:04d}"
-        attempt.mkdir()
-        fit_plan = dict(panels={dataset: {"source": "input"}},
-                        sources={"input": {"feature_path": str(path), "feature_sha256": feature_hash}})
-        fit_task = {"dataset": dataset, "model": learner, "seed": seed}
-        classes, _, _, _ = helpers.prepare_mlp_job(fit_plan, fit_task, STATE["panel_frame"], code, attempt)
-        stats = helpers.adapted_main_train(cpu=STATE["device"] == "cpu")(attempt, STATE["device"])
-        predictions = classes[helpers.replay_weights(attempt, STATE["device"])]
-        weights = attempt / "best_weights.npz"
-        outputs[str(weights.relative_to(root))] = sha(weights)
-        for name in ("state.npz", "selection.npz", "rows.npz", "preprocessing.npz", "predictions.npy", "job.json"):
-            (attempt / name).unlink()
-        training = {"epochs": stats["epochs"], "fit_seconds": stats["fit_seconds"]}
-    else:
-        predictions = knn(STATE["features"][arm], positions, train, test, labels)
-        training = {}
+    torch.set_num_threads(STATE["threads"])
+    torch.use_deterministic_algorithms(True)
+    if STATE["device"] == "cuda:0":
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        torch.cuda.reset_peak_memory_stats(0)
+    attempt = root / f"attempt-{len(list(root.glob('attempt-*'))) + 1:04d}"
+    attempt.mkdir()
+    fit_plan = dict(panels={dataset: {"source": "input"}},
+                    sources={"input": {"feature_path": str(path), "feature_sha256": feature_hash}})
+    fit_task = {"dataset": dataset, "model": learner, "seed": seed}
+    classes, _, _, _ = helpers.prepare_mlp_job(fit_plan, fit_task, STATE["panel_frame"], code, attempt)
+    stats = helpers.adapted_main_train(cpu=STATE["device"] == "cpu")(attempt, STATE["device"])
+    predictions = classes[helpers.replay_weights(attempt, STATE["device"])]
+    weights = attempt / "best_weights.npz"
+    outputs[str(weights.relative_to(root))] = sha(weights)
+    for name in ("state.npz", "selection.npz", "rows.npz", "preprocessing.npz", "predictions.npy", "job.json"):
+        (attempt / name).unlink()
     prediction_path = root / "predictions.npz"
     lightweight_predictions(prediction_path, predictions)
     outputs[prediction_path.name] = sha(prediction_path)
     result = dict(identity=identity, outputs_sha256=outputs, metric_source="request103_fit",
                   runtime_seconds=monotonic() - start, n_train=len(train), n_test=len(test),
                   n_unfeaturised_test=int((~STATE["ok"][positions[test]]).sum()),
-                  split_sha256=identity["split_sha256"], **helpers.metrics(labels[test], predictions), **training)
+                  split_sha256=identity["split_sha256"], epochs=stats["epochs"], fit_seconds=stats["fit_seconds"],
+                  **helpers.metrics(labels[test], predictions))
     json_write(marker, result)
     print(dataset, learner, arm, seed, result["mcc"], flush=True)
     return result
 
 
-def runs(tasks, jobs, learner, native_device):
-    if not tasks:
-        return []
-    if learner == "mlp" and native_device != "cpu":
+def runs(tasks, jobs, native_device):
+    if native_device != "cpu":
         return [fit(job) for job in tasks]
     with ProcessPoolExecutor(max_workers=min(len(tasks), jobs), mp_context=mp.get_context("fork")) as pool:
         return list(pool.map(fit, tasks))
 
 
-def evaluate_panel(dataset, panel, arrays, ok, bindings, archives, helpers, cpu, device, decisions):
+def evaluate_panel(dataset, panel, ok, bindings, archives, helpers, cpu, device, decisions):
     frame = pd.read_csv(checked(panel["table"], panel["table_sha256"]), dtype={"row_id": str})
     positions = frame.source_position.to_numpy(dtype=np.int64)
     labels = frame.y.to_numpy()
@@ -330,41 +315,42 @@ def evaluate_panel(dataset, panel, arrays, ok, bindings, archives, helpers, cpu,
         require(record["repaired_test_rows"] == (int(np.isin(positions[test], REPAIRED).sum()) if dataset == "tpl_b" else 0),
                 "Legacy refusal ledger differs from the repaired test positions")
     STATE.update(helpers=helpers, panel=panel, panel_frame=frame, codes=codes, labels=labels, positions=positions,
-                 features=arrays, bindings=bindings, ok=ok, device=device)
-    rows, replays = [], []
-    for learner, name in (("mlp", "MLP"), ("knn", "kNN")):
-        threads = 1 if STATE["overlap"] else min(2, cpu)
-        STATE["threads"] = threads
-        # Frame-aligned dense inputs and the float similarity workspace both grow with cohort size.
-        bytes_per_feature = 16 if learner == "mlp" else 10
-        memory_per_worker = 768 * 1024**2 + panel["n"] * 2048 * bytes_per_feature
-        workers = max(1, min(worker_limit(cpu) // threads, (60 * 1024**3) // memory_per_worker))
-        for arm in ("D", "DU") if decisions is None else ("D", "DU", "sides"):
-            candidates = [(dataset, learner, arm, seed) for seed in range(25)]
-            release = [archives[(dataset, learner, arm, seed)] for seed in range(25)] if arm != "sides" else None
-            if decisions is None:
-                initial = runs(candidates[:5], workers, learner, device)
-                observed = float(np.mean([row["mcc"] for row in initial]))
-                expected = float(np.mean([row["mcc"] for row in release[:5]]))
-                use_release = abs(observed - expected) <= TOLERANCE
-                replays.append(dict(family=FAMILY, dataset=dataset, learner=name, arm=arm, metric="mcc",
-                                    replay_splits=5, released_mean=expected, replayed_mean=observed,
-                                    tolerance=TOLERANCE, decision="release_replayed" if use_release else "refit_after_replay"))
-                continue
-            if arm == "sides":
-                retained = runs(candidates, workers, learner, device)
-            elif decisions[dataset, name, arm]["decision"] == "release_replayed":
-                retained = release
-            else:
-                retained = runs(candidates, workers, learner, device)
-            for seed, record in enumerate(retained):
-                split = f"r{seed // 5}_f{seed % 5}"
-                rows.append(dict(family=FAMILY, dataset=dataset, learner=name, arm=arm, split=split, block=split,
-                                 mcc=record["mcc"], r2=None, rmse=None, mae=None, n_train=record["n_train"],
-                                 n_test=record["n_test"], n_unfeaturised_test=record["n_unfeaturised_test"],
-                                 runtime_seconds=record["runtime_seconds"],
-                                 split_sha256=record["split_sha256"], metric_source=record["metric_source"]))
-    return rows, replays
+                 bindings=bindings, ok=ok, device=device)
+    threads = 1 if STATE["overlap"] else min(2, cpu)
+    STATE["threads"] = threads
+    memory_per_worker = 768 * 1024**2 + panel["n"] * 2048 * 16
+    workers = max(1, min(worker_limit(cpu) // threads, (60 * 1024**3) // memory_per_worker))
+    released = {arm: [archives[(dataset, "mlp", arm, seed)] for seed in range(25)] for arm in ("D", "DU")}
+    if decisions is None:
+        initial = runs([(dataset, "mlp", "D", seed) for seed in range(5)], workers, device)
+        observed = float(np.mean([row["mcc"] for row in initial]))
+        expected = float(np.mean([row["mcc"] for row in released["D"][:5]]))
+        use_release = abs(observed - expected) <= TOLERANCE
+        return [], [
+            dict(family=FAMILY, dataset=dataset, learner="MLP", arm="D", metric="mcc",
+                 replay_splits=5, released_mean=expected, replayed_mean=observed, tolerance=TOLERANCE,
+                 decision="release_replayed" if use_release else "refit_after_replay"),
+            dict(family=FAMILY, dataset=dataset, learner="MLP", arm="DU", metric="mcc",
+                 replay_splits=0, released_mean=float(np.mean([row["mcc"] for row in released["DU"]])),
+                 replayed_mean=None, tolerance=None, decision="released, not replayed"),
+        ]
+
+    d_release = decisions[dataset, "MLP", "D"]["decision"] == "release_replayed"
+    retained = {
+        "D": released["D"] if d_release else runs([(dataset, "mlp", "D", s) for s in range(25)], workers, device),
+        "DU": released["DU"],
+        "sides": runs([(dataset, "mlp", "sides", s) for s in range(25)], workers, device),
+    }
+    rows = []
+    for arm, scores in retained.items():
+        for seed, record in enumerate(scores):
+            split = f"r{seed // 5}_f{seed % 5}"
+            rows.append(dict(family=FAMILY, dataset=dataset, learner="MLP", arm=arm, split=split, block=split,
+                             mcc=record["mcc"], r2=None, rmse=None, mae=None, n_train=record["n_train"],
+                             n_test=record["n_test"], n_unfeaturised_test=record["n_unfeaturised_test"],
+                             runtime_seconds=record["runtime_seconds"], split_sha256=record["split_sha256"],
+                             metric_source=record["metric_source"]))
+    return rows, []
 
 
 def traverse_sources(args, plan, study22, archives, features, native, decisions=None):
@@ -379,14 +365,13 @@ def traverse_sources(args, plan, study22, archives, features, native, decisions=
         if decisions is not None:
             bindings["sides"] = source_sides(features, source, frame, arrays, ok, bindings, args.jobs, encoder, repair)
             with np.load(bindings["sides"][0], allow_pickle=False) as archive:
-                arrays["sides"] = archive["X"]
                 require(np.array_equal(archive["ok"], ok), "Side sketch mask changed")
         STATE["source_row_ids"] = frame.row_id.to_numpy(dtype=str)
         for dataset, panel in plan["panels"].items():
             if panel["source"] != source:
                 continue
             release = {key: value for key, value in archives.items() if key[0] == dataset}
-            cells, checks = evaluate_panel(dataset, panel, arrays, ok, bindings, release, helpers,
+            cells, checks = evaluate_panel(dataset, panel, ok, bindings, release, helpers,
                                            args.jobs, STATE["device"], decisions)
             rows.extend(cells)
             replays.extend(checks)
@@ -439,19 +424,22 @@ def main():
                       user_authorized_overlap=overlap, overlap_threads_per_worker=1 if overlap else None,
                       releases={"classification_plan": PLAN_HASH, "study65_cells": RELEASE_HASH},
                       implementation_sha256=sha(Path(__file__)), packages=packages, native_sources=LOCKED_SOURCES,
-                      models={"MLP": "study44 native adapter", "kNN": "binary Tanimoto k=5, native ordering and voting"})
+                      model="MLP via the Study 44 native adapter", replay_arm="D",
+                      secondary_arm_origin="released, not replayed")
     write_same(root / "PLAN.json", provenance)
     STATE.update(local=root / "fits", plan_sha256=sha(root / "PLAN.json"), device=device)
     sys.path.insert(0, str(NATIVE_REPO / "Experiments"))
     _, replay = traverse_sources(args, plan, study22, archives, features, native)
-    require(len(replay) == 56, "Unexpected classification replay scope")
+    require(len(replay) == 28 and sum(row["replay_splits"] for row in replay) == 70,
+            "Unexpected classification replay scope")
     write_same(root / "REPLAY_DECISIONS.json", {"plan_sha256": STATE["plan_sha256"], "decisions": replay})
     decisions = {(row["dataset"], row["learner"], row["arm"]): row for row in replay}
     rows, _ = traverse_sources(args, plan, study22, archives, features, native, decisions)
-    require(len(rows) == 2100 and len(replay) == 56, "Unexpected classification closure")
+    require(len(rows) == 1050, "Unexpected classification closure")
     pd.DataFrame(rows).to_csv(root / "cells.csv", index=False)
     pd.DataFrame(replay).to_csv(root / "replay.csv", index=False)
     json_write(root / "COMPLETE.json", dict(status="complete", family=FAMILY, provenance=provenance,
+               cells=len(rows), replay_decisions=len(replay), comparator_replay_fits=70,
                outputs_sha256={name: sha(root / name) for name in ("cells.csv", "replay.csv")}))
     print("Classification complete", flush=True)
 

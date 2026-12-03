@@ -376,7 +376,7 @@ def choose_jobs(parts, archived, archive_note, release, pilot):
 def verified_admission(runtime):
     path = runtime / "ADMITTED.json"
     gate = read(path)
-    request = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "75da64b3^{commit}"], text=True).strip()
+    request = "53fe99af70860227f377e5c37ad27a6789cadd0b"
     require(gate["request_commit"] == request and re.fullmatch("[0-9a-f]{40}", gate["worker_commit"]),
             "Request 103 execution admission differs")
     require(git_blob(gate["worker_commit"], Path("Experiments/103_side_sketches/run_yield.py")) == Path(__file__).read_bytes(),

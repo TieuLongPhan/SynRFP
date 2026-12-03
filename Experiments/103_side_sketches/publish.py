@@ -12,10 +12,10 @@ from scipy.stats import wilcoxon
 
 
 SCOPES = {
-    "classification": ("mcc", "D", 14, 25, ("MLP", "kNN"), 0.005),
+    "classification": ("mcc", "D", 14, 25, ("MLP",), 0.005),
+    "yield": ("r2", "DU", 5, None, ("MLP",), 0.005),
     "barriers_grouped": ("rmse", "DU", 9, 5, ("MLP",), 1.0),
     "barriers_random": ("rmse", "DU", 9, 25, ("MLP",), 1.0),
-    "yield": ("r2", "DU", 5, None, ("MLP",), 0.005),
 }
 ARMS = ("D", "DU", "sides")
 CELL_KEYS = ("family", "dataset", "split", "arm", "learner")
@@ -80,6 +80,16 @@ def family_data(runtime, family):
     expected = {(d, arm, learner) for d in cells.dataset.unique() for arm in ("D", "DU") for learner in learners}
     require(set(zip(replay.dataset, replay.arm, replay.learner)) == expected, "Missing comparator replay or unexpected replay")
     require(replay.metric.str.lower().eq(metric).all() and replay.decision.notna().all(), "Invalid replay decision")
+    if family == "classification":
+        require(len(cells) == 1050 and len(replay) == 28, "Wrong amended classification grid")
+        d_replay, du_release = replay[replay.arm.eq("D")], replay[replay.arm.eq("DU")]
+        require(d_replay.replay_splits.eq(5).all() and np.isfinite(d_replay.replayed_mean).all() and
+                d_replay.decision.isin(("release_replayed", "refit_after_replay")).all(),
+                "Classification D requires five MLP replay scores per dataset")
+        require(du_release.replay_splits.eq(0).all() and du_release.replayed_mean.isna().all() and
+                du_release.decision.eq("released, not replayed").all() and
+                cells.loc[cells.arm.eq("DU"), "metric_source"].eq("released, not replayed").all(),
+                "Classification D+U must use released scores without model replay")
     excluded = receipt.get("verdict_exclude_datasets", [])
     require(len(excluded) == (1 if family == "yield" else 0) and set(excluded) <= set(cells.dataset),
             "Missing or extra verdict exclusion")
@@ -128,9 +138,7 @@ def family_data(runtime, family):
         sides, default_count = int((value > 0).sum()), int((value < 0).sum())
         mean = float(value.mean())
         threshold = SCOPES[family][-1]
-        if learner == "kNN":
-            verdict = "secondary"
-        elif abs(mean) < threshold:
+        if abs(mean) < threshold:
             verdict = "equivalent in practice"
         elif mean < 0 and default_count > len(value) / 2:
             verdict = "default supported"
@@ -153,14 +161,18 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     available = [family for family in SCOPES if (args.runtime / family / "COMPLETE.json").is_file()]
-    require(available and available[0] == "classification", "Classification must publish first")
+    require(available and available == list(SCOPES)[:len(available)], "Families must publish in amended order")
     data = [family_data(args.runtime, family) for family in available]
     args.out.mkdir(parents=True, exist_ok=True)
     filenames = ("cells.csv", "replay.csv", "datasets.csv", "families.csv")
     for idx, name in enumerate(filenames):
         pd.concat([entry[idx] for entry in data], ignore_index=True).to_csv(args.out / name, index=False)
     families = pd.concat([entry[3] for entry in data], ignore_index=True)
-    notes = ["# Separate reactant and product sketches", ""]
+    note_path = args.out / "note.md"
+    if not note_path.is_file():
+        note_path = Path(__file__).resolve().parent / "publication_metadata/note.md"
+    preamble = note_path.read_text().split("\n## Family results\n", 1)[0].rstrip()
+    notes = [preamble, "", "## Family results", ""]
     for row in families.itertuples(index=False):
         notes.append(f"- {row.family}, {row.learner}. Mean paired change {row.mean_sides_minus_default:+.6f} "
                      f"{row.difference_units} across {row.datasets} datasets. Verdict {row.verdict}.")
