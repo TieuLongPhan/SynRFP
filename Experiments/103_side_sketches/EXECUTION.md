@@ -1,0 +1,28 @@
+# Request 103 workstation execution
+
+The coordinator waits for both the Request 101G and Request 102A publication
+receipts and verifies the corresponding remote commits before admitting fits.
+It publishes classification first, followed by yield and the two barrier
+families. Published results are scalar CSVs and provenance on
+`exp/103-side-sketches`.
+
+Classification uses the saved Study 65 25-way splits for both learners.
+It checks both released encodings against the exact source rows before writing
+the two side sketches. The 293 original placeholder rows stay in the matched
+cohorts. The TPL balanced replay uses the three restored rows and the corrected
+native refusal counts. D and D+U scores are reused per dataset and learner only
+after the frozen first-repeat MCC check passes. Yield and barrier runners use
+their respective released fits, selectors, and replay tolerances.
+
+Run the coordinator from this isolated worktree using the `synprop` Python
+environment and an existing local filesystem for the runtime directory.
+The native `synrfp` environment handles graph encoding. The workstation queue
+uses CPU initially and retains the completed models locally. Its capacity checks
+keep 40 GiB free on the artifact filesystem. After an interruption, restart
+with the same runtime directory and worker revision to reuse completed work.
+
+```bash
+python Experiments/103_side_sketches/coordinate.py \
+  --runtime /var/tmp/synrfp-labhhc4-storage/runs/request103_side_sketches_v1 \
+  --jobs 20
+```
