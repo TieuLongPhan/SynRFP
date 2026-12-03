@@ -33,6 +33,9 @@ DU = "synrfp-wl-r2-b2048-parity-delta_union"
 FAMILY = "classification"
 TOLERANCE = .003
 RESERVE = 40 * 1024**3
+EXTERNAL_RUN = Path("/var/tmp/synrfp-labhhc4-storage/runs/request102b_external_amended_v2")
+# Include the largest verified 102 state dict plus filesystem overhead.
+EXTERNAL_FIT_BYTES = 4_280_320
 REPAIRED = (209037, 220931, 221885)
 STATE = {}
 LOCKED_SOURCES = {
@@ -69,7 +72,19 @@ def write_same(path, value):
 
 
 def disk_guard(path, allowance=128 * 1024**2):
-    require(shutil.disk_usage(path).free >= RESERVE + allowance, f"Insufficient storage above 40 GiB on {path}")
+    external_budget = 0
+    if STATE.get("overlap") and not (STATE["runtime"] / "ADMITTED.json").exists():
+        closed = sum(1 for placement in ("primary", "sensitivity")
+                     for _ in (EXTERNAL_RUN / placement / "fits").rglob("result.json"))
+        external_budget = max(0, 3900 - closed) * EXTERNAL_FIT_BYTES
+    require(shutil.disk_usage(path).free >= RESERVE + allowance + external_budget,
+            f"Insufficient storage above 40 GiB on {path}, allowing {(external_budget + allowance) / 1024**3:.2f} GiB for pending writes")
+
+
+def worker_limit(jobs):
+    if STATE["overlap"] and not (STATE["runtime"] / "ADMITTED.json").exists():
+        return min(jobs, 3)
+    return jobs
 
 
 def native_sources():
@@ -318,12 +333,12 @@ def evaluate_panel(dataset, panel, arrays, ok, bindings, archives, helpers, cpu,
                  features=arrays, bindings=bindings, ok=ok, device=device)
     rows, replays = [], []
     for learner, name in (("mlp", "MLP"), ("knn", "kNN")):
-        threads = min(2, cpu)
+        threads = 1 if STATE["overlap"] else min(2, cpu)
         STATE["threads"] = threads
         # Frame-aligned dense inputs and the float similarity workspace both grow with cohort size.
         bytes_per_feature = 16 if learner == "mlp" else 10
         memory_per_worker = 768 * 1024**2 + panel["n"] * 2048 * bytes_per_feature
-        workers = max(1, min(cpu // threads, (60 * 1024**3) // memory_per_worker))
+        workers = max(1, min(worker_limit(cpu) // threads, (60 * 1024**3) // memory_per_worker))
         for arm in ("D", "DU") if decisions is None else ("D", "DU", "sides"):
             candidates = [(dataset, learner, arm, seed) for seed in range(25)]
             release = [archives[(dataset, learner, arm, seed)] for seed in range(25)] if arm != "sides" else None
@@ -358,7 +373,7 @@ def traverse_sources(args, plan, study22, archives, features, native, decisions=
     for source in plan["sources"]:
         if decisions is not None and not (features / f"{source}-sides.json").is_file():
             subprocess.run([str(ENCODING_PYTHON), "-u", __file__, "--out", str(args.out), "--jobs",
-                            str(args.jobs), "--encode-source", source],
+                            str(worker_limit(args.jobs)), "--encode-source", source],
                            check=True, env={**os.environ, "CUDA_VISIBLE_DEVICES": ""})
         frame, arrays, ok, bindings = setup_source(source, plan, study22, archives)
         if decisions is not None:
@@ -385,14 +400,22 @@ def main():
     parser.add_argument("--cuda", action="store_true", help="The coordinator must hold the original device lease")
     parser.add_argument("--encode-source", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    admission = read(args.out / "ADMITTED.json")
-    require(admission["request_commit"] == REQUEST and set(admission["prerequisites"]) == {"101G", "102A"},
+    early = args.out / "CLASSIFICATION_ADMITTED.json"
+    overlap = early.is_file()
+    admission_path = early if overlap else args.out / "ADMITTED.json"
+    admission = read(admission_path)
+    prerequisites = {"101G"} if overlap else {"101G", "102A"}
+    require(admission["request_commit"] == REQUEST and set(admission["prerequisites"]) == prerequisites,
             "Request 103 prerequisites have not admitted classification")
+    require(not overlap or (admission.get("dispatch") == "user_authorized_classification_overlap" and
+                            admission.get("scope") == FAMILY and admission.get("cpu_during_overlap") == 3),
+            "Concurrent classification requires its explicit admission")
+    STATE.update(overlap=overlap, runtime=args.out)
     git_path = Path(__file__).relative_to(REPO)
     require(subprocess.check_output(["git", "-C", str(REPO), "show", f"{admission['worker_commit']}:{git_path}"])
             == Path(__file__).read_bytes(), "Classification worker differs from the admitted commit")
     device = "cuda:0" if args.cuda else "cpu"
-    require(not args.cuda or admission.get("cuda_lease") is not None, "Classification CUDA was not admitted")
+    require(not args.cuda or (not overlap and admission.get("cuda_lease") is not None), "Classification CUDA was not admitted")
     root = args.out / FAMILY
     root.mkdir(exist_ok=True)
     features = root / "features"
@@ -412,7 +435,8 @@ def main():
         source_sides(features, source, frame, arrays, ok, bindings, args.jobs, encoder, repair)
         return
     packages = {key: version(key) for key in ("numpy", "pandas", "torch", "scikit-learn", "rdkit", "synkit")}
-    provenance = dict(request=REQUEST, admission_sha256=sha(args.out / "ADMITTED.json"), device=device,
+    provenance = dict(request=REQUEST, admission_sha256=sha(admission_path), device=device,
+                      user_authorized_overlap=overlap, overlap_threads_per_worker=1 if overlap else None,
                       releases={"classification_plan": PLAN_HASH, "study65_cells": RELEASE_HASH},
                       implementation_sha256=sha(Path(__file__)), packages=packages, native_sources=LOCKED_SOURCES,
                       models={"MLP": "study44 native adapter", "kNN": "binary Tanimoto k=5, native ordering and voting"})

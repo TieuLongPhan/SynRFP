@@ -169,13 +169,19 @@ def main():
               "Expanded Buchwald–Hartwig pairs are averaged within each of ten iterations and excluded from the yield verdict."]
     (args.out / "note.md").write_text("\n".join(notes) + "\n")
     complete = len(available) == len(SCOPES)
-    admission = args.runtime / "ADMITTED.json"
+    final_admission = args.runtime / "ADMITTED.json"
+    early_admission = args.runtime / "CLASSIFICATION_ADMITTED.json"
+    admission = final_admission if final_admission.is_file() else early_admission
+    require(final_admission.is_file() or available == ["classification"], "Only classification can be published early")
     status = dict(status="complete" if complete else "partial", request=103, completed=available,
                   pending=[family for family in SCOPES if family not in available],
                   admission=json.loads(admission.read_text()), admission_sha256=sha(admission),
                   family_receipts={family: entry[5] for family, entry in zip(available, data, strict=True)},
                   family_receipt_sha256={family: entry[4] for family, entry in zip(available, data, strict=True)},
                   outputs_sha256={name: sha(args.out / name) for name in (*filenames, "note.md")})
+    if early_admission.is_file():
+        status.update(classification_admission=json.loads(early_admission.read_text()),
+                      classification_admission_sha256=sha(early_admission))
     json_write(args.out / "STATUS.json", status)
     if complete:
         json_write(args.out / "COMPLETE.json", status)

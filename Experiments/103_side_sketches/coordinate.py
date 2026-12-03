@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+from threading import Thread
 import time
 
 
@@ -58,18 +59,18 @@ def remote_commit(ref):
     return git("ls-remote", "--exit-code", "origin", ref).split()[0]
 
 
-def verify_prior():
+def verify_prior(classification_only=False):
     p101, p102 = R101 / "comparator_publication_heads.txt", R102 / "A_PUBLISHED.json"
-    if not (p101.exists() and p102.exists()):
+    if not p101.exists() or (not classification_only and not p102.exists()):
         return None
     head101 = dict(line.split() for line in p101.read_text().splitlines())["exp/101-review-controls"]
-    head102 = read(p102)["result_commit"]
     prior = {
         "101G": ("refs/heads/exp/101-review-controls", head101, p101,
                  "Experiments/101_review_controls/publication_metadata/review_controls_v1/COMPLETE.json"),
-        "102A": ("refs/heads/exp/102b-frozen-results", head102, p102,
-                 "Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/COMPLETE.json"),
     }
+    if not classification_only:
+        prior["102A"] = ("refs/heads/exp/102b-frozen-results", read(p102)["result_commit"], p102,
+                         "Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/COMPLETE.json")
     verified = {}
     for scope, (ref, head, receipt, marker) in prior.items():
         remote = remote_commit(ref)
@@ -87,8 +88,8 @@ def verify_prior():
     return verified
 
 
-def wait_prior(runtime, worker):
-    marker = runtime / "ADMITTED.json"
+def wait_prior(runtime, worker, classification_only=False):
+    marker = runtime / ("CLASSIFICATION_ADMITTED.json" if classification_only else "ADMITTED.json")
     if marker.is_file():
         stored = read(marker)
         require(stored["worker_commit"] == worker and stored["request_commit"] == REQUEST,
@@ -96,15 +97,21 @@ def wait_prior(runtime, worker):
         return
     while True:
         try:
-            prior = verify_prior()
+            prior = verify_prior(classification_only)
         except subprocess.CalledProcessError as e:
             print(f"Prerequisite verification will retry after Git returned {e.returncode}", flush=True)
             prior = None
         if prior:
-            write(marker, dict(request_commit=REQUEST, worker_commit=worker, prerequisites=prior))
-            print("Verified both prerequisite remote publications", flush=True)
+            record = dict(request_commit=REQUEST, worker_commit=worker, prerequisites=prior)
+            if classification_only:
+                record.update(dispatch="user_authorized_classification_overlap", cpu_during_overlap=3,
+                              scope="classification")
+            write(marker, record)
+            print("Verified Request 101G for concurrent classification" if classification_only
+                  else "Verified both prerequisite remote publications", flush=True)
             return
-        print("Waiting for Request 101G and Request 102A publication receipts", flush=True)
+        print("Waiting for Request 101G publication" if classification_only
+              else "Waiting for Request 101G and Request 102A publication receipts", flush=True)
         time.sleep(120)
 
 
@@ -125,7 +132,7 @@ def available_memory():
     raise ValueError("Workstation memory status unavailable")
 
 
-def execute_stage(args, runner, initial_allowance, env):
+def execute_stage(args, runner, initial_allowance, env, overlap=False):
     allowance = initial_allowance
     while True:
         storage_wait(args.runtime, allowance)
@@ -133,7 +140,8 @@ def execute_stage(args, runner, initial_allowance, env):
             print("Waiting for at least 65 GiB available host memory", flush=True)
             time.sleep(120)
         if args.unit:
-            run("systemctl", "--user", "set-property", "--runtime", args.unit, f"CPUQuota={args.jobs * 100}%")
+            quota = 3 if overlap and not (args.runtime / "ADMITTED.json").is_file() else args.jobs
+            run("systemctl", "--user", "set-property", "--runtime", args.unit, f"CPUQuota={quota * 100}%")
         command = [sys.executable, "-u", str(HERE / runner), "--out", str(args.runtime), "--jobs", str(args.jobs)]
         problem = None
         with subprocess.Popen(command, cwd=REPO, env=env, text=True, stdout=subprocess.PIPE,
@@ -182,25 +190,42 @@ def publish(runtime):
             time.sleep(30)
 
 
+def stage(args, runner, families, allowance, overlap=False):
+    runtime = args.runtime
+    if not all((runtime / family / "COMPLETE.json").is_file() for family in families):
+        env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(REPO),
+               "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+        paths = [runtime / family for family in families]
+        if runner == "run_barriers.py":
+            paths.append(runtime / "barrier_local")
+        retained = sum(path.stat().st_size for folder in paths for path in folder.rglob("*")
+                       if path.is_file() and path.suffix in {".pt", ".npy", ".npz"})
+        execute_stage(args, runner, max(GIB // 4, allowance - retained), env, overlap)
+    publish(runtime)
+
+
+def promote_after_prior(args, worker):
+    wait_prior(args.runtime, worker)
+    run("systemctl", "--user", "set-property", "--runtime", args.unit, f"CPUQuota={args.jobs * 100}%")
+    print(f"External evaluation published. Raised Request 103 to {args.jobs} CPU equivalents.", flush=True)
+
+
 def queued_stages(args, worker):
     runtime = args.runtime
-    wait_prior(runtime, worker)
-    stages = [
-        ("run_classification.py", ("classification",), 2250 * 1024**2),
-        ("run_yield.py", ("yield",), 1100 * 1024**2),
-        ("run_barriers.py", ("barriers_grouped", "barriers_random"), 2378 * 1024**2),
-    ]
-    for runner, families, allowance in stages:
-        if not all((runtime / family / "COMPLETE.json").is_file() for family in families):
-            env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(REPO),
-                   "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
-            retained = sum(path.stat().st_size for family in families for path in (runtime / family).rglob("*")
-                           if path.is_file() and path.suffix in {".pt", ".npy", ".npz"})
-            if runner == "run_barriers.py":
-                retained += sum(path.stat().st_size for path in (runtime / "barrier_local").rglob("*")
-                                if path.is_file() and path.suffix in {".pt", ".npy", ".npz"})
-            execute_stage(args, runner, max(GIB // 4, allowance - retained), env)
-        publish(runtime)
+    classification = ("run_classification.py", ("classification",), 2250 * 1024**2)
+    if args.overlap_classification:
+        wait_prior(runtime, worker, classification_only=True)
+        # A daemon thread can wait through Request 102 without serializing the classifier.
+        waiter = Thread(target=promote_after_prior, args=(args, worker), daemon=True)
+        waiter.start()
+        stage(args, *classification, overlap=True)
+        waiter.join()
+        wait_prior(runtime, worker)
+    else:
+        wait_prior(runtime, worker)
+        stage(args, *classification)
+    stage(args, "run_yield.py", ("yield",), 1100 * 1024**2)
+    stage(args, "run_barriers.py", ("barriers_grouped", "barriers_random"), 2378 * 1024**2)
 
 
 def main():
@@ -208,8 +233,10 @@ def main():
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=20)
     parser.add_argument("--unit")
+    parser.add_argument("--overlap-classification", action="store_true")
     args = parser.parse_args()
     require(1 <= args.jobs <= 26, "Use at most 26 CPU workers within the combined workstation cap")
+    require(not args.overlap_classification or args.unit, "Concurrent classification requires a capped service")
     require(git("branch", "--show-current") == BRANCH, "Request 103 needs its isolated result branch")
     args.runtime.mkdir(parents=True, exist_ok=True)
     with (args.runtime / "queue.lock").open("a") as lock:
