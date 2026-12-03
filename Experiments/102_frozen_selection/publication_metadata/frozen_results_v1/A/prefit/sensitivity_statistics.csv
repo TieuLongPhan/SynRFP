@@ -1,0 +1,6 @@
+source_id,rows,task,statistic,share,middle_policy,placement,strict_feature_refusals,literal_precursor_rows
+nicolit_mechanism,1813,classification,mixed_label_share,0.0,both,sensitivity,5,1
+chemlex_amide_conversion,11669,regression,resolved_within_d_variance_share,0.11092865689854312,both,sensitivity,0,0
+general_scope_aryl_yield,1536,regression,resolved_within_d_variance_share,0.40236826993161967,both,sensitivity,0,0
+hte_os_suzuki_lc_area,3426,regression,resolved_within_d_variance_share,0.47613083431987824,both,sensitivity,0,0
+mannich_enantiomeric_excess,4015,regression,resolved_within_d_variance_share,0.34854661984100144,both,sensitivity,0,0

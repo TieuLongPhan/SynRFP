@@ -4,15 +4,21 @@
   "complete": [
     "C",
     "D",
-    "B_matched"
+    "B_matched",
+    "A_prefit"
   ],
   "in_progress": [
     "B_expanded"
   ],
-  "external_fits_status": "awaiting_paper_agent_confirmation",
+  "external_fits_status": "prefit_statistics_verified_before_dispatch",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "outputs_sha256": {
-    "A/note.md": "4a987daf53a4e1277a31de16e0eb90f5d3b844e13f2de1417002d2a7d18e88a2",
+    "A/note.md": "108bfb72b74d1c053000bdc115da361669bb20d1f4c8a1d5e36540bafa372647",
+    "A/prefit/COMPLETE.json": "17c138cbf1231498c8cc80ed7b54723fdc5ae9051ca658a4a7d6ba6b19f2241a",
+    "A/prefit/primary_receipt.json": "25c987b264b7b78dff8c2eb0a115be56a4fc5c2e6652c98922ad1220bd9b88f8",
+    "A/prefit/primary_statistics.csv": "e61a41ed1db60afb31c4af6f9de7ca6c3a7b70fb0999adf03d9801c52d79ab88",
+    "A/prefit/sensitivity_receipt.json": "a62b64023dc3a332651d38ca42100311f7991af72fd633168b0aa66a8e2d643a",
+    "A/prefit/sensitivity_statistics.csv": "5649b2d5e577ba6b8100f17dadc20892f4df4ea2289a7cafbd1e66cec5b1ff6f",
     "B/matched_cells.csv": "b7cffab5f2fd3d688d9e064c14553707034e0343a61460f240d7dc7ad687bc20",
     "B/matched_tests.csv": "94318cb86d6e0aa59ef6a90b6294e1bd3dcaa9229daa8230653f9c814d77c83f",
     "B/note.md": "e6805fc1c6f320e762cddb49afc8bfcfa070fb0ddd069bfe211462acdf270cad",
@@ -25,5 +31,5 @@
     "archive_receipt.json": "6c028f973c0dc5f3ab9a2edfff7c9c8a1eb3b34ff2a3603c50893dffe8b3d104"
   },
   "stage_2_runner": "prepared_and_synthetic_controls_only",
-  "frozen_source_commit": "a723a922532822fb0a07c82320aed023b335046c"
+  "frozen_source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc"
 }

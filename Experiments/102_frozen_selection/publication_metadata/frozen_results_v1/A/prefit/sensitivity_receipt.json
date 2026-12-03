@@ -1,0 +1,67 @@
+{
+  "source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "source_statistics": [
+    {
+      "source_id": "nicolit_mechanism",
+      "rows": 1813,
+      "task": "classification",
+      "statistic": "mixed_label_share",
+      "share": 0.0,
+      "middle_policy": "both",
+      "placement": "sensitivity",
+      "strict_feature_refusals": 5,
+      "literal_precursor_rows": 1,
+      "features_sha256": "bf2f47287f6ce3c603d0c74cd530d477ad600d9a2a0718e5333aa0ad7226e9aa"
+    },
+    {
+      "source_id": "chemlex_amide_conversion",
+      "rows": 11669,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.11092865689854312,
+      "middle_policy": "both",
+      "placement": "sensitivity",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "b1d1052213fa95a2b0aebc941a2b76466c8c057ffa8a503f3b30c0ef8f00a875"
+    },
+    {
+      "source_id": "general_scope_aryl_yield",
+      "rows": 1536,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.40236826993161967,
+      "middle_policy": "both",
+      "placement": "sensitivity",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "6d42c6964f5643a1935619c18ce0da52250341f1eb441bdf1747e2580723eb86"
+    },
+    {
+      "source_id": "hte_os_suzuki_lc_area",
+      "rows": 3426,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.47613083431987824,
+      "middle_policy": "both",
+      "placement": "sensitivity",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "5b7b0149736d521b27a9e8b4ff1131b7c7e9b93412e4d39ca288e4bcaffc0490"
+    },
+    {
+      "source_id": "mannich_enantiomeric_excess",
+      "rows": 4015,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.34854661984100144,
+      "middle_policy": "both",
+      "placement": "sensitivity",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "122ad8998faa40ce480d2a2b15639c5a8edeac4cd3127c45bd2716fe98946d7e"
+    }
+  ],
+  "placement": "sensitivity",
+  "request94_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c"
+}

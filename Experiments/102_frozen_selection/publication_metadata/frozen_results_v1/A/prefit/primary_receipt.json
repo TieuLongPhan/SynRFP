@@ -1,0 +1,103 @@
+{
+  "source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "source_statistics": [
+    {
+      "source_id": "marts_db_mechanism",
+      "rows": 3395,
+      "task": "classification",
+      "statistic": "mixed_label_share",
+      "share": 0.0035346097201767305,
+      "middle_policy": "as_released",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "4b20b84db4d284e1dfc45341adb2afd66bdf1aaa1268cb4f2b4d7a88f2a52323"
+    },
+    {
+      "source_id": "metxbiodb_human_phase_ii",
+      "rows": 614,
+      "task": "classification",
+      "statistic": "mixed_label_share",
+      "share": 0.38273615635179153,
+      "middle_policy": "as_released",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "8dc291479c02eab2d5729d54c0e1af5ffa13d58d0111d519fb67386b3b0e485c"
+    },
+    {
+      "source_id": "nicolit_mechanism",
+      "rows": 1813,
+      "task": "classification",
+      "statistic": "mixed_label_share",
+      "share": 0.0,
+      "middle_policy": "reactants",
+      "placement": "primary",
+      "strict_feature_refusals": 5,
+      "literal_precursor_rows": 1,
+      "features_sha256": "821512cd122dadc42fff6f30569036000010e63aa99083a9fa1e5df3a80f5125"
+    },
+    {
+      "source_id": "chemlex_amide_conversion",
+      "rows": 11669,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.05003216908630748,
+      "middle_policy": "reactants",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "458c2376a819dcaf61f5a3fbb70849c2b9d8e40c33d0255159d933d1e5b6077f"
+    },
+    {
+      "source_id": "general_scope_aryl_yield",
+      "rows": 1536,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.028604466492144116,
+      "middle_policy": "reactants",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "62f676c760b89268034ed14bfb8a48fdb6fa52b2185ac29bf8b25d51bb66f0f8"
+    },
+    {
+      "source_id": "hte_os_suzuki_lc_area",
+      "rows": 3426,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.0,
+      "middle_policy": "reactants",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "d5522ce4e92517eb9080f64f68a9889626b9a261e1eeb75c56b5de59673185df"
+    },
+    {
+      "source_id": "mannich_enantiomeric_excess",
+      "rows": 4015,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.019541931278922783,
+      "middle_policy": "reactants",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "7b6a3f5bc33f1bc43ad998f88cf6bbdb4d2baa157c02f2d39ef805c798bef33a"
+    },
+    {
+      "source_id": "slap_lcms_ratio",
+      "rows": 1150,
+      "task": "regression",
+      "statistic": "resolved_within_d_variance_share",
+      "share": 0.1468543128157765,
+      "middle_policy": "as_released",
+      "placement": "primary",
+      "strict_feature_refusals": 0,
+      "literal_precursor_rows": 0,
+      "features_sha256": "63809f360a075f133450bc85dfc672cba8c8073922befae2419b8666b7d3f4a2"
+    }
+  ],
+  "placement": "primary",
+  "request94_commit": "9db5b2f9763730af9381eb6f68b669bdd24b542c"
+}

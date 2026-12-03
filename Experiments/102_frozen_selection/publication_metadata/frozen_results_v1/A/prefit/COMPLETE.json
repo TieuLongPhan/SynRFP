@@ -1,0 +1,31 @@
+{
+  "source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "original_roster_commit": "a723a922",
+  "encoder_commit": "19885d9fb213e78460065ce3c2cf0b63a87ecb94",
+  "fit_count_before_publication": 0,
+  "coverage": {
+    "primary": {
+      "source_count": 8,
+      "labeled_rows": 27618,
+      "strict_feature_refusals": 5
+    },
+    "sensitivity": {
+      "source_count": 5,
+      "labeled_rows": 22459,
+      "strict_feature_refusals": 5
+    }
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "rdkit": "2026.3.4",
+    "synkit": "1.6.0",
+    "scikit-learn": "1.9.0"
+  },
+  "outputs_sha256": {
+    "sensitivity_statistics.csv": "5649b2d5e577ba6b8100f17dadc20892f4df4ea2289a7cafbd1e66cec5b1ff6f",
+    "primary_receipt.json": "25c987b264b7b78dff8c2eb0a115be56a4fc5c2e6652c98922ad1220bd9b88f8",
+    "primary_statistics.csv": "e61a41ed1db60afb31c4af6f9de7ca6c3a7b70fb0999adf03d9801c52d79ab88",
+    "sensitivity_receipt.json": "a62b64023dc3a332651d38ca42100311f7991af72fd633168b0aa66a8e2d643a"
+  }
+}
