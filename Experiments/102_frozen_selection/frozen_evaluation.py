@@ -80,8 +80,32 @@ def verified_inputs(args):
     return manifest
 
 
+def split_sides(rxn):
+    sides=re.split(r"(?<!-)>",rxn)
+    if len(sides)!=3 or not sides[0] or not sides[2]:
+        raise ValueError("Missing or malformed released reaction sides")
+    return sides
+
+
+def reaction_graph(rxn, agents, EF):
+    if "->" not in rxn:
+        return EF.Reaction.from_rsmi(rxn,agents=agents)
+    from synkit.IO import smiles_to_graph
+
+    left,middle,right=split_sides(rxn)
+    if middle and agents in ("reactants","both"):
+        left=f"{left}.{middle}"
+    if middle and agents=="both":
+        right=f"{right}.{middle}"
+    graphs=[smiles_to_graph(side,drop_non_aam=False,use_index_as_atom_map=False)
+            for side in (left,right)]
+    if any(graph is None for graph in graphs):
+        raise ValueError("Strict graph construction refused a dative-containing released reaction")
+    return EF.Reaction.from_graph(*graphs)
+
+
 def scaffold(rxn):
-    product=rxn.split(">")[-1]
+    product=split_sides(rxn)[2]
     molecules=[Chem.MolFromSmiles(s) for s in product.split(".")]
     if not all(molecules):
         raise ValueError(f"Cannot assign a scaffold to the released equation: {rxn}")
@@ -116,7 +140,7 @@ def literal_precursor_tokens(left, tok, EF):
             counts.update(tok.tokens_graph(Molecule.from_nx_graph(graph),2))
             recovered+=1
         else:
-            strict=EF.Reaction.from_rsmi(component+">>"+component,agents=EF.AGENTS)
+            strict=reaction_graph(component+">>"+component,EF.AGENTS,EF)
             counts.update(tok.tokens_graph(strict.reactant,2))
     assert recovered==1, "Expected one independently audited literal precursor component"
     return counts
@@ -142,7 +166,7 @@ def exact_middle_tokens(middle, tok, EF):
         return f"[{m[1]}+{len(m[2])}]" if m else component
 
     numeric=".".join(spell_ion(component) for component in parts)
-    mol=EF.Reaction.from_rsmi(numeric+">>"+numeric,agents="drop")
+    mol=reaction_graph(numeric+">>"+numeric,"drop",EF)
     return tok.tokens_graph(mol.reactant,2)
 
 
@@ -161,9 +185,7 @@ def encode(args, manifest):
         classification=entry["task"]=="classification"
         y=frame.y.to_numpy(float) if not classification else np.unique(frame.y,return_inverse=True)[1]
         assert np.isfinite(y).all() and (not classification or np.unique(y).size==entry["classes"])
-        if not frame.rxn.str.count(">").eq(2).all():
-            raise ValueError(f"Invalid released reaction string for {name}")
-        has_agents=frame.rxn.str.split(">").str[1].ne("").any()
+        has_agents=any(bool(split_sides(rxn)[1]) for rxn in frame.rxn)
         if has_agents and policy not in ("reactants","both"):
             raise ValueError(f"An amended agent convention is required for {name}")
         if not has_agents and policy!="as_released":
@@ -179,18 +201,18 @@ def encode(args, manifest):
         unique={}
         for reaction in dict.fromkeys(frame.rxn):
             try:
-                mol=EF.Reaction.from_rsmi(reaction,agents=agents)
+                mol=reaction_graph(reaction,agents,EF)
             except ValueError:
                 if reaction not in refused_rxn:
                     raise
                 observed_refused.add(reaction)
-                left,middle,right=reaction.split(">")
+                left,middle,right=split_sides(reaction)
                 if refused_rxn[reaction]:
                     r=literal_precursor_tokens(left,tok,EF)
-                    endpoint=EF.Reaction.from_rsmi(right+">>"+right,agents="drop")
+                    endpoint=reaction_graph(right+">>"+right,"drop",EF)
                     p=tok.tokens_graph(endpoint.product,2)
                 else:
-                    endpoints=EF.Reaction.from_rsmi(reaction,agents="drop")
+                    endpoints=reaction_graph(reaction,"drop",EF)
                     r,p=(tok.tokens_graph(side,2) for side in (endpoints.reactant,endpoints.product))
                 if agents=="reactants" and middle:
                     r=r+exact_middle_tokens(middle,tok,EF)
