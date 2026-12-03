@@ -8,10 +8,11 @@
     "D",
     "E",
     "F",
-    "H_counts"
+    "H_counts",
+    "G_matched"
   ],
   "in_progress": [
-    "G",
+    "G_expanded",
     "H_fits"
   ],
   "request_commit": "30a3f14392e46a73fcfa1f78e8ac81c28398a315",
@@ -38,6 +39,9 @@
     "F/snar_counts.csv": "1cc54e3ad107c1da00826aabf5ea31f30223d7e6fd954cc29300832cb37ec2f0",
     "F/snar_lineage_receipt.json": "d3ce24b116a79a32d4ae4faeb69a9144e8c26280b52e1bb58b6f61f3d2929446",
     "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c",
+    "G/matched_cells.csv": "c2b38f1797535997ffd79ad614dcf582252cb509e1f6d2b185b6a7b233d3d457",
+    "G/matched_tests.csv": "5b0f4ce53045cb861cb5e82bec177243b34b830a68bfaae4dcc6399369b80db7",
+    "G/note.md": "1ada3a68590160508028187d7d53081ee602b37c4546b4fe4ad6657986aaf3cc",
     "H/barrier_no_identity_cohorts.csv": "9709cb3a6d9e8d306102011bf8b87ee0fe8e74a75dddb7bb1a446aef3bae2c77",
     "H/barrier_no_identity_count_receipt.json": "5539ef3ea164ddfe416b02acfb83563b26c68e6d6996e0892067b9ccebee9e5e",
     "H/barrier_no_identity_variance.csv": "3346ee7daed0bcffcc618304665c0d5f75f699a973294b424439d99280a59334",
