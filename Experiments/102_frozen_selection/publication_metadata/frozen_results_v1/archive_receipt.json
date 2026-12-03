@@ -1,0 +1,80 @@
+{
+  "source_families": {
+    "paper_commit": "e01792d85dca3d51eb9b7eea3dfd1a267580797c",
+    "inputs_sha256": {
+      "data/benchmark_refresh/source_data/classification_eval_cells.csv": "5fb1be98f1913d31eabdbe96371219cdd6533be86508d4dfa70d2893afa9432b",
+      "data/benchmark_refresh/source_data/clustering_eval_cells.csv": "1d81770b78c4410cc8a35233dada9b3c2553233243d041eccddb77309548c714",
+      "data/benchmark_refresh/source_data/yield_eval_cells.csv": "11f1e901bbea28dca211144f3ad9318d5b0a26d14c621b72251a5c26c08f8885",
+      "data/benchmark_refresh/source_data/barrier_eval_cells.csv": "a84db48083f6370620f599c187a9b7568ecb3ed654021515ffc4648b164337cf",
+      "data/benchmark_refresh/source_data/feasibility_eval_cells.csv": "f6ff39a084cc91fab872848dd44edda9ea6a1ebdda2020c1069d292f8d785c20",
+      "data/benchmark_refresh/source_data/reagent_eval_cells.csv": "a61f8b3a7774d9906a37239066b609666b2a3441ec6233f724c941392b75b8ac",
+      "data/benchmark_refresh/source_data/condition_eval_cells.csv": "1e93edbea753a2c1afa32e08ff44ce24b6e13d9b885b8191c1ef57cc8b2ddb76"
+    }
+  },
+  "tokenizers": {
+    "factorial_configurations_sha256": "806089d3cac777f25ddc30a69d962cb907433eb80f78e5b46540447057967bcd",
+    "factorial_tokenizers": [
+      "morgan",
+      "path",
+      "wl"
+    ],
+    "released_benchmark": {
+      "classification": {
+        "sha256": "69129717a84e257228bed73293c8c49f9cd2fd58b7f39ba786df69f00b60807d",
+        "configurations": [
+          "synrfp-wl-r2-b2048-parity-delta",
+          "synrfp-wl-r2-b2048-parity-delta_union"
+        ],
+        "cells": 1400
+      },
+      "clustering": {
+        "sha256": "7e1d534001bb683f1a22a8d5bca2dae53eca32ef35c3cb5c4801118f1e668254",
+        "configurations": [
+          "synrfp-path-r2-b2048-parity-delta",
+          "synrfp-wl-r2-b2048-parity-delta"
+        ],
+        "cells": 480
+      },
+      "yield": {
+        "sha256": "7c350d493908608c6bc6d7f42bb7f4182d58ffadee4965d5bda61b98eaf6334b",
+        "configurations": [
+          "synrfp-wl-r2-b2048-parity-delta",
+          "synrfp-wl-r3-b2048-parity-roles"
+        ],
+        "cells": 138
+      },
+      "barrier": {
+        "sha256": "3e4506f234a5b00cfd0545ee21e869e2637a5e6db0b5284a69a7dbe1d1d04bbd",
+        "configurations": [
+          "synrfp-wl-r2-b2048-parity-delta",
+          "synrfp-wl-r2-b2048-parity-delta_union"
+        ],
+        "cells": 648
+      },
+      "feasibility": {
+        "sha256": "daa6595435297299f6b297e9dd848349e5bafd77b89240088c3851d904293912",
+        "configurations": [
+          "synrfp-path-r2-b2048-parity-delta",
+          "synrfp-wl-r2-b2048-parity-delta"
+        ],
+        "cells": 10
+      },
+      "reagent": {
+        "sha256": "fd98848a0ea1abcf44e12cdf4d650d8b4ae59aaab502800207992cd0a946311a",
+        "configurations": [
+          "synrfp-path-r2-b2048-cw-roles",
+          "synrfp-wl-r2-b2048-parity-delta"
+        ],
+        "cells": 20
+      },
+      "condition": {
+        "sha256": "9499ea78e92248eb9f31da483571cb9235af19c2f233f1098b4298ad9c77264f",
+        "configurations": [
+          "synrfp-path-r2-b2048-parity-delta",
+          "synrfp-wl-r2-b2048-parity-delta"
+        ],
+        "cells": 60
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+tokenizer,same_tokenizer_instance,carbon_token,oxygen_token,separate
+NautyTokenizer,False,763480759350853955,763480759350853955,False
+NautyTokenizer,True,763480759350853955,763480759350853955,False
+WLTokenizer,False,15066207935972886885,17544826818369197315,True

@@ -1,0 +1,43 @@
+task,source_family,endpoint,protocols
+classification,ECReact,ecreact_1,grouped_5_repeats_5_folds
+classification,ECReact,ecreact_2,grouped_5_repeats_5_folds
+classification,ECReact,ecreact_3,grouped_5_repeats_5_folds
+classification,Mech,mech_1,grouped_5_repeats_5_folds
+classification,Mech,mech_2,grouped_5_repeats_5_folds
+classification,Schneider,schneider_b,grouped_5_repeats_5_folds
+classification,Schneider,schneider_ub,grouped_5_repeats_5_folds
+classification,SynTemp,syntemp_r0,grouped_5_repeats_5_folds
+classification,SynTemp,syntemp_r1,grouped_5_repeats_5_folds
+classification,SynTemp,syntemp_r2,grouped_5_repeats_5_folds
+classification,TPL,tpl_b,grouped_5_repeats_5_folds
+classification,TPL,tpl_ub,grouped_5_repeats_5_folds
+classification,USPTO50K,uspto50k_b,grouped_5_repeats_5_folds
+classification,USPTO50K,uspto50k_ub,grouped_5_repeats_5_folds
+clustering,ECReact,ecreact_1,known_k_10_seeds
+clustering,ECReact,ecreact_2,known_k_10_seeds
+clustering,ECReact,ecreact_3,known_k_10_seeds
+clustering,Mech,mech_1,known_k_10_seeds
+clustering,Mech,mech_2,known_k_10_seeds
+clustering,Schneider,schneider_b,known_k_10_seeds
+clustering,Schneider,schneider_ub,known_k_10_seeds
+clustering,SynTemp,syntemp_r0,known_k_10_seeds
+clustering,TPL,tpl_b,known_k_10_seeds
+clustering,TPL,tpl_ub,known_k_10_seeds
+clustering,USPTO50K,uspto50k_b,known_k_10_seeds
+clustering,USPTO50K,uspto50k_ub,known_k_10_seeds
+yield,Buchwald-Hartwig HTE,bh_classic,bh_published_ood;bh_random
+yield,Buchwald-Hartwig HTE,ncs_bh,ncs_cluster_ood
+yield,Suzuki-Miyaura HTE,suzuki_hte,suzuki_random
+yield,USPTO yield,uspto_yield,uspto_patent_publication_duplicate_connected
+barrier,Dipolar cycloaddition,cyclo,cyclo_group_kfold
+barrier,E2/SN2 substitution/elimination,e2,reactant_direction_group_kfold
+barrier,E2/SN2 substitution/elimination,e2sn2,reactant_direction_group_kfold
+barrier,E2/SN2 substitution/elimination,sn2,reactant_direction_group_kfold
+barrier,GDB small-molecule exploration,b97xd3,reactant_direction_group_kfold
+barrier,GDB small-molecule exploration,gdb7,gdb7_group_kfold
+barrier,RDB7,rdb7,reactant_direction_group_kfold
+barrier,RGD1,rgd1,reactant_direction_group_kfold
+barrier,SNAr,snar,reactant_direction_group_kfold
+feasibility,FREA,frea_expert,external_expert_fixed_test
+reagent,USPTO-500K,uspto500_reagent,group_disjoint
+condition,USPTO condition,uspto_condition,group_disjoint
