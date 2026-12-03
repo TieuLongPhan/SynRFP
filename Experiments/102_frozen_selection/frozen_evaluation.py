@@ -1,0 +1,261 @@
+"""Run the two locked stages of Request 102 after a provenance audit.
+
+The selected-source JSON has status 'eligible_source_list', and a sources list
+with source_id, task ('classification' or 'regression'), rows, canonical_overlap,
+table_sha256 and agent_convention per source. A corresponding local parquet
+has rxn, y and exactly the pinned rows. The source-list commit must include
+that JSON under Experiments/102_frozen_selection/publication_metadata.
+"""
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import file_digest
+from importlib.metadata import version
+from itertools import product
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import numpy as np
+import pandas as pd
+from rdkit import Chem, RDLogger
+from rdkit.Chem.Scaffolds import MurckoScaffold
+from sklearn.model_selection import GroupKFold
+
+
+CONFIG = "synrfp-wl-r2-b2048-parity"
+ARMS = ("delta", "delta_union")
+RELEASE = "9db5b2f9763730af9381eb6f68b669bdd24b542c"
+STAT_FIELDS = ("mixed_label_share", "resolved_within_d_variance_share")
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return file_digest(f,"sha256").hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def same_or_write(path, payload):
+    if path.is_file():
+        assert read(path)==payload, f"Changed input outside a new run directory: {path}"
+        return
+    temp=path.with_suffix(".tmp")
+    temp.write_text(json.dumps(payload,indent=2,allow_nan=False)+"\n")
+    temp.replace(path)
+
+
+def verified_inputs(args):
+    assert os.environ.get("CUDA_VISIBLE_DEVICES")=="", "External fits are configured for CPU"
+    assert re.fullmatch(r"[0-9a-f]{40}",args.source_commit)
+    manifest_bytes=subprocess.check_output(["git","show",f"{args.source_commit}:{args.source_manifest}"])
+    manifest=json.loads(manifest_bytes)
+    assert args.source_manifest.startswith("Experiments/102_frozen_selection/publication_metadata/")
+    assert manifest["status"]=="eligible_source_list"
+    ids={e["source_id"] for e in manifest["sources"]}
+    tasks=pd.Series([e["task"] for e in manifest["sources"]]).value_counts()
+    assert len(ids)==len(manifest["sources"])>=8 and tasks["classification"]>=3 and tasks["regression"]>=3
+    for e in manifest["sources"]:
+        assert re.fullmatch(r"[a-z0-9_-]+",e["source_id"])
+        assert e["rows"]>=500 and e["canonical_overlap"]==0 and e["agent_convention"]
+        assert e["task"]=="regression" or e["classes"]>=5
+        path = args.data_dir/f"{e['source_id']}.parquet"
+        assert sha(path)==e["table_sha256"], path
+    request94=args.request94/"Experiments/94_rule_validation"
+    revision=subprocess.check_output(["git","-C",str(args.request94),"rev-parse","HEAD"],text=True).strip()
+    assert revision==RELEASE
+    for relative in ("Experiments/94_rule_validation/fit.py","Experiments/94_rule_validation/predict.py",
+                     "Experiments/20_focused_factorial/encode_factorial.py"):
+        sealed=subprocess.check_output(["git","-C",str(args.request94),"show",f"{RELEASE}:{relative}"])
+        assert (args.request94/relative).read_bytes()==sealed
+    sys.path.insert(0,str(request94))
+    return manifest
+
+
+def scaffold(rxn):
+    product=rxn.split(">")[-1]
+    molecules=[Chem.MolFromSmiles(s) for s in product.split(".")]
+    if not all(molecules):
+        raise ValueError(f"Cannot assign a scaffold to the released equation: {rxn}")
+    mol=max(molecules,key=lambda m:(m.GetNumHeavyAtoms(),Chem.MolToSmiles(m)))
+    for atom in mol.GetAtoms():
+        atom.SetAtomMapNum(0)
+    return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or Chem.MolToSmiles(mol,isomericSmiles=False)
+
+
+def encode(args, manifest):
+    from predict import EF, group_ids, within
+
+    # Preserve a released middle field in the local parquet. The benchmark
+    # uses a two-side design, so include those agents on their declared side
+    # only if the source's audited adapter has already placed them there.
+    tok=EF._tokenizer("wl",EF.NODE_ATTRS,EF.EDGE_ATTRS)
+    summaries=[]
+    for entry in manifest["sources"]:
+        name=entry["source_id"]
+        frame=pd.read_parquet(args.data_dir/f"{name}.parquet",columns=["rxn","y"])
+        assert len(frame)==entry["rows"] and not frame.isna().any().any()
+        classification=entry["task"]=="classification"
+        y=frame.y.to_numpy(float) if not classification else np.unique(frame.y,return_inverse=True)[1]
+        assert np.isfinite(y).all() and (not classification or np.unique(y).size==entry["classes"])
+        if not frame.rxn.str.count(">").eq(2).all():
+            raise ValueError(f"Invalid released reaction string for {name}")
+        if not frame.rxn.str.split(">").str[1].eq("").all():
+            raise ValueError(f"An explicit adapter is required for the declared middle-field convention of {name}")
+        unique={}
+        for reaction in dict.fromkeys(frame.rxn):
+            mol=EF.Reaction.from_rsmi(reaction,agents=EF.AGENTS)
+            r,p=(tok.tokens_graph(side,2) for side in (mol.reactant,mol.product))
+            d,u,_=EF.token_algebra(r,p)
+            enc=EF.encode_tokens(r,p,"parity")
+            unique[reaction]=tuple(sorted(d.items())),tuple(sorted(u.items())),enc,scaffold(reaction)
+        d=group_ids(unique[r][0] for r in frame.rxn)
+        du=group_ids(unique[r][:2] for r in frame.rxn)
+        if classification:
+            value=float((pd.Series(y).groupby(d).transform("nunique")>1).mean())
+        else:
+            values=pd.Series(y)
+            total=float(((values-values.mean())**2).sum())
+            assert total>0, name
+            value=max(0.0,(within(values,d)-within(values,du))/total)
+        path=args.out/f"features_{name}.npz"
+        arrays={f"{CONFIG}-{arm}":np.stack([unique[r][2][arm] for r in frame.rxn]) for arm in ARMS}
+        arrays.update(target=y,groups=np.array([unique[r][3] for r in frame.rxn],dtype=str))
+        temp=path.with_suffix(".tmp.npz")
+        np.savez_compressed(temp,**arrays)
+        temp.replace(path)
+        summaries.append(dict(source_id=name,rows=len(y),task=entry["task"],
+                              statistic=STAT_FIELDS[not classification],share=value,
+                              features_sha256=sha(path)))
+        print(name,len(y),value,flush=True)
+    same_or_write(args.out/"PREFIT.json",dict(source_commit=args.source_commit,source_statistics=summaries,
+                                              request94_commit=RELEASE))
+    pd.DataFrame(summaries).drop(columns="features_sha256").to_csv(args.out/"frozen_statistics.csv",index=False)
+
+
+def make_selectors(F, groups, target, classification):
+    frame=pd.DataFrame({"group":groups})
+    outer=F.make_folds(frame,target,classification,"shuffled")
+    inner={}
+    for (repeat,fold),(train,valid,test) in outer.items():
+        available=np.sort(np.r_[train,valid])
+        opening=5+5*repeat+fold
+        cv=GroupKFold(n_splits=5,shuffle=True,random_state=opening)
+        for i,(learn,check) in enumerate(cv.split(available,groups=groups[available])):
+            train_set,test_set=available[learn],available[check]
+            assert not np.intersect1d(groups[test],groups[np.r_[train_set,test_set]]).size
+            assert not np.intersect1d(groups[train_set],groups[test_set]).size
+            a,b=F.local_split(train_set,target,classification)
+            inner[opening,i]=(a,b,test_set)
+    assert len(outer)==25 and len(inner)==125
+    return outer|inner
+
+
+def summarize_outer(outer, root):
+    rows=[]
+    for source,group in outer.groupby("source_id",sort=True):
+        task=group.task.iloc[0]
+        policies=["always_d","always_du","threshold","nested"]
+        by_repeat=group.groupby("repeat")[policies].mean()
+        means=by_repeat.mean()
+        for policy in policies:
+            rows.append(dict(source_id=source,task=task,policy=policy,
+                             mean_oracle_gap=means[policy],repeat_sd=by_repeat[policy].std(ddof=1),
+                             mean_du_minus_d=group.du_minus_d.mean(),
+                             share=group.share.iloc[0]))
+    pd.DataFrame(rows).to_csv(root/"source_policy_effects.csv",index=False)
+    summary=pd.DataFrame(rows)
+    tests=[]
+    for scope in ("classification","regression","all_sources"):
+        subset=summary if scope=="all_sources" else summary[summary.task==scope]
+        for policy,g in subset.groupby("policy"):
+            factor=np.where(g.task.eq("classification") & (scope=="all_sources"),100.,1.)
+            values=g.mean_oracle_gap.to_numpy()*factor
+            rng=np.random.default_rng(2026)
+            boot=values[rng.integers(len(values),size=(10_000,len(values)))].mean(axis=1)
+            lo,hi=np.quantile(boot,[.025,.975])
+            tests.append(dict(task_scope=scope,policy=policy,sources=len(values),mean_oracle_gap=values.mean(),
+                              ci_low=lo,ci_high=hi,draws=10_000))
+    pd.DataFrame(tests).to_csv(root/"policy_summary.csv",index=False)
+    src=summary[summary.policy=="threshold"]
+    delta=src.mean_du_minus_d.to_numpy()
+    predicted=src.share.to_numpy()>=.01
+    cutoff=np.where(src.task.eq("classification"),.005,1.)
+    secondary=dict(n_sources=len(src),sign_correct=int((predicted==(delta>0)).sum()),
+                   zero_difference=int((delta==0).sum()),material_difference=int((abs(delta)>cutoff).sum()))
+    same_or_write(root/"policy_secondary.json",secondary)
+
+
+def fit(args, manifest):
+    import fit as F
+
+    assert args.confirmed_source_commit==args.source_commit, "Wait for the paper agent to confirm this exact source commit"
+    stats=read(args.out/"PREFIT.json")
+    assert stats["source_commit"]==args.source_commit
+    plan=dict(statistics_sha256=sha(args.out/"PREFIT.json"),code_sha256=sha(Path(__file__)),
+              source_commit=args.source_commit,params=F.PARAMS,
+              packages={k:version(k) for k in ("numpy","pandas","scikit-learn","torch","rdkit","synkit")})
+    same_or_write(args.out/"FIT_PLAN.json",plan)
+    plan_hash=sha(args.out/"FIT_PLAN.json")
+    outer_results=[]
+    for entry, audit in zip(manifest["sources"],stats["source_statistics"],strict=True):
+        name=entry["source_id"]
+        assert audit["source_id"]==name
+        path=args.out/f"features_{name}.npz"
+        assert sha(path)==audit["features_sha256"]
+        with np.load(path,allow_pickle=False) as z:
+            y,groups=z["target"],z["groups"]
+            arrays={k:z[k] for k in z.files if k.startswith(CONFIG)}
+        classification=entry["task"]=="classification"
+        folds=make_selectors(F,groups,y,classification)
+        F.STATE.update(root=args.out,plan_hash=plan_hash,endpoints={name:dict(
+            task=entry["task"],target=y,arrays=arrays,ok=np.ones(len(y),bool),
+            indicators=np.empty((len(y),0),np.float32),folds=folds)})
+        jobs=[(name,CONFIG,arm,r,f) for (r,f),arm in product(folds,ARMS)]
+        with ProcessPoolExecutor(max_workers=args.jobs,initializer=F.init_worker) as pool:
+            cells=list(pool.map(F.fit_job,jobs))
+        assert len(cells)==300
+        c=pd.DataFrame(cells)
+        metric="mcc" if classification else "rmse"
+        wide=c.pivot(index=["repeat","fold"],columns="mode",values=metric)
+        for (repeat,fold),row in wide[wide.index.get_level_values("repeat")<5].iterrows():
+            inner=wide.loc[5+5*repeat+fold].mean()
+            d,du=(float(row[m]) for m in ARMS)
+            gain=du-d if classification else 100*(d-du)/d
+            preferred=inner.delta_union>inner.delta if classification else inner.delta_union<inner.delta
+            threshold=audit["share"]>=.01
+            effect=(min(-gain,0.),min(gain,0.))
+            outer_results.append(dict(source_id=name,task=entry["task"],repeat=repeat,fold=fold,share=audit["share"],
+                                      metric=metric,d_score=d,du_score=du,du_minus_d=gain,
+                                      nested_pick_du=bool(preferred),always_d=effect[0],always_du=effect[1],
+                                      threshold=effect[threshold],nested=effect[int(preferred)]))
+        print(name,"300 fits verified",flush=True)
+    outer=pd.DataFrame(outer_results)
+    outer.to_csv(args.out/"outer_policy_cells.csv",index=False)
+    summarize_outer(outer,args.out)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("stage",choices=("encode_after_selection","fit_after_confirmation"))
+    p.add_argument("--source-commit",required=True)
+    p.add_argument("--source-manifest",required=True)
+    p.add_argument("--confirmed-source-commit")
+    p.add_argument("--request94",type=Path,required=True)
+    p.add_argument("--data-dir",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--jobs",type=int,default=1)
+    args=p.parse_args()
+    RDLogger.DisableLog("rdApp.*")
+    manifest=verified_inputs(args)
+    args.out.mkdir(parents=True,exist_ok=True)
+    {"encode_after_selection": encode,"fit_after_confirmation":fit}[args.stage](args,manifest)
+
+
+if __name__=="__main__":
+    main()

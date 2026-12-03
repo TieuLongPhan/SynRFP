@@ -11,6 +11,7 @@
   "external_fits_status": "requires_confirmed_102a_source_list",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "outputs_sha256": {
+    "A/note.md": "6165f3fddf4b72b92296f86fdc7669a7899efbd0f1a9af01855064f43a338efa",
     "C/note.md": "e84cdb6b150120007eff309d8e92a31fc8d081562ee2245b5ad14ec31662edca",
     "C/source_family_effects.csv": "436eeb552c540f905894dc79a3caa7d1d9ac6ac9edfe525c904c219e41bc611c",
     "C/source_family_scope.csv": "0ea9afffaff8976da6a4a7a0690a11f8afb1c21403019d3b3f93d9ad3d5f0263",
@@ -18,5 +19,6 @@
     "D/note.md": "47fff880f884803794b60ca3eca3d9c4faa87f9ba9fbc5b61aeb37c6ba38fab9",
     "D/tokenizer_one_atom.csv": "dbd1624cb3f7074010d53d1b6785bf6398a1d43250e2681d26b591912f41321c",
     "archive_receipt.json": "6c028f973c0dc5f3ab9a2edfff7c9c8a1eb3b34ff2a3603c50893dffe8b3d104"
-  }
+  },
+  "stage_2_runner": "prepared_and_synthetic_controls_only"
 }
