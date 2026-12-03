@@ -1,6 +1,6 @@
 {
   "schema": "synrfp-request101-interim-v1",
-  "status": "partial",
+  "status": "complete",
   "complete": [
     "A",
     "B",
@@ -8,12 +8,10 @@
     "D",
     "E",
     "F",
-    "G_matched",
-    "H"
+    "H",
+    "G"
   ],
-  "in_progress": [
-    "G_expanded"
-  ],
+  "in_progress": [],
   "request_commit": "30a3f14392e46a73fcfa1f78e8ac81c28398a315",
   "e3_encoder_commit": "5f949724",
   "expanded_encoder_commit": "89f3fb0b",
@@ -38,9 +36,13 @@
     "F/snar_counts.csv": "1cc54e3ad107c1da00826aabf5ea31f30223d7e6fd954cc29300832cb37ec2f0",
     "F/snar_lineage_receipt.json": "d3ce24b116a79a32d4ae4faeb69a9144e8c26280b52e1bb58b6f61f3d2929446",
     "F/snar_receipt.json": "1ff1f66b06d0189829c493f5a9e33e71128d7906bdf7ec84b8f5cc2658cde42c",
+    "G/expanded_cells.csv": "761e1e74ffacdb801319f5028b97449de1b415f8ffb7d40b54d76e8cc32bd012",
+    "G/expanded_control_replay.json": "05d6e99adafc16d3be8e1d33a1d859662147d4a148c9729166c6ca34e148b2e5",
+    "G/expanded_tests.csv": "78ddacec51b020bb9f82af28b7589d3accabf2b73b5d988e559f72e86299179b",
     "G/matched_cells.csv": "c2b38f1797535997ffd79ad614dcf582252cb509e1f6d2b185b6a7b233d3d457",
     "G/matched_tests.csv": "5b0f4ce53045cb861cb5e82bec177243b34b830a68bfaae4dcc6399369b80db7",
-    "G/note.md": "1ada3a68590160508028187d7d53081ee602b37c4546b4fe4ad6657986aaf3cc",
+    "G/note.md": "44e4d61d669382cd109613451fa59eefde75e6eb086461faaf202721eccdc8db",
+    "G/score_replay_receipt.json": "a08764200c754d51fd38576e03ff481825bc8a8162454d76e86aeea79e2981e6",
     "H/barrier_no_identity_cells.csv": "c59a8fb3601f6ff8a12c389a7c41b99818ca83499cb097e5a18b00a2ec811442",
     "H/barrier_no_identity_cohorts.csv": "9709cb3a6d9e8d306102011bf8b87ee0fe8e74a75dddb7bb1a446aef3bae2c77",
     "H/barrier_no_identity_count_receipt.json": "5539ef3ea164ddfe416b02acfb83563b26c68e6d6996e0892067b9ccebee9e5e",
