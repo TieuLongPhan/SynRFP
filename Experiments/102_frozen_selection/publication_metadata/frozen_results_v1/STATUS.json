@@ -8,9 +8,10 @@
     "A_prefit"
   ],
   "in_progress": [
-    "B_expanded"
+    "B_expanded",
+    "A_fits"
   ],
-  "external_fits_status": "prefit_statistics_verified_before_dispatch",
+  "external_fits_status": "primary_and_sensitivity_running",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "outputs_sha256": {
     "A/note.md": "108bfb72b74d1c053000bdc115da361669bb20d1f4c8a1d5e36540bafa372647",
@@ -31,5 +32,10 @@
     "archive_receipt.json": "6c028f973c0dc5f3ab9a2edfff7c9c8a1eb3b34ff2a3603c50893dffe8b3d104"
   },
   "stage_2_runner": "prepared_and_synthetic_controls_only",
-  "frozen_source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc"
+  "frozen_source_commit": "a8c9cb543a990ce1964f1074b087db9306af87dc",
+  "external_fits_planned": {
+    "primary": 2400,
+    "sensitivity": 1500
+  },
+  "prefit_published_commit": "5da1f71df6f51ba26c36aa13cdf7f7d6ec25c4ef"
 }
