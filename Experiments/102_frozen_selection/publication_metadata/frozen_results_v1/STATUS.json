@@ -3,15 +3,19 @@
   "status": "partial",
   "complete": [
     "C",
-    "D"
+    "D",
+    "B_matched"
   ],
   "in_progress": [
-    "B"
+    "B_expanded"
   ],
   "external_fits_status": "requires_confirmed_102a_source_list",
   "request_commit": "5b4648929683c1ab8a47acf10087783680843e68",
   "outputs_sha256": {
     "A/note.md": "6165f3fddf4b72b92296f86fdc7669a7899efbd0f1a9af01855064f43a338efa",
+    "B/matched_cells.csv": "b7cffab5f2fd3d688d9e064c14553707034e0343a61460f240d7dc7ad687bc20",
+    "B/matched_tests.csv": "94318cb86d6e0aa59ef6a90b6294e1bd3dcaa9229daa8230653f9c814d77c83f",
+    "B/note.md": "e6805fc1c6f320e762cddb49afc8bfcfa070fb0ddd069bfe211462acdf270cad",
     "C/note.md": "e84cdb6b150120007eff309d8e92a31fc8d081562ee2245b5ad14ec31662edca",
     "C/source_family_effects.csv": "436eeb552c540f905894dc79a3caa7d1d9ac6ac9edfe525c904c219e41bc611c",
     "C/source_family_scope.csv": "0ea9afffaff8976da6a4a7a0690a11f8afb1c21403019d3b3f93d9ad3d5f0263",
