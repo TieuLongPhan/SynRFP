@@ -48,8 +48,8 @@ def rank_with(rank92, methods, split, raw, y, selectors, predictions):
 
 def verify_released(frame, number, file, keys, folder):
     baseline=pd.read_csv(blob_path(number,f"{folder}/{file}"),float_precision="round_trip")
-    goal=baseline.set_index(keys)
-    actual=frame.set_index(keys)
+    goal=baseline.set_index(list(keys))
+    actual=frame.set_index(list(keys))
     require(actual.index.is_unique and goal.index.is_unique and goal.index.isin(actual.index).all(),
             f"Archived comparison rows differ: {file}")
     for name in goal:
