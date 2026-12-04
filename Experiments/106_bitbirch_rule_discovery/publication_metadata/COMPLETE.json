@@ -1843,7 +1843,7 @@
   "hardware": {
     "backend": "CPU",
     "cpu": "AMD Ryzen Threadripper 7970X 32-Cores",
-    "logical_cpus": 1,
+    "logical_cpus": 64,
     "python": "3.11.16"
   },
   "output_sha256": {
@@ -1852,7 +1852,7 @@
     "decision.csv": "8f1982ac4d5d2779780b41bcc79c75f791e42323b62e40f633de51df89b988c1",
     "decision_blocks.csv": "a0596901e8fc2c5db6b671a3859905c3bc928ea25b2834b3caf22ddae9a21400",
     "examples.csv": "7c41d0162cbc128639baecb2213175f26d490e92b2b1dce2b02b82b2a2c0a8b2",
-    "note.md": "a4a095ec431d20b044b3212eecd654c18af57596c2c402e3311cfbb45c1b7671",
+    "note.md": "ca5e52882d654cec5d70e9e1bc720ec72be22ffecab8ef8fab3c2a8f3f7e9daa",
     "operating_points.csv": "5c612030a9378d1f8e0930e4ca44c6cdf768e7f77f815b34a04b287dca386332",
     "permutation.csv": "81df9dfbaf236e1724d964b4bbb51747c24ee574a84bb759c3af4bac098af318",
     "replay.csv": "473c4aac9843aa3defc39cb6e22ed24baa78a7df0aa2277b5dff0ded402e78c1",
@@ -1930,7 +1930,7 @@
   },
   "source_sha256": {
     "fit106.py": "eaa327b051e2b0ba92472f684b224561f19647c9a75294d75f0ac63090465972",
-    "report106.py": "ec37620b7333a10c28c1b698d1639a25bcfe32af27a2fbe8e97c4c654dba1466",
+    "report106.py": "7c3f8b54f6c10c105cf2e30bb051459dfa445f05cfa42011c712a9611eed6dc0",
     "score106.py": "f6e4c4ffd5670b5db037b89da30c34b06b0da0acb49f327a5360942ab25dff03"
   },
   "status": "complete"

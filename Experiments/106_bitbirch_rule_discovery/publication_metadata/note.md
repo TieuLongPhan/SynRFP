@@ -19,4 +19,4 @@ The other decision rows are descriptive. Closest-to-k thresholds use mean cluste
 
 Saved example selections contain 16 clusters. Clusters are ordered by size with earliest source position breaking ties. Each export lists the first ten source rows and up to five top class shares.
 
-BitBIRCH replay used 19.8 wall minutes. BitBIRCH scoring used 0.7 minutes, and archived k-means scoring used 2.4 minutes. Runs used the CPU on AMD Ryzen Threadripper 7970X 32-Cores with 1 logical CPUs and a 24-worker fit pool.
+BitBIRCH replay used 19.8 wall minutes. BitBIRCH scoring used 0.7 minutes, and archived k-means scoring used 2.4 minutes. Runs used the CPU on AMD Ryzen Threadripper 7970X 32-Cores with 64 logical CPUs and a 24-worker fit pool.

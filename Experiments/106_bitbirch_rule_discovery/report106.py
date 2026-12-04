@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from importlib.metadata import version
 from pathlib import Path
+import os
 import platform
 import subprocess
 
@@ -216,7 +217,7 @@ def main():
     proof=dict(status="complete",request_commit=REQUEST,request91_results_commit=RELEASE91,fit=fit,fit_plan=fit_plan,
                scoring=scoring,provenance=read(WORK/"SCORE_PROVENANCE.json"),
                software={p:version(p) for p in ("bblean","numpy","pandas","scipy","scikit-learn","numba")},
-               hardware=dict(cpu=cpu,logical_cpus=int(subprocess.check_output(["nproc"],text=True)),
+               hardware=dict(cpu=cpu,logical_cpus=os.cpu_count(),
                              python=platform.python_version(),backend="CPU"),
                source_sha256={p.name:sha(p) for p in sorted(HERE.glob("*.py"))})
     OUTPUT.mkdir(exist_ok=True)
