@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "scored_cells": 80,
+  "holdouts": 40,
+  "source_rows": 27497,
+  "backend": "torch_cpu",
+  "source_plan_sha256": "b2d6b4d450d6b759fb0188fe67a290b2f64ddc21153dfdb69c264894a532f4cf",
+  "all_scores_replayed": true,
+  "outputs_sha256": {
+    "matched_tests.csv": "94318cb86d6e0aa59ef6a90b6294e1bd3dcaa9229daa8230653f9c814d77c83f",
+    "expanded_tests.csv": "2dfacd117c6ffccee0f63e13d334b78d6236fc88e1d955cff81ef4e764844087",
+    "matched_cells.csv": "b7cffab5f2fd3d688d9e064c14553707034e0343a61460f240d7dc7ad687bc20",
+    "expanded_cells.csv": "b4c8319db8a24339c4745d5cf34f5541095cda387576d44ed286f37c7e77b3ce"
+  }
+}

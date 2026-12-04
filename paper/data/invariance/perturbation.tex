@@ -1,0 +1,17 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Same vector after permutation (\%)} & \multicolumn{4}{c}{Same vector as the reverse (\%)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Fingerprint & Sch.\ UB & TPL UB & ECR L1 & Mech L2 & Sch.\ UB & TPL UB & ECR L1 & Mech L2 \\
+\midrule
+\texttt{SynRFP} default & 100 & 100 & 100 & 100 & 0 & 0 & 0.20 & 0 \\
+\texttt{SynRFP} \(D+U\) & 100 & 100 & 100 & 100 & 0 & 0 & 0.20 & 0 \\
+\texttt{RDKit-d} & 100 & 100 & 100 & 100 & 0 & 0 & 0.25 & 0 \\
+\texttt{RDKit-s} & 100 & 100 & 100 & 100 & 0.05 & 0 & 0.35 & 0.10 \\
+\texttt{cRXNFP} & 100 & 100 & 100 & 100 & 0 & 0 & 0 & 0 \\
+\addlinespace[2pt]
+\texttt{DRFP} & 42.35 & 43.35 & 8.05 & 37.00 & 100 & 100 & 100 & 100 \\
+\texttt{DRFP}, canonical input & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+\texttt{RXNFP-MLM} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular*}

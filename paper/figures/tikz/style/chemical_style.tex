@@ -1,0 +1,88 @@
+\ifdefined\ThesisChemicalStyleLoaded\endinput\fi
+\def\ThesisChemicalStyleLoaded{1}
+\InputIfFileExists{chapters/shared/style/tokens.tex}{}{\input{tokens.tex}}
+
+\colorlet{panelNavy}{ThesisNavy}
+
+\colorlet{ChemBond}{ThesisText}
+\colorlet{ChemCarbon}{ThesisText}
+\colorlet{ChemHydrogen}{ThesisMuted}
+\colorlet{ChemHalogen}{ChemChlorine}
+
+\colorlet{cdkC}{ChemCarbon}
+\colorlet{cdkH}{ChemHydrogen}
+\colorlet{cdkN}{ChemNitrogen}
+\colorlet{cdkO}{ChemOxygen}
+\colorlet{cdkF}{ChemFluorine}
+\colorlet{cdkCl}{ChemChlorine}
+\colorlet{cdkBr}{ChemBromine}
+\colorlet{cdkI}{ChemIodine}
+\colorlet{cdkS}{ChemSulfur}
+\colorlet{cdkP}{ChemPhosphorus}
+\colorlet{cdkB}{ChemBoron}
+\colorlet{cdkSi}{ChemSilicon}
+\colorlet{cdkHal}{ChemHalogen}
+\colorlet{cdkMg}{ChemMetal}
+\colorlet{ink}{ChemBond}
+\colorlet{mapc}{ThesisMuted}
+\colorlet{cardbg}{white}
+\colorlet{cardln}{ThesisRule}
+
+\colorlet{ChemBondBroken}{ThesisRed}
+\colorlet{ChemBondFormed}{ThesisTeal}
+\colorlet{ChemMCS}{ThesisBlue}
+\colorlet{ChemMapping}{ThesisPurple}
+\colorlet{ChemContext}{ThesisMuted}
+\colorlet{ChemPanel}{ThesisPanel}
+
+\newcommand{\chemC}[1]{\textcolor{ChemCarbon}{#1}}
+\newcommand{\chemH}[1]{\textcolor{ChemHydrogen}{#1}}
+\newcommand{\chemN}[1]{\textcolor{ChemNitrogen}{#1}}
+\newcommand{\chemO}[1]{\textcolor{ChemOxygen}{#1}}
+\newcommand{\chemX}[1]{\textcolor{ChemHalogen}{#1}}
+\newcommand{\chemF}[1]{\textcolor{ChemFluorine}{#1}}
+\newcommand{\chemCl}[1]{\textcolor{ChemChlorine}{#1}}
+\newcommand{\chemBr}[1]{\textcolor{ChemBromine}{#1}}
+\newcommand{\chemI}[1]{\textcolor{ChemIodine}{#1}}
+\newcommand{\chemS}[1]{\textcolor{ChemSulfur}{#1}}
+\newcommand{\chemP}[1]{\textcolor{ChemPhosphorus}{#1}}
+\newcommand{\chemM}[1]{\textcolor{ChemMetal}{#1}}
+
+\newcommand{\chemfigsetup}{%
+  \setchemfig{%
+    atom sep=1.44em,%
+    bond style={draw=ChemBond,line width=\FigChemBondPt pt,%
+      line cap=round,line join=round}%
+  }%
+  \sffamily\fontsize{\FigChemAtomPt}{\FigChemAtomLead}\selectfont%
+}
+
+\tikzset{
+  chem bond/.style={draw=ChemBond, line width=\FigChemBondPt pt, line cap=round,
+    line join=round},
+  chem broken bond/.style={draw=ChemBondBroken, line width=\FigChemChangePt pt,
+    dash pattern=on 3.2pt off 1.6pt, line cap=round},
+  chem formed bond/.style={draw=ChemBondFormed, line width=\FigChemChangePt pt,
+    line cap=round},
+  chem mcs bond/.style={draw=ChemMCS, line width=\FigChemChangePt pt, line cap=round},
+  chem context bond/.style={draw=ChemContext, line width=\FigChemBondPt pt,
+    densely dotted, line cap=round},
+  chem reaction arrow/.style={-{Latex[length=\FigChemArrowMm mm,%
+    width=\FigChemArrowWMm mm]}, draw=ChemBond,%
+    line width=\FigChemBondPt pt},
+  chem map/.style={inner sep=0pt, text=ChemMapping,%
+    font=\sffamily\fontsize{\FigChemMapPt}{\FigChemMapPt}\selectfont},
+  chem atom/.style={inner sep=1.2pt, fill=white,
+    font=\sffamily\fontsize{\FigChemAtomPt}{\FigChemAtomLead}\selectfont,
+    text=ChemCarbon},
+  chem oxygen/.style={text=ChemOxygen},
+  chem nitrogen/.style={text=ChemNitrogen},
+  chem halogen/.style={text=ChemHalogen},
+  chem fluorine/.style={text=ChemFluorine},
+  chem chlorine/.style={text=ChemChlorine},
+  chem bromine/.style={text=ChemBromine},
+  chem iodine/.style={text=ChemIodine},
+  chem sulfur/.style={text=ChemSulfur},
+  chem phosphorus/.style={text=ChemPhosphorus},
+  chem hydrogen/.style={text=ChemHydrogen}
+}

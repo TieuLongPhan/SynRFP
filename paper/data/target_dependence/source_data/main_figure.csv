@@ -1,0 +1,67 @@
+panel,source,target_or_contrast,encoding,grid_seed,context_weight,estimate,interval_lower,interval_upper,unit
+a,synthetic,regression,d_pooled,2026,0.0,-0.0014122450686898376,,,normalized MSE
+a,synthetic,regression,d_pooled,2026,0.25,0.24673665055448168,,,normalized MSE
+a,synthetic,regression,d_pooled,2026,0.5,0.4950795936419159,,,normalized MSE
+a,synthetic,regression,d_pooled,2026,0.75,0.7432314176867542,,,normalized MSE
+a,synthetic,regression,d_pooled,2026,1.0,0.9914700213306604,,,normalized MSE
+a,synthetic,regression,d_pooled,2027,0.0,-0.0014103674213068705,,,normalized MSE
+a,synthetic,regression,d_pooled,2027,0.25,0.24743032740561205,,,normalized MSE
+a,synthetic,regression,d_pooled,2027,0.5,0.4957600218532896,,,normalized MSE
+a,synthetic,regression,d_pooled,2027,0.75,0.7442799223509697,,,normalized MSE
+a,synthetic,regression,d_pooled,2027,1.0,0.99251514605432,,,normalized MSE
+a,synthetic,regression,d_pooled,2028,0.0,-0.0017600922953545464,,,normalized MSE
+a,synthetic,regression,d_pooled,2028,0.25,0.24719052382679738,,,normalized MSE
+a,synthetic,regression,d_pooled,2028,0.5,0.4938295035619823,,,normalized MSE
+a,synthetic,regression,d_pooled,2028,0.75,0.7401190708721977,,,normalized MSE
+a,synthetic,regression,d_pooled,2028,1.0,0.9876849387102089,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2026,0.0,-0.0014453672508027422,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2026,0.25,-0.026297976261110745,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2026,0.5,-0.041278687194180375,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2026,0.75,-0.02064361595035591,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2026,1.0,-0.018756393087764556,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2027,0.0,-0.0013753586627715747,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2027,0.25,-0.014817621927244007,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2027,0.5,-0.01607629464607241,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2027,0.75,-0.03337000859107819,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2027,1.0,-0.01430300688400954,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2028,0.0,-0.0016661636730124266,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2028,0.25,-0.024056732239514877,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2028,0.5,-0.039132630636453114,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2028,0.75,-0.0523404674512834,,,normalized MSE
+a,synthetic,regression,shuffled_pooled,2028,1.0,-0.04164362613162709,,,normalized MSE
+b,synthetic,classification,d_pooled,2026,0.0,0.0,,,error fraction
+b,synthetic,classification,d_pooled,2026,0.25,0.125,,,error fraction
+b,synthetic,classification,d_pooled,2026,0.5,0.25,,,error fraction
+b,synthetic,classification,d_pooled,2026,0.75,0.375,,,error fraction
+b,synthetic,classification,d_pooled,2026,1.0,0.5,,,error fraction
+b,synthetic,classification,d_pooled,2027,0.0,0.0,,,error fraction
+b,synthetic,classification,d_pooled,2027,0.25,0.125,,,error fraction
+b,synthetic,classification,d_pooled,2027,0.5,0.25,,,error fraction
+b,synthetic,classification,d_pooled,2027,0.75,0.375,,,error fraction
+b,synthetic,classification,d_pooled,2027,1.0,0.5,,,error fraction
+b,synthetic,classification,d_pooled,2028,0.0,0.0,,,error fraction
+b,synthetic,classification,d_pooled,2028,0.25,0.125,,,error fraction
+b,synthetic,classification,d_pooled,2028,0.5,0.2421875,,,error fraction
+b,synthetic,classification,d_pooled,2028,0.75,0.375,,,error fraction
+b,synthetic,classification,d_pooled,2028,1.0,0.5,,,error fraction
+b,synthetic,classification,shuffled_pooled,2026,0.0,0.0,,,error fraction
+b,synthetic,classification,shuffled_pooled,2026,0.25,-0.0234375,,,error fraction
+b,synthetic,classification,shuffled_pooled,2026,0.5,-0.0234375,,,error fraction
+b,synthetic,classification,shuffled_pooled,2026,0.75,-0.03125,,,error fraction
+b,synthetic,classification,shuffled_pooled,2026,1.0,-0.015625,,,error fraction
+b,synthetic,classification,shuffled_pooled,2027,0.0,0.0,,,error fraction
+b,synthetic,classification,shuffled_pooled,2027,0.25,-0.0078125,,,error fraction
+b,synthetic,classification,shuffled_pooled,2027,0.5,0.015625,,,error fraction
+b,synthetic,classification,shuffled_pooled,2027,0.75,0.0,,,error fraction
+b,synthetic,classification,shuffled_pooled,2027,1.0,-0.0078125,,,error fraction
+b,synthetic,classification,shuffled_pooled,2028,0.0,0.0,,,error fraction
+b,synthetic,classification,shuffled_pooled,2028,0.25,0.0,,,error fraction
+b,synthetic,classification,shuffled_pooled,2028,0.5,-0.0078125,,,error fraction
+b,synthetic,classification,shuffled_pooled,2028,0.75,0.0078125,,,error fraction
+b,synthetic,classification,shuffled_pooled,2028,1.0,0.03125,,,error fraction
+a_gain,QuantumPioneer,Barrier,d_pooled,,,0.01647440327332576,0.009868635849869732,0.023368517434844804,normalized MSE
+a_gain,QuantumPioneer,Reaction enthalpy,d_pooled,,,0.013786175046924889,0.00893129389642655,0.018831944004835875,normalized MSE
+a_contrast,QuantumPioneer,Reaction enthalpy minus barrier,d_pooled,,,-0.002688228226400871,-0.010839165770093952,0.005159711990732987,normalized MSE
+b_gain,EnzymeMap,EC level 2,d_pooled,,,2.1091157742005677,0.4477461330536486,3.939129720111873,percentage points
+b_gain,EnzymeMap,Bond edits,d_pooled,,,-0.6052071893103947,-2.317719910941877,1.1110131603265794,percentage points
+b_contrast,EnzymeMap,EC level 2 minus bond edits,d_pooled,,,2.714322963510962,0.4451945663635214,5.098075859213372,percentage points

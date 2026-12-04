@@ -1,0 +1,5 @@
+pair,reaction,ec_number,organism,split
+aryl_acetate,CC(=O)Oc1ccc(O)cc1.O>>CC(=O)O.Oc1ccc(O)cc1,3.1.1.1,Cereibacter sphaeroides,train
+aryl_acetate,CC(=O)Oc1ccc(C(=N)N)cc1.O>>CC(=O)O.N=C(N)c1ccc(O)cc1,3.4.21.4,Bos taurus,train
+methyl_pentanoate,CCCCC(=O)OC.O>>CCCCC(=O)O.CO,3.1.1.8,Pseudomonas aeruginosa,train
+methyl_pentanoate,COC(=O)CCCCN.O>>CO.NCCCCC(=O)O,3.5.1.30,Pseudomonas putida,validation

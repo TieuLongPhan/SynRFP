@@ -15,6 +15,12 @@ $$\mathbf{f}_{\Theta,\omega,\Xi}(G \to H) = \mathcal{S}_{\Xi}\Bigl(\operatorname
 
 ![SynRFP workflow](https://raw.githubusercontent.com/TieuLongPhan/SynRFP/main/doc/figure/synrfp.png)
 
+## Paper
+
+This branch accompanies "How chemical context shapes the performance of reaction fingerprints".
+Source data, plotting scripts and a map from each figure and table to its inputs are in
+[`paper/`](paper/README.md).
+
 ## Source guide
 
 | To work on | Start here |

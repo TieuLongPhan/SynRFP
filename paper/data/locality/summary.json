@@ -1,0 +1,18 @@
+{
+ "n_input": 31673,
+ "status_counts": {
+  "ok": 31673
+ },
+ "mean_lower": 0.8532661437718997,
+ "mean_root_order": 0.8748869354206121,
+ "mean_upper": 0.899635874525947,
+ "median_lower": 0.9166666666666666,
+ "median_upper": 0.96,
+ "mean_bound_width": 0.04636973075404711,
+ "fraction_reactions_exact": 0.4370915290626085,
+ "mean_ambiguous_occurrence_fraction": 0.047956445986977514,
+ "mean_union_fraction": 0.21348460818149825,
+ "min_class_lower": 0.2605449371731686,
+ "max_class_width": 0.15537920142685469,
+ "classes": 63
+}

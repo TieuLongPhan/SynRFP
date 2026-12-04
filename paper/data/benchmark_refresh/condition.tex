@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ &  & \multicolumn{2}{c}{\texttt{SynRFP}} & \multicolumn{5}{c}{Other encodings} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-9}
+Evaluation & Metric & Default & Selected & \texttt{DRFP} & \texttt{cRXNFP} & \texttt{RDKit-d} & \texttt{RDKit-s} & \texttt{RXNFP-MLM} \\
+\midrule
+Grouped & Micro-F1 & \(\underline{0.386}\)\,{\color{gray}\scriptsize\(\pm0.003\)} & \(\mathbf{0.395}\)\,{\color{gray}\scriptsize\(\pm0.006\)} & \(0.357\)\,{\color{gray}\scriptsize\(\pm0.003\)} & \(0.368\)\,{\color{gray}\scriptsize\(\pm0.005\)} & \(0.355\)\,{\color{gray}\scriptsize\(\pm0.007\)} & \(0.322\)\,{\color{gray}\scriptsize\(\pm0.002\)} & \(0.298\)\,{\color{gray}\scriptsize\(\pm0.004\)} \\
+ & Exact set & \(\underline{0.067}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(\mathbf{0.069}\)\,{\color{gray}\scriptsize\(\pm0.002\)} & \(0.056\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.053\)\,{\color{gray}\scriptsize\(\pm0.002\)} & \(0.053\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.042\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.035\)\,{\color{gray}\scriptsize\(\pm0.001\)} \\
+ & Top-5 recall & \(\mathbf{0.526}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(\mathbf{0.526}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.495\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(\underline{0.502}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.495\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.464\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.449\)\,{\color{gray}\scriptsize\(\pm0.001\)} \\
+Native & Micro-F1 & \(\underline{0.392}\)\,{\color{gray}\scriptsize\(\pm0.011\)} & \(\mathbf{0.395}\)\,{\color{gray}\scriptsize\(\pm0.010\)} & \(0.359\)\,{\color{gray}\scriptsize\(\pm0.012\)} & \(0.366\)\,{\color{gray}\scriptsize\(\pm0.014\)} & \(0.354\)\,{\color{gray}\scriptsize\(\pm0.013\)} & \(0.319\)\,{\color{gray}\scriptsize\(\pm0.005\)} & \(0.304\)\,{\color{gray}\scriptsize\(\pm0.003\)} \\
+ & Exact set & \(\underline{0.067}\)\,{\color{gray}\scriptsize\(\pm0.003\)} & \(\mathbf{0.073}\)\,{\color{gray}\scriptsize\(\pm0.003\)} & \(0.059\)\,{\color{gray}\scriptsize\(\pm0.003\)} & \(0.054\)\,{\color{gray}\scriptsize\(\pm0.002\)} & \(0.057\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.043\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.034\)\,{\color{gray}\scriptsize\(\pm0.003\)} \\
+ & Top-5 recall & \(\mathbf{0.527}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(\mathbf{0.527}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.496\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(\underline{0.500}\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.494\)\,{\color{gray}\scriptsize\(\pm0.001\)} & \(0.463\)\,{\color{gray}\scriptsize\(\pm0.000\)} & \(0.448\)\,{\color{gray}\scriptsize\(\pm0.001\)} \\
+\bottomrule
+\end{tabular}

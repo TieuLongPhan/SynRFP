@@ -1,0 +1,9 @@
+# Direct dependencies from the Python 3.11 assay-analysis environment.
+rdkit==2026.3.6
+drfp==0.3.7
+synkit==1.6.2
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+matplotlib==3.11.2
+networkx==3.6.1
