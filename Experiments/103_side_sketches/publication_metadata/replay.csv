@@ -1,29 +1,44 @@
-family,dataset,learner,arm,metric,replay_splits,released_mean,replayed_mean,tolerance,decision
-classification,schneider_ub,MLP,D,mcc,5,0.9798133921030616,0.9798133921030616,0.003,release_replayed
-classification,schneider_ub,MLP,DU,mcc,0,0.9792678323280224,,,"released, not replayed"
-classification,schneider_b,MLP,D,mcc,5,0.955266369105686,0.9552395899911368,0.003,release_replayed
-classification,schneider_b,MLP,DU,mcc,0,0.9772547121635156,,,"released, not replayed"
-classification,tpl_ub,MLP,D,mcc,5,0.9439792853736896,0.9428039610968671,0.003,release_replayed
-classification,tpl_ub,MLP,DU,mcc,0,0.9558583785212472,,,"released, not replayed"
-classification,tpl_b,MLP,D,mcc,5,0.9407929150473484,0.9414341858371332,0.003,release_replayed
-classification,tpl_b,MLP,DU,mcc,0,0.9576915986738112,,,"released, not replayed"
-classification,uspto50k_ub,MLP,D,mcc,5,0.9824969841702076,0.9824969841702076,0.003,release_replayed
-classification,uspto50k_ub,MLP,DU,mcc,0,0.9759175028090288,,,"released, not replayed"
-classification,uspto50k_b,MLP,D,mcc,5,0.987047594110322,0.9871965728678112,0.003,release_replayed
-classification,uspto50k_b,MLP,DU,mcc,0,0.98261840015032,,,"released, not replayed"
-classification,syntemp_r0,MLP,D,mcc,5,0.9939990675402876,0.9939990675402876,0.003,release_replayed
-classification,syntemp_r0,MLP,DU,mcc,0,0.9909602035199888,,,"released, not replayed"
-classification,syntemp_r1,MLP,D,mcc,5,0.9797227161271316,0.9797227161271316,0.003,release_replayed
-classification,syntemp_r1,MLP,DU,mcc,0,0.9719665468355926,,,"released, not replayed"
-classification,syntemp_r2,MLP,D,mcc,5,0.9407472101693124,0.9406803984332224,0.003,release_replayed
-classification,syntemp_r2,MLP,DU,mcc,0,0.9217631111620402,,,"released, not replayed"
-classification,ecreact_1,MLP,D,mcc,5,0.8723952385641139,0.8743259163651407,0.003,release_replayed
-classification,ecreact_1,MLP,DU,mcc,0,0.8937186238882743,,,"released, not replayed"
-classification,ecreact_2,MLP,D,mcc,5,0.8371771070519116,0.8381134731699239,0.003,release_replayed
-classification,ecreact_2,MLP,DU,mcc,0,0.85443695581759,,,"released, not replayed"
-classification,ecreact_3,MLP,D,mcc,5,0.7872192119705462,0.7848116440541257,0.003,release_replayed
-classification,ecreact_3,MLP,DU,mcc,0,0.7983286861820129,,,"released, not replayed"
-classification,mech_1,MLP,D,mcc,5,0.9873757532144476,0.9873757532144476,0.003,release_replayed
-classification,mech_1,MLP,DU,mcc,0,0.9814211117546056,,,"released, not replayed"
-classification,mech_2,MLP,D,mcc,5,0.989799607312263,0.9897646842219798,0.003,release_replayed
-classification,mech_2,MLP,DU,mcc,0,0.9874766613647163,,,"released, not replayed"
+family,dataset,learner,arm,metric,replay_splits,released_mean,replayed_mean,tolerance,decision,score_origin,replay_split_ids,archive_alignment,archive_cpu_replay_exact
+classification,schneider_ub,MLP,D,mcc,5,0.9798133921030616,0.9798133921030616,0.003,release_replayed,,,,
+classification,schneider_ub,MLP,DU,mcc,0,0.9792678323280224,,,"released, not replayed",,,,
+classification,schneider_b,MLP,D,mcc,5,0.955266369105686,0.9552395899911368,0.003,release_replayed,,,,
+classification,schneider_b,MLP,DU,mcc,0,0.9772547121635156,,,"released, not replayed",,,,
+classification,tpl_ub,MLP,D,mcc,5,0.9439792853736896,0.9428039610968671,0.003,release_replayed,,,,
+classification,tpl_ub,MLP,DU,mcc,0,0.9558583785212472,,,"released, not replayed",,,,
+classification,tpl_b,MLP,D,mcc,5,0.9407929150473484,0.9414341858371332,0.003,release_replayed,,,,
+classification,tpl_b,MLP,DU,mcc,0,0.9576915986738112,,,"released, not replayed",,,,
+classification,uspto50k_ub,MLP,D,mcc,5,0.9824969841702076,0.9824969841702076,0.003,release_replayed,,,,
+classification,uspto50k_ub,MLP,DU,mcc,0,0.9759175028090288,,,"released, not replayed",,,,
+classification,uspto50k_b,MLP,D,mcc,5,0.987047594110322,0.9871965728678112,0.003,release_replayed,,,,
+classification,uspto50k_b,MLP,DU,mcc,0,0.98261840015032,,,"released, not replayed",,,,
+classification,syntemp_r0,MLP,D,mcc,5,0.9939990675402876,0.9939990675402876,0.003,release_replayed,,,,
+classification,syntemp_r0,MLP,DU,mcc,0,0.9909602035199888,,,"released, not replayed",,,,
+classification,syntemp_r1,MLP,D,mcc,5,0.9797227161271316,0.9797227161271316,0.003,release_replayed,,,,
+classification,syntemp_r1,MLP,DU,mcc,0,0.9719665468355926,,,"released, not replayed",,,,
+classification,syntemp_r2,MLP,D,mcc,5,0.9407472101693124,0.9406803984332224,0.003,release_replayed,,,,
+classification,syntemp_r2,MLP,DU,mcc,0,0.9217631111620402,,,"released, not replayed",,,,
+classification,ecreact_1,MLP,D,mcc,5,0.8723952385641139,0.8743259163651407,0.003,release_replayed,,,,
+classification,ecreact_1,MLP,DU,mcc,0,0.8937186238882743,,,"released, not replayed",,,,
+classification,ecreact_2,MLP,D,mcc,5,0.8371771070519116,0.8381134731699239,0.003,release_replayed,,,,
+classification,ecreact_2,MLP,DU,mcc,0,0.85443695581759,,,"released, not replayed",,,,
+classification,ecreact_3,MLP,D,mcc,5,0.7872192119705462,0.7848116440541257,0.003,release_replayed,,,,
+classification,ecreact_3,MLP,DU,mcc,0,0.7983286861820129,,,"released, not replayed",,,,
+classification,mech_1,MLP,D,mcc,5,0.9873757532144476,0.9873757532144476,0.003,release_replayed,,,,
+classification,mech_1,MLP,DU,mcc,0,0.9814211117546056,,,"released, not replayed",,,,
+classification,mech_2,MLP,D,mcc,5,0.989799607312263,0.9897646842219798,0.003,release_replayed,,,,
+classification,mech_2,MLP,DU,mcc,0,0.9874766613647163,,,"released, not replayed",,,,
+yield,bh_random,MLP,D,r2,5,0.831046992388015,0.8293588316937974,0.003,use_released,request98_release,FullCV_01;FullCV_02;FullCV_03;FullCV_04;FullCV_05,not_applicable,
+yield,bh_random,MLP,DU,r2,5,0.9517124692981108,0.94961036808072,0.003,use_released,request98_release,FullCV_01;FullCV_02;FullCV_03;FullCV_04;FullCV_05,not_applicable,
+yield,bh_random,MLP,sides,r2,0,,,,fit_missing_comparator,request103_cpu_refit,,not_applicable,
+yield,bh_published_ood,MLP,D,r2,4,0.6423421661703461,0.6360525502554608,0.003,refit_all_splits,request103_cpu_refit,Test1;Test2;Test3;Test4,not_applicable,
+yield,bh_published_ood,MLP,DU,r2,4,0.692509675481791,0.67990407571161,0.003,refit_all_splits,request103_cpu_refit,Test1;Test2;Test3;Test4,not_applicable,
+yield,bh_published_ood,MLP,sides,r2,0,,,,fit_missing_comparator,request103_cpu_refit,,not_applicable,
+yield,suzuki_random,MLP,D,r2,5,0.8483968967822223,0.8469194313231014,0.003,use_released,request98_release,random_0;random_1;random_2;random_3;random_4,not_applicable,
+yield,suzuki_random,MLP,DU,r2,5,0.8502253144507037,0.8522129370588483,0.003,use_released,request98_release,random_0;random_1;random_2;random_3;random_4,not_applicable,
+yield,suzuki_random,MLP,sides,r2,0,,,,fit_missing_comparator,request103_cpu_refit,,not_applicable,
+yield,uspto_grouped,MLP,D,r2,5,0.1097293066417945,0.108994291628381,0.003,use_released,request98_release,pubdup_f0;pubdup_f1;pubdup_f2;pubdup_f3;pubdup_f4,not_applicable,
+yield,uspto_grouped,MLP,DU,r2,5,0.1485671119917891,0.1573950275037742,0.003,refit_all_splits,request103_cpu_refit,pubdup_f0;pubdup_f1;pubdup_f2;pubdup_f3;pubdup_f4,not_applicable,
+yield,uspto_grouped,MLP,sides,r2,0,,,,fit_missing_comparator,request103_cpu_refit,,not_applicable,
+yield,ncs_cluster_ood,MLP,D,r2,4,0.2066434800898753,0.1800879759625842,0.003,refit_all_splits,request103_cpu_refit,i0_f0;i0_f1;i0_f2;i0_f3,full held-out metric replay and local artifact hashes,
+yield,ncs_cluster_ood,MLP,DU,r2,4,0.3080266832611316,0.3283459808248575,0.003,use_matched_cpu_refit,request102b_matching_cpu_archive,i0_f0;i0_f1;i0_f2;i0_f3,full held-out metric replay and local artifact hashes,True
+yield,ncs_cluster_ood,MLP,sides,r2,4,0.3758104163255497,0.3758104163255497,1e-12,use_matched_cpu_refit,request102b_matching_cpu_archive,i0_f0;i0_f1;i0_f2;i0_f3,full held-out metric replay and local artifact hashes,True

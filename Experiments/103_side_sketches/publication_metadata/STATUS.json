@@ -2,10 +2,10 @@
   "status": "partial",
   "request": 103,
   "completed": [
-    "classification"
+    "classification",
+    "yield"
   ],
   "pending": [
-    "yield",
     "barriers_grouped",
     "barriers_random"
   ],
@@ -66,17 +66,109 @@
         "cells.csv": "59dad993b503e7d45e855f8fb4a9a6c50782791002d37ea15c892edfedb7f235",
         "replay.csv": "72e5f3cae61c3cd2a963da90d6b62aba1e5f0b6c4fee560fe63179b55961bca7"
       }
+    },
+    "yield": {
+      "admission_sha256": "45bdcfcb3c3621172adf525d8c78d859accd6127aaa261156cd79e844b500b26",
+      "backend": "torch_cpu",
+      "cell_score_origins": {
+        "request102b_matching_cpu_archive": 80,
+        "request103_cpu_refit": 82,
+        "request98_release": 45
+      },
+      "cells": 207,
+      "encoding_packages": {
+        "drfp": "0.3.7",
+        "numpy": "2.4.6",
+        "pandas": "3.0.5",
+        "rdkit": "2026.3.6",
+        "synkit": "1.6.2"
+      },
+      "expanded_archive_alignment": "full held-out metric replay and local artifact hashes",
+      "expanded_archive_receipt_sha256": "d0e153aa0e00e8de4ae19972987ffaa27ac072c369b19de7615fe3935a388674",
+      "family": "yield",
+      "fit_plan_sha256": "5f1fca45740fde147e80eaf6a127200bd2d0a20d56c97a2e614271e45115495a",
+      "input_plan_sha256": "b2d6b4d450d6b759fb0188fe67a290b2f64ddc21153dfdb69c264894a532f4cf",
+      "metric": "r2",
+      "new_fit_receipts": 115,
+      "outputs_sha256": {
+        "cells.csv": "38affea7349cb6078cd3b398a0e3a0ce5795724e69aac2ad6b82196a070b272c",
+        "replay.csv": "449bc0fe3fa032add919dc5600bf550cfdf5ea1886423668fb00a3d793b17593"
+      },
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.5",
+        "rdkit": "2026.3.4",
+        "scikit-learn": "1.9.0",
+        "synkit": "1.6.0",
+        "torch": "2.13.0"
+      },
+      "replay_fit_receipts": 50,
+      "request102b_commit": "f1888fa1f54b786fef3a1813c2e0bb933793401b",
+      "request98_commit": "d7039111c8dce496ebb97a5fb7d4475ba399d33f",
+      "request_commit": "53fe99af70860227f377e5c37ad27a6789cadd0b",
+      "schema": "synrfp-request103-yield-v1",
+      "side_sketch_commit": "5fc14b64a3d683f26c10b3374990b3aebc9e7d95",
+      "source_feature_receipts": {
+        "bh_classic": {
+          "exact_D_DU_replay_rows": 3955,
+          "literal_source_positions": [],
+          "plan_sha256": "5f1fca45740fde147e80eaf6a127200bd2d0a20d56c97a2e614271e45115495a",
+          "request98_feature_sha256": "ca450d4abde7c53cff19aa847016d0995280b7376c13333a27b194e608d68716",
+          "rows": 3955,
+          "sha256": "70517a66f68c3de26f8821dcece241b489a7ee191d52bb89e93b4292439e00ab",
+          "table_sha256": "8b728455669eb474bf210e499d778cd4fb572512eb8f4635163cc4c3d11c2d09"
+        },
+        "ncs_bh": {
+          "exact_D_DU_replay_rows": 27497,
+          "literal_source_positions": [],
+          "plan_sha256": "5f1fca45740fde147e80eaf6a127200bd2d0a20d56c97a2e614271e45115495a",
+          "request98_feature_sha256": "c4a28cb709ed352b2f5592c51c0ef541a6336858cfc4439bee644b3a0114ba0a",
+          "rows": 27497,
+          "sha256": "3fa4d013a8c59b60782fad22c4e1c0c49b6e66cc198840fd60fe38601ebe6550",
+          "table_sha256": "81f69510f9e75c00a15e88dc443bf52fec9b1ceeedc6ca73be6dab9eddd012e8"
+        },
+        "suzuki_hte": {
+          "exact_D_DU_replay_rows": 5760,
+          "literal_source_positions": [],
+          "plan_sha256": "5f1fca45740fde147e80eaf6a127200bd2d0a20d56c97a2e614271e45115495a",
+          "request98_feature_sha256": "6ae82a44817d6f369886eba3d9e547de956f59ad6fb02581721cd333426cfebc",
+          "rows": 5760,
+          "sha256": "33e56b332a4ed35c1c2ebea78ba5544ec4e786615bca32587be3aaa2a81b7b32",
+          "table_sha256": "58dbb4d14c7551d5aeeeaaa88ec19bf4d2e7a727f0bbd547876686313d4e9262"
+        },
+        "uspto_yield": {
+          "exact_D_DU_replay_rows": 143535,
+          "literal_source_positions": [
+            6872,
+            92907,
+            132781
+          ],
+          "plan_sha256": "5f1fca45740fde147e80eaf6a127200bd2d0a20d56c97a2e614271e45115495a",
+          "request98_feature_sha256": "060527ec54a9a94acf649523a7d5c48bd148fd1a3a38271c61cd0dc82c7c4ab9",
+          "rows": 143535,
+          "sha256": "668d45abe3dc5345fea3a8a41ea177bbd2cb99a4803c71403e451366060aa4f0",
+          "table_sha256": "7a63083ff65e0bd1c27750d01a5204665ab919108c19748d5263521038866df8"
+        }
+      },
+      "status": "complete",
+      "target_standardization": "frozen Request 98 training mean and scale",
+      "tolerance": 0.003,
+      "verdict_exclude_datasets": [
+        "ncs_cluster_ood"
+      ],
+      "worker_sha256": "c84db0ffca028752a56abfd44c0f2a94956855428c58f459dd739fabe46d18ae"
     }
   },
   "family_receipt_sha256": {
-    "classification": "3c821c0a6fe102e75d7928400c2788d9dd62b362c5d238ffa99efa3f677c0c8b"
+    "classification": "3c821c0a6fe102e75d7928400c2788d9dd62b362c5d238ffa99efa3f677c0c8b",
+    "yield": "7a0f56b3c615f5e9d215f47fdce1810ceabdfe10b2ab4b283021eb49786ba4ba"
   },
   "outputs_sha256": {
-    "cells.csv": "28d530f7110f1cc9c5ad3e93392e6897d4fcf97446b73d5ded88d34944adc982",
-    "replay.csv": "154b9c98d2c931c8986baea65248546373e9180e75a564df1c1edc4da8582da1",
-    "datasets.csv": "b10834201a913f798f361f85e915a79f50811f205115d7bda72dba3124462de3",
-    "families.csv": "ab55a912f1328b8be7d2c0a3bb3099c029cff962ccc01baf21abb6e8ec52a04f",
-    "note.md": "39cffbe54380144735e793b33b0b21932ee2cbc47be499a255eb58ff89fd9d02"
+    "cells.csv": "83b2d93d2975cf09f9a3aff487f0d9faf93358b825ec9225f042b46f6a57cf86",
+    "replay.csv": "89632ec350c0ba539f3b8b9402b5853a45536049a4bb700b6c9ec4b9e0efa0d1",
+    "datasets.csv": "05870e56ec6cc0d673024fd4ef4a73be79c7aa97b80e218c1692bf0c244e27d3",
+    "families.csv": "032cd112c3008a8c05f1ccc73674d56df9baed9aedf694798d3cfc8f575d1d2a",
+    "note.md": "f88a9752f1390b6ef136358b945f611b29576de47c95122c0b2033dd1cbc5c5e"
   },
   "classification_admission": {
     "cpu_during_overlap": 3,

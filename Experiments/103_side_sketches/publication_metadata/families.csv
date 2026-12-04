@@ -1,2 +1,3 @@
 family,learner,datasets,mean_sides_minus_default,difference_units,favor_sides,favor_default,tied,significant_sides,significant_default,verdict
 classification,MLP,14,-0.023935419790269776,mcc,1,13,0,1,9,default supported
+yield,MLP,4,-0.005202251628793224,r2,1,3,0,0,0,default supported
