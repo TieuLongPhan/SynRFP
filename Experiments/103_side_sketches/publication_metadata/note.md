@@ -16,5 +16,6 @@ marked `released, not replayed`.
 
 - classification, MLP. Mean paired change -0.023935 mcc across 14 datasets. Verdict default supported.
 - yield, MLP. Mean paired change -0.005202 r2 across 4 datasets. Verdict default supported.
+- barriers_grouped, MLP. Mean paired change -0.591305 percent_rmse_reduction across 9 datasets. Verdict equivalent in practice.
 
 Tests use paired Wilcoxon signed ranks with Holm adjustment within each family and learner. Grouped barriers and yield endpoints with five or fewer blocks have descriptive differences. Expanded Buchwald–Hartwig pairs are averaged within each of ten iterations and excluded from the yield verdict.
