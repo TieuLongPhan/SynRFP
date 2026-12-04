@@ -11,3 +11,9 @@ are retained in that runtime. The amended run uses a new runtime directory.
 Classification replays D with the MLP and evaluates the separate-sketch arm
 with the same learner. The secondary comparison uses released D+U scores
 marked `released, not replayed`.
+
+## Family results
+
+- classification, MLP. Mean paired change -0.023935 mcc across 14 datasets. Verdict default supported.
+
+Tests use paired Wilcoxon signed ranks with Holm adjustment within each family and learner. Grouped barriers and yield endpoints with five or fewer blocks have descriptive differences. Expanded Buchwald–Hartwig pairs are averaged within each of ten iterations and excluded from the yield verdict.

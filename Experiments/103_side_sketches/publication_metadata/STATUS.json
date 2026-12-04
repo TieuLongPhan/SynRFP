@@ -1,0 +1,96 @@
+{
+  "status": "partial",
+  "request": 103,
+  "completed": [
+    "classification"
+  ],
+  "pending": [
+    "yield",
+    "barriers_grouped",
+    "barriers_random"
+  ],
+  "admission": {
+    "prerequisites": {
+      "101G": {
+        "commit": "17736df7d6facf9ee7fb1eea8a2026be7dcf1a3e",
+        "receipt_sha256": "32beba3980411f86ada41bc21af8f0f816873ce88e887b3ebf624b142f27f643",
+        "ref": "refs/heads/exp/101-review-controls"
+      },
+      "102A": {
+        "commit": "69124dd803d4e370454bf433f5e14a51891f89b6",
+        "receipt_sha256": "efd7e7efc211d3155921152a396cf92dad0fac5f07d26f0c970059fb2277adb3",
+        "ref": "refs/heads/exp/102b-frozen-results"
+      }
+    },
+    "request_commit": "53fe99af70860227f377e5c37ad27a6789cadd0b",
+    "worker_commit": "83e80f72a7872e71dff3ac45013724f3c05badbc"
+  },
+  "admission_sha256": "45bdcfcb3c3621172adf525d8c78d859accd6127aaa261156cd79e844b500b26",
+  "family_receipts": {
+    "classification": {
+      "status": "complete",
+      "family": "classification",
+      "provenance": {
+        "request": "53fe99af70860227f377e5c37ad27a6789cadd0b",
+        "admission_sha256": "d57e38ec63de61bdd1f9d7a84050f9173b89ed095d5a35e4e01aa8bfd26d85ca",
+        "device": "cpu",
+        "user_authorized_overlap": true,
+        "overlap_threads_per_worker": 1,
+        "releases": {
+          "classification_plan": "a2039c8234a4785cdf198402a0ba5c44eda63a51ecf767063d54d55195ad2130",
+          "study65_cells": "69129717a84e257228bed73293c8c49f9cd2fd58b7f39ba786df69f00b60807d"
+        },
+        "implementation_sha256": "41b1f3b7f53769f99da782d66c42224393b81eb02e80b97413c06a9a568d38ad",
+        "packages": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.5",
+          "torch": "2.13.0",
+          "scikit-learn": "1.9.0",
+          "rdkit": "2026.3.4",
+          "synkit": "1.6.0"
+        },
+        "native_sources": {
+          "44_task_preset_comparison/classification.py": "6504b9754026a00f988a01441684094761dd79042265eb06322b3bc1c9505518",
+          "51_encoder_coverage_repair/adapter.py": "a8ccde86fd7d5c96a9b883bbd84adaaebe96240f3cd1914af59cfe679bdf4684",
+          "12_validation/crxnfp_full_worker.py": "fb7d45742aa62885314f372fe5360f773e5e9cbda5e968925f4ea0eb0770c32f",
+          "20_focused_factorial/encode_factorial.py": "b9d1e1fc82b1e702bcbb2cef7c513c2b6389ed0dd23b20c520bfbe78fdc7231a"
+        },
+        "model": "MLP via the Study 44 native adapter",
+        "replay_arm": "D",
+        "secondary_arm_origin": "released, not replayed"
+      },
+      "cells": 1050,
+      "replay_decisions": 28,
+      "comparator_replay_fits": 70,
+      "outputs_sha256": {
+        "cells.csv": "59dad993b503e7d45e855f8fb4a9a6c50782791002d37ea15c892edfedb7f235",
+        "replay.csv": "72e5f3cae61c3cd2a963da90d6b62aba1e5f0b6c4fee560fe63179b55961bca7"
+      }
+    }
+  },
+  "family_receipt_sha256": {
+    "classification": "3c821c0a6fe102e75d7928400c2788d9dd62b362c5d238ffa99efa3f677c0c8b"
+  },
+  "outputs_sha256": {
+    "cells.csv": "28d530f7110f1cc9c5ad3e93392e6897d4fcf97446b73d5ded88d34944adc982",
+    "replay.csv": "154b9c98d2c931c8986baea65248546373e9180e75a564df1c1edc4da8582da1",
+    "datasets.csv": "b10834201a913f798f361f85e915a79f50811f205115d7bda72dba3124462de3",
+    "families.csv": "ab55a912f1328b8be7d2c0a3bb3099c029cff962ccc01baf21abb6e8ec52a04f",
+    "note.md": "39cffbe54380144735e793b33b0b21932ee2cbc47be499a255eb58ff89fd9d02"
+  },
+  "classification_admission": {
+    "cpu_during_overlap": 3,
+    "dispatch": "user_authorized_classification_overlap",
+    "prerequisites": {
+      "101G": {
+        "commit": "17736df7d6facf9ee7fb1eea8a2026be7dcf1a3e",
+        "receipt_sha256": "32beba3980411f86ada41bc21af8f0f816873ce88e887b3ebf624b142f27f643",
+        "ref": "refs/heads/exp/101-review-controls"
+      }
+    },
+    "request_commit": "53fe99af70860227f377e5c37ad27a6789cadd0b",
+    "scope": "classification",
+    "worker_commit": "83e80f72a7872e71dff3ac45013724f3c05badbc"
+  },
+  "classification_admission_sha256": "d57e38ec63de61bdd1f9d7a84050f9173b89ed095d5a35e4e01aa8bfd26d85ca"
+}
