@@ -238,6 +238,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=20)
     parser.add_argument("--unit")
     parser.add_argument("--overlap-classification", action="store_true")
+    parser.add_argument("--resume-from-worker", help="Retain a prior fit admission when updating publication code")
     args = parser.parse_args()
     require(1 <= args.jobs <= 26, "Use at most 26 CPU workers within the combined workstation cap")
     require(not args.overlap_classification or args.unit, "Concurrent classification requires a capped service")
@@ -245,11 +246,22 @@ def main():
     args.runtime.mkdir(parents=True, exist_ok=True)
     with (args.runtime / "queue.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        worker = git("log", "-1", "--format=%H", "--", str(EXPERIMENT / "coordinate.py"))
+        revision = git("log", "-1", "--format=%H", "--", str(EXPERIMENT / "coordinate.py"))
+        worker = revision
+        if args.resume_from_worker:
+            worker = git("rev-parse", f"{args.resume_from_worker}^{{commit}}")
+            git("merge-base", "--is-ancestor", worker, revision)
+            for path in ("ADMITTED.json", "CLASSIFICATION_ADMITTED.json"):
+                marker = args.runtime / path
+                if path == "ADMITTED.json" or marker.is_file():
+                    require(read(marker)["worker_commit"] == worker, f"Different scientific admission: {path}")
         git("merge-base", "--is-ancestor", REQUEST, worker)
-        for path in ("coordinate.py", "publish.py", "run_classification.py", "run_yield.py", "run_barriers.py"):
+        for path in ("coordinate.py", "publish.py"):
+            require(git("show", f"{revision}:{EXPERIMENT / path}") == (HERE / path).read_text().strip(),
+                    f"Uncommitted publication bytes for {path}")
+        for path in ("run_classification.py", "run_yield.py", "run_barriers.py"):
             require(git("show", f"{worker}:{EXPERIMENT / path}") == (HERE / path).read_text().strip(),
-                    f"Uncommitted worker bytes for {path}")
+                    f"Changed scientific worker bytes for {path}")
         queued_stages(args, worker)
 
 

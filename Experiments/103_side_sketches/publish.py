@@ -77,7 +77,8 @@ def family_data(runtime, family):
     require((cells[["n_train", "n_test"]] > 0).all().all(), "Invalid paired rows")
     require(set(cells.arm) == set(ARMS), "Wrong result arms")
     require(not replay.duplicated(["dataset", "arm", "learner"]).any(), "Duplicate replay")
-    expected = {(d, arm, learner) for d in cells.dataset.unique() for arm in ("D", "DU") for learner in learners}
+    replay_arms = ARMS if family == "yield" else ("D", "DU")
+    expected = {(d, arm, learner) for d in cells.dataset.unique() for arm in replay_arms for learner in learners}
     require(set(zip(replay.dataset, replay.arm, replay.learner)) == expected, "Missing comparator replay or unexpected replay")
     require(replay.metric.str.lower().eq(metric).all() and replay.decision.notna().all(), "Invalid replay decision")
     if family == "classification":
