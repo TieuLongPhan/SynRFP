@@ -55,3 +55,28 @@ In `Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v
   different and significantly worse, and every seed where the verdict differs from McNemar.
 
 Commit the runner with the outputs. Do not publish reaction-level predictions.
+
+## Amendment 1 (4 December 2026, before any bootstrap draw or test)
+
+The first run stopped at the replay check (`exp/107-feasibility-mcc-tests`, 6cd96558). All 35 MCC
+values matched, but in the Study 65 `feasibility/cells.csv` the five `synrfp_optimal` rows carry the
+`tn, fp, fn, tp` and `threshold` of the corresponding `synrfp_default` rows. Their `mcc` values agree
+with the selected models. This amendment changes only the replay check. The inputs, test, draws,
+correction, outputs and the rule that these tests replace McNemar in the figure stay as written above.
+
+Replay check, replacing the one above:
+
+- all 35 models: the recomputed MCC equals the released `mcc` to 1e-12;
+- all 35 models: the confusion counts and cutoff recomputed from the sealed `probabilities.npz` equal
+  those in the model's own sealed result and calibration receipt;
+- the 30 rows other than `synrfp_optimal`: they also equal the released `tn, fp, fn, tp` and
+  `threshold`;
+- the five `synrfp_optimal` rows: confirm that the released counts and threshold equal the default
+  rows of the same seed, and that the sealed values equal those in `replay_audit.csv` of 6cd96558.
+  Stop and report on any other difference.
+
+Do not edit the frozen Study 65 export. Record the five faulty rows and their sealed values as an
+erratum in the Request 107 outputs. If any other released file or script reads the confusion counts or
+thresholds of these five rows, list it in `note.md`.
+
+Publish the results as a further commit on `exp/107-feasibility-mcc-tests`.
