@@ -2,3 +2,4 @@ family,learner,datasets,mean_sides_minus_default,difference_units,favor_sides,fa
 classification,MLP,14,-0.023935419790269776,mcc,1,13,0,1,9,default supported
 yield,MLP,4,-0.005202251628793224,r2,1,3,0,0,0,default supported
 barriers_grouped,MLP,9,-0.5913045057998394,percent_rmse_reduction,4,5,0,0,0,equivalent in practice
+barriers_random,MLP,9,-1.8499096217994628,percent_rmse_reduction,4,5,0,0,4,default supported
