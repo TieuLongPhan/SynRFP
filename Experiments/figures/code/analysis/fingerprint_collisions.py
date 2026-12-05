@@ -1,14 +1,3 @@
-"""Distinct complete parity fingerprints at 1,024 and 2,048 bits (counting only, no model fits).
-
-For the six bond-change benchmarks and the channels D, U and D+S (WL radius 2, benchmark node and edge
-labels, parity seed 1), count exact count classes, classes whose fingerprint is shared with another
-exact class, and distinct fingerprints at both total widths. The narrower sketch is the exclusive-OR
-fold of the wider one, so equal numbers of distinct fingerprints mean that no further classes merged.
-The exact and colliding class counts are checked against data/chemistry_cases.
-
-Usage: python3 code/analysis/fingerprint_collisions.py <export of synrfp at 37cc5e64>
-Writes data/stagewise_ceiling/distinct_fingerprints.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -20,15 +9,15 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, sys.argv[1])
-from synrfp.encode.core import fingerprint_from_tokens  # noqa: E402
-from synrfp.graph.reaction import Reaction  # noqa: E402
-from synrfp.tokenizers.wl import WLTokenizer  # noqa: E402
+from synrfp.encode.core import fingerprint_from_tokens
+from synrfp.graph.reaction import Reaction
+from synrfp.tokenizers.wl import WLTokenizer
 
 ROOT = Path(__file__).resolve().parents[2]
 ECO = Path.home() / "Documents/TACsy/SynEco"
 RAW = ECO / "SynCat/Data/raw"
 MECH = ECO / "SynRFP/Experiments/data/mech31k.csv.gz"
-SOURCES = {  # file, reaction column
+SOURCES = {
     "mech_1": (MECH, "unmapped_reactions"),
     "mech_2": (MECH, "unmapped_reactions"),
     "syntemp_r1": (RAW / "Syntemp_cluster.csv.gz", "RSMI"),
@@ -82,7 +71,7 @@ def main():
                 rsmi = pd.read_csv(path, usecols=[column])[column].astype(str).tolist()
                 cache[path, column] = pool.map(encode, rsmi, chunksize=200)
             encoded = cache[path, column]
-            if endpoint == "mech_2":  # the level-2 panel drops the one class with six reactions
+            if endpoint == "mech_2":
                 level2 = pd.read_csv(path, usecols=["y2"]).y2
                 rare = level2.map(level2.value_counts()) <= 6
                 assert rare.sum() == 6

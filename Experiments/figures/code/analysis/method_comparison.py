@@ -1,12 +1,3 @@
-"""SI S7: statistical comparison of fingerprints following Ash et al. (J. Chem. Inf. Model. 2025).
-
-For every endpoint with 5 x 5 repeated cross-validation (MLP classification MCC on 14 endpoints, barrier
-RMSE on random CV for 9 datasets): repeated-measures ANOVA over the 25 shared splits, then Tukey HSD
-using the ANOVA error mean square, giving simultaneous 95% confidence intervals for every pairwise
-difference in means. Each of the two SynRFP configurations is classed against each other fingerprint
-as better, equivalent (interval contains zero) or worse. Bonferroni over the two metrics (alpha 0.025).
-Writes data/method_comparison/{pairs,summary}.csv and data/method_comparison/summary.tex.
-"""
 import sys
 from pathlib import Path
 
@@ -18,7 +9,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import conover_friedman, distinct_columns, holm  # noqa: E402
+from nonparametric import conover_friedman, distinct_columns, holm
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data"
@@ -26,11 +17,10 @@ OUT = ROOT / "data/method_comparison"
 OUT.mkdir(exist_ok=True)
 METHODS = ["synrfp_default", "synrfp_optimal", "drfp", "crxnfp", "rdkit_diff", "rdkit_struct", "rxnfp_mlm"]
 SHORT = dict(zip(METHODS, ["Default", "Selected", "DRFP", "cRXNFP", "RDKit-d", "RDKit-s", "RXNFP-MLM"]))
-ALPHA = .05 / 2                                  # Bonferroni over the two metrics
+ALPHA = .05 / 2
 
 
 def rm_anova_tukey(Y):
-    """Y: n splits x k methods. Returns F, p, MSE, df and the Tukey critical value."""
     n, k = Y.shape
     grand = Y.mean()
     ss_m = n * ((Y.mean(0) - grand) ** 2).sum()
@@ -50,11 +40,11 @@ def analyse(frame, value, task, higher_better):
     for ds, g in frame.groupby("dataset"):
         Y = g.pivot(index="unit", columns="method", values=value)[METHODS].dropna()
         F, p, mse, df_e, q = rm_anova_tukey(distinct_columns(Y)[0])
-        half = q * np.sqrt(mse / len(Y))         # simultaneous CI half-width for a difference of means
+        half = q * np.sqrt(mse / len(Y))
         means = Y.mean()
         for a, b in combinations(METHODS, 2):
             d = means[a] - means[b]
-            scale = 1.0 if higher_better else 100 / means[b]   # barriers: percent of the other method's RMSE
+            scale = 1.0 if higher_better else 100 / means[b]
             rows.append({"task": task, "dataset": ds, "a": a, "b": b, "diff": d, "low": d - half, "high": d + half,
                          "diff_scaled": d * scale, "low_scaled": (d - half) * scale, "high_scaled": (d + half) * scale,
                          "anova_p": p, "n": len(Y), "higher_better": higher_better})
@@ -69,7 +59,6 @@ pairs = pd.concat([analyse(cls, "mcc", "classification", True), analyse(bar, "rm
 
 
 def verdict(r):
-    """Outcome for method a against b: better, equivalent or worse, oriented so that 'better' is good."""
     if r.anova_p >= ALPHA or (r.low <= 0 <= r.high):
         return "equivalent"
     up = r.low > 0
@@ -91,7 +80,6 @@ for task, g in pairs.groupby("task"):
 summary = pd.DataFrame(rows)
 summary.to_csv(OUT / "summary.csv", index=False)
 
-# LaTeX table: one row per task and SynRFP configuration, cells better / equivalent / worse
 lines = [r"\begin{tabular}{@{}ll" + "c" * 5 + "@{}}", r"\toprule",
          r" & & \multicolumn{5}{c}{Endpoints better / equivalent / worse than} \\", r"\cmidrule(lr){3-7}",
          "Task & \\texttt{SynRFP} & " + " & ".join(rf"\texttt{{{SHORT[m]}}}" for m in METHODS[2:]) + r" \\", r"\midrule"]
@@ -110,9 +98,6 @@ lines += [r"\bottomrule", r"\end{tabular}"]
 print(summary.to_string())
 print("ANOVA non-significant endpoints:", pairs.groupby(["task", "dataset"]).anova_p.first().ge(ALPHA).sum())
 
-# ---------------------------------------------------------------- assumption checks and nonparametric fallback
-# Ash et al. recommend checking normality of residuals and equal variances before trusting Tukey HSD.
-# Residuals of the repeated-measures model: y_ij - mean_i(split) - mean_j(method) + grand mean.
 checks, np_rows = [], []
 for task, frame, value, hb in (("classification", cls, "mcc", True), ("barrier", bar, "rmse", False)):
     for ds, g in frame.groupby("dataset"):
@@ -123,10 +108,6 @@ for task, frame, value, hb in (("classification", cls, "mcc", True), ("barrier",
         lev_p = stats.levene(*[A[:, j] for j in range(A.shape[1])]).pvalue
         checks.append({"task": task, "dataset": ds, "shapiro_p": sw_p, "levene_p": lev_p,
                        "fails": sw_p < .05 or lev_p < .05})
-        # Nonparametric workflow of Ash et al. (their repository, ML_Regression_Comparison_nonparametric):
-        # Friedman test over the seven fingerprints on the 25 splits, then Conover's post hoc test for
-        # Friedman over all 21 pairs, Holm-corrected (scikit-posthocs posthoc_conover_friedman, p_adjust="holm";
-        # the implementation below matches it to machine precision).
         fr_p = stats.friedmanchisquare(*[A[:, j] for j in range(A.shape[1])]).pvalue
         P = conover_friedman(A)
         iu = np.triu_indices(A.shape[1], 1)

@@ -1,15 +1,3 @@
-"""SI S7.6: label-free diversity of each barrier dataset against the RMSE gap to D-MPNN.
-
-Diversity is computed from the standard SynRFP fingerprint (WL radius 2, parity, 2,048 bits, seed 1)
-of the reactions with atom maps removed, on at most 5,000 reactions per dataset (seed 0):
-  distinct  share of distinct fingerprints
-  nn_sim    mean Tanimoto similarity of each reaction to its nearest other reaction
-Inputs are the pooled benchmark datasets in SynProp (Data/cv5x5_all_v1, Data/regression for GDB7 and
-B97XD3). The RMSE ratio is barrier configuration / D-MPNN on grouped folds
-(data/benchmark_refresh/source_data). Writes data/barrier_diversity/diversity.csv, drawn by
-the manuscript barrier comparison.
-Run:  PYTHONPATH=~/Documents/TACsy/SynEco/SynRFP ~/.conda/envs/synrfp/bin/python code/analysis/barrier_diversity.py
-"""
 from pathlib import Path
 
 import numpy as np
@@ -71,6 +59,6 @@ div["rmse_ratio"] = div.dataset.map(g / dm)
 div.to_csv(ROOT / "data/barrier_diversity/diversity.csv", index=False)
 print(div.round(3).to_string())
 
-from scipy.stats import spearmanr  # noqa: E402
+from scipy.stats import spearmanr
 rho = spearmanr(div.nn_sim, div.rmse_ratio)
 print("spearman", round(rho.correlation, 3), round(rho.pvalue, 4))

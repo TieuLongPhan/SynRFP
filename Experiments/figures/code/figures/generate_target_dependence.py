@@ -1,4 +1,3 @@
-"""Verify the target-dependence releases and build their paper displays."""
 import sys
 from pathlib import Path
 
@@ -21,7 +20,7 @@ import pandas as pd
 from rdkit import Chem
 
 import style
-from molecule_plot import MMAxes, draw_mol, mol_coords  # noqa: E402
+from molecule_plot import MMAxes, draw_mol, mol_coords
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -140,8 +139,6 @@ def read_enzymemap(repo):
         (target, arm) for target in EM_TARGETS for arm in ARMS if arm != "d_pooled"
     }:
         raise ValueError("Incomplete EnzymeMap contrasts")
-    # The release contains per-fit scores and published endpoints of intervals.
-    # The group-level losses needed for a new bootstrap are held by the authors.
     accuracy = {fit_key(row): float(row["group_accuracy"]) for row in fits}
     for (target, arm), row in gains.items():
         differences = [accuracy[target, "d_pooled", seed] - accuracy[target, arm, seed]
@@ -182,7 +179,6 @@ def percentage_point_effect(row, estimate_key="gain"):
 
 
 def write_enzymemap_figure_values(path, prediction, fits):
-    """Per-seed EnzymeMap values: the training-only rule and the test errors."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as handle:
         writer = csv.writer(handle)
@@ -252,13 +248,12 @@ def primary_effects(scores, gains, em_scores, em_gains):
 
 EC_NAMES = {"1": "Oxidoreductases", "2": "Transferases", "3": "Hydrolases", "4": "Lyases",
             "5": "Isomerases", "6": "Ligases"}
-GAIN_C, LOSS_C = "#5402a4", "#6b7280"   # D+U purple, D grey, as in Fig. 1
-FIRST_C, SECOND_C = "#1b9aa6", "#e08a00"  # target the rule ranked first, and the other target
-CENTER = "#e5484d"                        # transferred group or inverted center
+GAIN_C, LOSS_C = "#5402a4", "#6b7280"
+FIRST_C, SECOND_C = "#1b9aa6", "#e08a00"
+CENTER = "#e5484d"
 
 
 def draw_reaction(cv, items):
-    """items: (kind, content, x fraction, bond length in mm); kinds are mol, text and arrow."""
     y = cv.h / 2 - .3
     for kind, content, fraction, bond in items:
         x = fraction * cv.w
@@ -276,7 +271,6 @@ def draw_reaction(cv, items):
 
 
 def read_ec_composition():
-    """Request 77: EC main class of EnzymeMap reactions that gain or lose with pooled context."""
     frame = pd.read_csv(ROOT / "data" / "case_composition" / "enzymemap_composition.csv", dtype={"label": str})
     main = frame[frame.statistic == "ec_main"].set_index("label")
     test = frame[(frame.statistic == "composition_test") & (frame.label.str.contains("main"))].iloc[0]
@@ -288,7 +282,6 @@ ARMS_SHOWN = (("d1024", "D 1,024"), ("d_rehash", "two D\nsketches"), ("d2048", "
 
 
 def violin(ax, x, values, color, width):
-    """Violin of bootstrap draws with the 95% interval as a box and the median in white."""
     body = ax.violinplot([values], positions=[x], widths=width, showextrema=False, points=200)["bodies"][0]
     body.set_facecolor(color); body.set_edgecolor(color); body.set_linewidth(.5); body.set_alpha(.32)
     low, q1, median, q3, high = np.percentile(values, [2.5, 25, 50, 75, 97.5])
@@ -306,7 +299,6 @@ def significance(ax, x, low, high, y):
 
 
 def draw_gains(ax, draws, gains, errors, targets, scale, ylim, ylabel, fmt):
-    """Reduction in test error by D+U against each other encoding, for the two targets of one dataset."""
     ax.axhline(0, color=style.TEXT, lw=.7, ls=(0, (3, 3)), zorder=1)
     for x, (arm, _) in enumerate(ARMS_SHOWN):
         for offset, (target, _, color) in zip((-.21, .21), targets):
@@ -329,7 +321,6 @@ def draw_gains(ax, draws, gains, errors, targets, scale, ylim, ylabel, fmt):
 
 
 def draw_contrast(ax, draws, targets, scale, interaction, ylim, digits):
-    """Gain of the target ranked first minus the gain of the other one, against the 2,048-bit delta."""
     first, second = targets[0][0], targets[1][0]
     values = scale * (draws[f"{first}__vs_d2048"] - draws[f"{second}__vs_d2048"])
     np.testing.assert_allclose(np.quantile(values, [.025, .975]), scale * np.asarray(interaction["interval"]))
@@ -345,7 +336,6 @@ def draw_contrast(ax, draws, targets, scale, interaction, ylim, digits):
 
 
 def red_bond(ax, positions, mol, i, j, bond):
-    """Redraw one bond of an unlabelled or terminal group in the reaction-center colour."""
     p, q = positions[i], positions[j]
     u = (q - p) / np.hypot(*(q - p))
     n = np.array([-u[1], u[0]])
@@ -357,7 +347,6 @@ def red_bond(ax, positions, mol, i, j, bond):
 
 
 def draw_transfer(cv, smiles, center, bond):
-    """A transaminase partner with the group that moves (amino or carbonyl oxygen) in red."""
     mol = Chem.MolFromSmiles(smiles)
     match = (mol.GetSubstructMatches(Chem.MolFromSmarts("[CX4;!$(C(=O)O)][NH2]"))
              or mol.GetSubstructMatches(Chem.MolFromSmarts("[CX3;!$(C(=O)O)]=O")))
@@ -370,7 +359,6 @@ def draw_transfer(cv, smiles, center, bond):
 
 
 def draw_sugar(cv, smiles, center, bond, inverted):
-    """A sugar phosphate with wedged and hashed bonds from its recorded stereocenters, one drawn in red."""
     mol, xy = mol_coords(smiles, None, False)
     stereo = Chem.Mol(mol)
     conformer = Chem.Conformer(stereo.GetNumAtoms())
@@ -402,7 +390,6 @@ def draw_sugar(cv, smiles, center, bond, inverted):
 
 
 def draw_example(cv, case, only):
-    """One held-out EnzymeMap reaction from data/chemistry_cases/case_f.csv, titled by the fingerprint that got it."""
     row = pd.read_csv(ROOT / "data" / "chemistry_cases" / "case_f.csv").set_index("case_id").loc[case]
     left, right = (side.split(".") for side in row.reaction.split(">>"))
     cv.text(5.5, cv.h - 2.2, f"Correct only with {only}", size=6.8, color=style.TEXT, ha="left", weight="bold")
@@ -499,7 +486,6 @@ def write_plot_values(path, grids, levels, controlled_gains, effects):
 
 
 def write_micro_errors(path, fits):
-    """Reaction-weighted test error (mean over seeds), beside the group-weighted error of the main analysis."""
     lines = []
     for target, tag in (("ec_level_2", "EC"), ("bond_edit_multiset", "Bond")):
         for arm, name in (("d2048", "Delta"), ("d_pooled", "Pooled")):
@@ -511,7 +497,11 @@ def write_micro_errors(path, fits):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Verify the target-dependence releases and build their paper displays."
+        )
+    )
     parser.add_argument("synrfp", type=Path)
     args = parser.parse_args()
     scores, prediction, native, gains, difference, synthetic = read_release(args.synrfp)

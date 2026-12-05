@@ -1,8 +1,3 @@
-"""SI S7.5: the nonparametric workflow of Ash et al. 2025 on the reactant-grouped folds of reagent and
-condition prediction. Friedman test over the seven fingerprints with the five folds as blocks (condition
-scores averaged over the five optimizer seeds of each fold), then Conover's post hoc test, Holm-corrected
-over the 21 pairs. Writes data/method_comparison/grouped_folds_conover.csv and prints the text numbers.
-"""
 import sys
 from pathlib import Path
 
@@ -13,7 +8,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import conover_friedman, holm  # noqa: E402
+from nonparametric import conover_friedman, holm
 
 METHODS = ["synrfp_default", "synrfp_optimal", "drfp", "crxnfp", "rdkit_diff", "rdkit_struct", "rxnfp_mlm"]
 

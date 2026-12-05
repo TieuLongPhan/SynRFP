@@ -1,5 +1,3 @@
-"""Draw molecular structures on Matplotlib axes measured in millimetres."""
-
 import matplotlib
 
 matplotlib.use("Agg")
@@ -36,14 +34,11 @@ INK, MUTED, RULE = "#1d2733", "#68727f", "#c9cfd6"
 
 
 def mix(color, t):
-    """Blend toward white by share t."""
     c = np.array(mcolors.to_rgb(color))
     return tuple(c * (1 - t) + t)
 
 
 class Canvas:
-    """A matplotlib figure whose axes are in millimetres (origin lower left)."""
-
     def __init__(self, w, h, y0=0.0):
         self.w, self.h = w, h
         self.fig = plt.figure(figsize=(w / 25.4, (h - y0) / 25.4))
@@ -105,7 +100,6 @@ class Canvas:
 
 
 def mol_coords(smiles, rotate=None, flip=False, seed=None):
-    """Lay out a SMILES or RDKit molecule, preserving existing atom order."""
     mol = (
         Chem.Mol(smiles) if isinstance(smiles, Chem.Mol) else Chem.MolFromSmiles(smiles)
     )
@@ -155,7 +149,6 @@ def atom_text(atom, show_h=True):
     return t + radical
 
 
-# Atom colours of the PhD thesis chemical style (chapters/shared/style/tokens.tex), black carbon and hydrogen.
 THESIS_ATOM_COLORS = {
     "N": "#3050F8",
     "O": "#FF0D0D",
@@ -203,10 +196,6 @@ def draw_mol(
     *,
     render=None,
 ):
-    """Draw a molecule centred at `center` in millimetres.
-
-    An optional renderer receives the prepared coordinates and atom labels.
-    """
     if coords is None or mol is None:
         mol, xy = mol_coords(smiles, rotate, flip)
     else:
@@ -236,7 +225,7 @@ def draw_mol(
     anchor = {}
     if (
         hang
-    ):  # terminal OH, NH2 and the like: the element letter sits on the atom and H points away from the bond
+    ):
         for a in mol.GetAtoms():
             i, t = a.GetIdx(), labels[a.GetIdx()]
             h = a.GetTotalNumHs()
@@ -249,7 +238,7 @@ def draw_mol(
             ):
                 continue
             nb = a.GetNeighbors()[0].GetIdx()
-            if pos[nb][0] - pos[i][0] > 0.3 * bond:  # bond arrives from the right
+            if pos[nb][0] - pos[i][0] > 0.3 * bond:
                 labels[i] = ("H" if h == 1 else f"H$_{h}$") + a.GetSymbol()
                 anchor[i] = "right"
             else:
@@ -301,7 +290,7 @@ def draw_mol(
     kek = Chem.Mol(mol)
     Chem.Kekulize(kek, clearAromaticFlags=True)
     for b in kek.GetBonds():
-        if skip and b.GetIdx() in skip:  # drawn by the caller, for example as a wedge
+        if skip and b.GetIdx() in skip:
             continue
         i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
         p, q = pos[i], pos[j]
@@ -369,8 +358,6 @@ def draw_mol(
 
 
 class MMAxes(Canvas):
-    """Draw molecules (millimetre units) on an existing, already positioned matplotlib axes."""
-
     def __init__(self, ax):
         fig = ax.figure
         box = ax.get_position()

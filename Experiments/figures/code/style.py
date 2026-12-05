@@ -1,5 +1,3 @@
-"""Shared Matplotlib style for SynRFP result figures."""
-
 from pathlib import Path
 
 import matplotlib as mpl
@@ -9,8 +7,6 @@ FONT_PREFERENCES = ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"]
 PALETTE = ["#5402a4", "#808080", "#db5b68", "#a3328c", "#ee7d4f", "#faaa35", "#1b9aa6"]
 PRIMARY, SUPERVISED, TERTIARY, MAGENTA, CORAL, SECONDARY, HIGHLIGHT = PALETTE
 PURPLE, GREY, ORANGE, TEAL = PRIMARY, SUPERVISED, SECONDARY, HIGHLIGHT
-# Colour key of the paper. Grey is D, purple U and D+U, orange S (Fig. 1). Design factors and
-# non-channel contrasts use blues, and every baseline keeps one colour in all figures.
 FACTOR_COLORS = ("#08306b", "#2f6fb5", "#7fb3d5", "#c6dbef", "#cfcfcf")
 DARK_BLUE, LIGHT_BLUE = FACTOR_COLORS[0], FACTOR_COLORS[2]
 BASELINE_COLORS = {
@@ -121,7 +117,6 @@ def violin_box(
     seed=0,
     jitter=0.16,
 ):
-    """Vertical violins with a coloured interquartile box, white median line and translucent units."""
     import numpy as np
 
     rng = np.random.default_rng(seed)
@@ -178,7 +173,6 @@ def group_separators(ax, xs):
 
 
 def letter_badge(ax, letter, x=-0.06, y=1.04, color=None):
-    """Bold lowercase panel letter, as in Fig. 1."""
     ax.text(
         x - 0.02,
         y,
@@ -205,10 +199,6 @@ def violin_units(
     seed=0,
     jitter=0.12,
 ):
-    """Violins of the units behind each score, with the interquartile range, median dot, mean diamond and units.
-
-    Samples with fewer than four units are drawn as dots with the mean only.
-    """
     import numpy as np
 
     rng = np.random.default_rng(seed)
@@ -301,10 +291,6 @@ def bars_with_dots(
     seed=0,
     zero_line=True,
 ):
-    """Violin summaries of the units behind each mean (name kept for the existing callers).
-
-    Rows without units show the mean as a diamond with its error bar.
-    """
     import numpy as np
 
     means = np.asarray(means, float)
@@ -353,12 +339,11 @@ def band(ax, x, mean, low, high, color, label=None, lw=1.1, alpha=0.22, marker=N
 
 
 def finish_figure(fig):
-    # Leave only explicit separators and reference lines.
     for ax in fig.axes:
         ax.grid(False, which="both")
 
 
-MONO_FILE = "/usr/share/fonts/lm/lmmono10-regular.otf"  # Latin Modern Mono, the \texttt face of the SI
+MONO_FILE = "/usr/share/fonts/lm/lmmono10-regular.otf"
 SOFTWARE = (
     "SynRFP",
     "SynCat",
@@ -376,7 +361,6 @@ SOFTWARE = (
 
 
 def mono_ticks(ax, axis="x"):
-    """Set software and fingerprint names among the tick labels in the typewriter face, as \\texttt in the text."""
     from matplotlib.font_manager import FontProperties
 
     if not Path(MONO_FILE).exists():
@@ -389,8 +373,6 @@ def mono_ticks(ax, axis="x"):
             )
 
 
-# One marker per method wherever symbols identify methods (matplotlib marker codes; the TikZ example
-# figures draw the same shapes). Diamonds are kept for means, so no method uses them.
 METHOD_MARKER = {
     "observed": "o",
     "synrfp_default": "s",

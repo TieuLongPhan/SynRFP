@@ -1,14 +1,3 @@
-"""EnzymeMap reaction pairs with identical signed counts and different EC classes (SI S6 figure).
-
-Checks the two illustrative pairs: identical signed WL radius-2 counts, different pooled counts, and
-records the source EC numbers. Split names follow the group rule of SynRFP 68e3784c
-(Experiments/74_context_dependence/enzymemap_cohort.py) on the candidate set before benchmark-overlap
-exclusion.
-
-Usage: python3 code/analysis/same_delta_pairs.py <export of synrfp 37cc5e64> <export of Experiments/74_context_dependence>
-       <enzymemap_v2_brenda2023.csv.gz>
-Writes data/target_dependence/source_data/same_delta_pairs.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -17,9 +6,9 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figu
 import pandas as pd
 
 sys.path[:0] = [sys.argv[1], sys.argv[2]]
-from enzymemap_cohort import assign_groups, canonical_reaction, read_candidates, reverse_key  # noqa: E402
-from synrfp.graph.reaction import Reaction  # noqa: E402
-from synrfp.tokenizers.wl import WLTokenizer  # noqa: E402
+from enzymemap_cohort import assign_groups, canonical_reaction, read_candidates, reverse_key
+from synrfp.graph.reaction import Reaction
+from synrfp.tokenizers.wl import WLTokenizer
 
 OUT = Path(__file__).resolve().parents[2] / "data/target_dependence/source_data/same_delta_pairs.csv"
 TOK = WLTokenizer(node_attrs=["element", "aromatic", "charge", "hcount"], edge_attrs=["order"])

@@ -1,14 +1,3 @@
-"""Majority-label ceiling at each stage from counts to bits (WL radius 2, benchmark node and edge labels).
-
-Stages for the signed delta D: exact counts, sign-only keys (what the unit-weight sketches see),
-parity bits at 2,048 and 1,024. For D+U: exact (D, U) counts, sign-only D with the key set of U, and
-the benchmark D+U layout of two 1,024-bit parity blocks. The ceiling is the in-sample accuracy of
-predicting the majority label of each group of identical inputs, as in SI S3.4. Reactions that the
-SynRFP parser refuses are excluded, as in the release.
-
-Usage: python3 code/analysis/stagewise_ceiling.py <endpoint> [<endpoint> ...]
-Writes data/stagewise_ceiling/<endpoint>.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -20,13 +9,13 @@ import pandas as pd
 
 SYNRFP = Path.home() / "Documents/TACsy/SynEco/SynRFP"
 sys.path.insert(0, str(SYNRFP))
-from synrfp.encode.core import fingerprint_from_tokens  # noqa: E402
-from synrfp.graph.reaction import Reaction  # noqa: E402
-from synrfp.tokenizers.wl import WLTokenizer  # noqa: E402
+from synrfp.encode.core import fingerprint_from_tokens
+from synrfp.graph.reaction import Reaction
+from synrfp.tokenizers.wl import WLTokenizer
 
 RAW = Path.home() / "Documents/TACsy/SynEco/SynCat/Data/raw"
 OUT = Path(__file__).resolve().parents[2] / "data/stagewise_ceiling"
-ENDPOINTS = {  # file, reaction column, label column
+ENDPOINTS = {
     "schneider_b": ("schneider50k_balanced", "reactions", "y"),
     "schneider_ub": ("schneider50k_unbalanced", "rxn", "y"),
     "uspto50k_b": ("USPTO_50k_balanced", "reactions", "new_class"),

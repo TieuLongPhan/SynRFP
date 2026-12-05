@@ -1,9 +1,3 @@
-"""Results 1.1 and SI S1: locality of D on reactions whose atom map pairs every atom.
-
-The locality proposition assumes a bijective atom map, so its prediction (every surviving WL token can be
-assigned to a root within k bonds of the center, an upper bound of 1) applies to that subset only.
-This splits the saved per-reaction bounds of data/locality by that property. No fits.
-"""
 import gzip
 import json
 import sys

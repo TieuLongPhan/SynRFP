@@ -1,4 +1,3 @@
-"""Standard, stereo-tagged and stereograph reaction fingerprints used by the stereochemistry checks."""
 import random
 from pathlib import Path
 
@@ -44,7 +43,6 @@ def fp_sg(rsmi):
 
 
 def fp_tag(rsmi):
-    """Standard input graph with RDKit stereo labels: chiral tag on atoms, double-bond stereo (E/Z) on bonds."""
     graphs = rsmi_to_graph(rsmi, drop_non_aam=False, use_index_as_atom_map=False)
     for g, smi in zip(graphs, rsmi.split(">>")):
         m = Chem.MolFromSmiles(smi)
@@ -52,7 +50,7 @@ def fp_tag(rsmi):
             g.nodes[a.GetIdx() + 1]["stereo"] = str(a.GetChiralTag())
         for u, v in g.edges():
             g.edges[u, v]["stereo"] = "STEREONONE"
-        for b in m.GetBonds():                       # RDKit double-bond stereo (E/Z) as an edge label
+        for b in m.GetBonds():
             u, v = b.GetBeginAtomIdx() + 1, b.GetEndAtomIdx() + 1
             if g.has_edge(u, v):
                 g.edges[u, v]["stereo"] = str(b.GetStereo())

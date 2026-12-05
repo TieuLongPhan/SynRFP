@@ -1,4 +1,3 @@
-"""Rebuild the locality plots and manuscript values from the saved per-reaction table."""
 import sys
 from pathlib import Path
 
@@ -20,12 +19,11 @@ import style
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/locality"
 FIGURE = ROOT / "figures/si/locality/bounds.pdf"
-DELTA = "#4b5563"                 # D is grey throughout, as in Fig. 1
+DELTA = "#4b5563"
 DENSITY = LinearSegmentedColormap.from_list("density", ["white", "#374151"])
 
 
 def reaction_distribution(ax, successful):
-    """Each reaction: local fraction in U against the lower bound for D."""
     hb = ax.hexbin(successful.union_fraction, successful.lower, gridsize=(34, 34), extent=(0, 1, 0, 1),
                    bins="log", cmap=DENSITY, mincnt=1, linewidths=0)
     ax.plot((0, 1), (0, 1), "--", color=style.MUTED, lw=.85)
@@ -100,7 +98,6 @@ def main():
     )
     reaction_distribution(distribution, successful)
     class_comparison(by_class, classes)
-    # Reserve the same title height for both axes before placing c at the figure margin.
     distribution.set_title(" ", loc="left", fontsize=8.4, fontweight="bold")
     by_class.set_title("d", loc="left", fontsize=8.4, fontweight="bold")
     style.finish_figure(fig)

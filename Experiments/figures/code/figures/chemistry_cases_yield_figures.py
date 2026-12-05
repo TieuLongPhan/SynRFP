@@ -1,4 +1,3 @@
-"""SI figures from SynRFP request 75: matched yield pairs (Case D) and alcohol rankings (Case E)."""
 import sys
 from pathlib import Path
 
@@ -11,13 +10,12 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-import style  # noqa: E402
-from molecule_plot import MMAxes, draw_mol  # noqa: E402
+import style
+from molecule_plot import MMAxes, draw_mol
 
 ROOT = HERE.parents[1]
 style.apply_style(7)
 
-# ------------------------------------------------------------------ Case D
 d = pd.read_csv(ROOT / "data/chemistry_cases/case_d.csv")
 rows = []
 for (cls, rid), g in d.groupby(["class", "recipe_id"]):
@@ -29,7 +27,6 @@ for (cls, rid), g in d.groupby(["class", "recipe_id"]):
                      zero=g.pred_zero_gap_arm.iloc[1] - g.pred_zero_gap_arm.iloc[0]))
 diff = pd.DataFrame(rows)
 
-# Representative pair of held-out aryl halides per class (most frequent pair).
 pair_of = {}
 for cls, g in d.groupby("class"):
     p = g.groupby("recipe_id").aryl_halide.apply(lambda x: tuple(sorted(set(x))))
@@ -65,7 +62,6 @@ for x0, cls, letter in zip(x0s, order, "abc"):
         ax.set_ylabel("Predicted difference (pp)")
     stats[cls] = (np.sqrt(((g.pooled - g.measured) ** 2).mean()), np.sqrt(((g.zero - g.measured) ** 2).mean()))
 
-# d: absolute error of the predicted difference for each matched recipe, both arms
 x0 = 146.0
 cv.text(x0 - 10, H - 3.5, "d", size=8, weight="bold", ha="left")
 cv.text(x0 + 13, H - 3.5, "Error of the difference", size=6.6, weight="bold")
@@ -80,7 +76,6 @@ ax.set(xticks=range(3), xticklabels=["Cl", "Br", "I"], xlim=(-.6, 2.6), ylabel="
 ax.set_ylim(bottom=0)
 ax.tick_params(axis="x", length=0)
 ax.spines[["top", "right"]].set_visible(False)
-# legend in the structure strip of panel d
 for j, (txt, c) in enumerate((("zero-gap delta", GREY), ("pooled context", POOL))):
     yy = H - 10.5 - j * 5
     cv.ax.add_patch(plt.Rectangle((x0 + .2, yy - 1.1), 2.4, 2.2, fc=c, alpha=.6, ec="none"))

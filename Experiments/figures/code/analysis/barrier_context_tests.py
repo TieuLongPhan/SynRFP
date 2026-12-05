@@ -1,12 +1,3 @@
-"""SI S3.3.2 and S4.4: paired tests on the barrier datasets.
-
-1. D+U against D at the default design (WL radius 2, parity, 2,048 bits) on identical splits. D scores come
-   from the barrier cells released before D+U became the barrier default (commit 7615e4d~1) and are saved in
-   data/barrier_context/. Wilcoxon signed-rank over the 25 random-CV splits, Holm-corrected over the nine
-   datasets. The five grouped folds are too few for this test, so only the number of folds won is recorded.
-2. Grouped against random-CV mean RMSE of each fingerprint, Wilcoxon signed-rank over the nine datasets,
-   Holm-corrected over the six distinct fingerprints.
-"""
 import sys
 from pathlib import Path
 
@@ -18,7 +9,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import holm  # noqa: E402
+from nonparametric import holm
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data/barrier_eval_cells.csv"

@@ -1,5 +1,3 @@
-"""Verify the released barrier scores and calculate descriptive contrasts."""
-
 import numpy as np
 import pandas as pd
 
@@ -22,7 +20,6 @@ def require(condition, message):
 
 
 def compare_tables(left, right, keys, columns, message):
-    """Require the same unique keys, scores and provenance across two ledgers."""
     left = left.set_index(keys, verify_integrity=True).sort_index()[columns]
     right = right.set_index(keys, verify_integrity=True).sort_index()[columns]
     try:
@@ -118,7 +115,6 @@ def repeat_scores(scores, release, references):
 
 
 def summarize_effects(paired, methods):
-    """Positive reductions favour the first method; repeat ranges describe spread."""
     dmpnn_best = paired.dmpnn__rmse.lt(
         paired[[f"{method}__rmse" for method in methods]].min(axis=1)
     )

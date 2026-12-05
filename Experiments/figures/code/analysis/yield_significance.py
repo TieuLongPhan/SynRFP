@@ -1,13 +1,3 @@
-"""SI S4: within-panel comparison of the seven fingerprints on yield (R2).
-
-Friedman test followed by Conover's post hoc test, Holm-corrected over the 21 pairs, as for the other
-resampled scores. Blocks are the splits of each panel; the expanded Buchwald-Hartwig cluster holdouts use
-the ten iteration means of four holdouts. The same tests are applied to the random forest of request 93,
-where the SynRFP default column is D+U from request 105
-(data/yield_default/rf_cells.csv). Also prints the Default against Selected
-p-values and the MLP tests with all 40 cluster holdouts as blocks. Writes
-data/method_comparison/yield_conover.csv and yield_rf_conover.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -18,14 +8,13 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import conover_friedman, holm  # noqa: E402
+from nonparametric import conover_friedman, holm
 
 ROOT = HERE.parents[1]
 METHODS = ["synrfp_default", "synrfp_optimal", "drfp", "crxnfp", "rdkit_diff", "rdkit_struct", "rxnfp_mlm"]
 
 
 def tests(cells, task, label):
-    """Rows for each SynRFP column against each other fingerprint, and the Default against Selected p-value."""
     rows, pairs = [], {}
     for protocol, g in cells.groupby("protocol"):
         Y = g.pivot_table(index="split", columns="method", values="r2")[METHODS]
@@ -52,7 +41,6 @@ def tests(cells, task, label):
 
 
 def iteration_means(cells, column):
-    """Relabel the 40 cluster holdouts by their iteration, so that the pivot averages four holdouts."""
     cells = cells.copy()
     cluster = cells[column].str.contains("cluster")
     cells.loc[cluster, "split"] = cells.loc[cluster, "split"].str.split("_").str[0]
@@ -66,7 +54,7 @@ tests(mlp[mlp.protocol.str.contains("cluster")], "yield", "MLP, 40 cluster holdo
 
 forest = pd.read_csv(ROOT / "data/yield_learner/cells.csv")
 forest = forest[forest.learner.eq("rf_regressor") & forest.representation.isin(METHODS[1:])]
-default = pd.read_csv(ROOT / "data/yield_default/rf_cells.csv").assign(representation="synrfp_default")  # D+U
+default = pd.read_csv(ROOT / "data/yield_default/rf_cells.csv").assign(representation="synrfp_default")
 forest = pd.concat([forest, default[forest.columns]], ignore_index=True)
 forest = forest.rename(columns={"panel": "protocol", "representation": "method"})
 rf = tests(iteration_means(forest, "protocol"), "yield_rf", "Random forest")

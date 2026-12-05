@@ -1,14 +1,3 @@
-"""SI S7.4 and S8.4: SN2-type barrier reactions with an empty signed delta, and what the configured
-stereograph (SynKit 1.7.0) does with them.
-
-Input: the public SN2, E2/SN2 and E2 barrier sets (atom-mapped SMILES, column AAM, barrier ea), read
-from the local SynProp copies (SYNPROP below). Atom maps are removed before encoding, as in the
-benchmark. Standard input: WL radius 2, parity, 2,048 bits, seed 1. Stereograph: as in
-code/analysis/stereo_ecreact_check.py (WL radius 6, parity, 1,024 bits, seed 1).
-Run:  PYTHONPATH=~/Documents/TACsy/SynEco/SynRFP:~/Documents/TACsy/SynEco/SynKit \
-      ~/.conda/envs/synrfp/bin/python code/analysis/sn2_empty_delta.py
-Writes data/stereo_example/sn2_empty_delta.csv.
-"""
 import glob
 from pathlib import Path
 
@@ -17,7 +6,7 @@ import pandas as pd
 from rdkit import Chem
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stereo_fingerprints import fp_sg, fp_std  # noqa: E402
+from stereo_fingerprints import fp_sg, fp_std
 
 ROOT = Path(__file__).resolve().parents[2]
 SYNPROP = Path.home() / "Documents/TACsy/SynEco/SynProp/Data/benchmarks"

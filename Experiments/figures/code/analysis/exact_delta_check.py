@@ -1,4 +1,3 @@
-"""Summarize equality of pre-sketch WL count differences on the E1 screens."""
 import sys
 from pathlib import Path
 
@@ -32,7 +31,6 @@ def has_variation(rows, field):
 
 
 def within_class_sd(groups, target):
-    """Pooled within-class sample SD in the source yield units."""
     sse = []
     dof = 0
     for rows in groups.values():
@@ -126,7 +124,11 @@ def check_records(features, records):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Summarize equality of pre-sketch WL count differences on the E1 screens."
+        )
+    )
     parser.add_argument("--synrfp-repo", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     args = parser.parse_args()

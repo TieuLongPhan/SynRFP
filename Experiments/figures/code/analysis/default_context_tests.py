@@ -1,20 +1,3 @@
-"""SI S4.1, S4.3 and S7: paired tests that the main text relies on.
-
-1. Yield R2, D+U against D at the default design, from the paired refit of SynRFP request 98
-   (data/default_context/yield_cells.csv). The 40 expanded Buchwald-Hartwig holdouts enter as ten iteration
-   means. Wilcoxon signed-rank, Holm-corrected over the five panels.
-2. Classification MLP MCC, D+U (the selected classification design, WL radius 2, parity) against D (default)
-   on the 25 shared grouped partitions. Wilcoxon signed-rank, Holm-corrected over the 14 benchmarks.
-3. Condition ranking within held-out Buchwald-Hartwig substrate pairs. Per-holdout results are averaged to ten
-   iteration means weighted by pairs. Wilcoxon signed-rank tests compare top-1 success with ranking recipes by
-   their training mean (success rate for classifiers), and mean within-pair Spearman correlation with zero,
-   each Holm-corrected over the 15 model and learner combinations.
-
-4. Yield R2, D+U against D at the default radius under the random forest (D from request 93, D+U from
-   request 105), with the units and correction of 1.
-
-Writes data/default_context/{yield,forest_yield,classification,ranking}_tests.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -25,7 +8,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import holm  # noqa: E402
+from nonparametric import holm
 
 ROOT = HERE.parents[1]
 OUT = ROOT / "data/default_context"
@@ -78,7 +61,6 @@ finish(rows, "classification")
 
 mlp = pd.read_csv(ROOT / "data/yield_ood/condition_ranking.csv").assign(learner="released_mlp")
 clf = pd.read_csv(ROOT / "data/yield_learner/classifier_ranking.csv")
-# D+U, the default yield design, from request 105
 du_reg = pd.read_csv(ROOT / "data/yield_default/condition_ranking.csv").query("method == 'DU'").assign(learner="released_mlp")
 du_clf = pd.read_csv(ROOT / "data/yield_default/classifier_ranking.csv").query("method == 'DU'")
 both = pd.concat([mlp, clf, du_reg[mlp.columns], du_clf[clf.columns]], ignore_index=True)

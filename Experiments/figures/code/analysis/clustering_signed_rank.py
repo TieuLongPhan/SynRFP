@@ -1,6 +1,3 @@
-"""SI S4.2: Wilcoxon signed-rank tests across the clustering benchmarks (mean AMI per benchmark, the three
-ECReact levels averaged into one, ten blocks),
-selected and default SynRFP configurations against each other fingerprint, Holm-corrected over five."""
 from pathlib import Path
 
 import sys
@@ -11,7 +8,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nonparametric import merge_ecreact  # noqa: E402
+from nonparametric import merge_ecreact
 SRC = ROOT / "data/benchmark_refresh/source_data"
 OTHERS = ["drfp", "crxnfp", "rdkit_diff", "rdkit_struct", "rxnfp_mlm"]
 

@@ -1,17 +1,3 @@
-"""SI S5 figures on substrate context in the combinatorial yield screens.
-
-figures/si/yield_context_splits.pdf (S5.2)
-  a,b  Change in R2 from pooled context against two delta sketches on every split of the first analysis,
-       grouped precursor holdouts against random splits, for each recipe placement with and without
-       condition indicators (data/context_attribution/source_data/paired.csv).
-figures/si/yield_context_panels.pdf (S5.1)
-  a    R2 of D+U minus R2 of D under the MLP at the default design (data/default_context/yield_cells.csv).
-  b    Change in R2 over the delta when half its bits go to U or S, yield configuration, random forest
-       (data/yield_learner/cells.csv).
-  c    D+U minus D+S on the same splits. Marks of b and c come from code/analysis/context_significance.py.
-  d    AUROC of success classifiers on substrate pairs absent from training and on all test reactions,
-       iteration means (data/unseen_substrate).
-"""
 import sys
 from pathlib import Path
 
@@ -19,12 +5,12 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figu
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import pandas as pd  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
-import style  # noqa: E402
+import style
 
 ROOT = HERE.parents[1]
 FIG = ROOT / "figures/si"

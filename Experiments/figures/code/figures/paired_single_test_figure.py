@@ -1,13 +1,3 @@
-"""SI S4.5 figure: SynRFP and the other fingerprints on feasibility, reagent and condition prediction.
-
-a, expert feasibility MCC over five training seeds. b,c, reagent and condition micro-F1 on the five
-reactant-grouped folds. d,e, the same on the native test sets over five training seeds. Above each other
-fingerprint, one line per SynRFP configuration gives the test outcome. On the single test sets (a,d,e)
-these are the numbers of seeds on which that configuration was significantly better and worse in the
-paired tests (paired bootstrap of MCC from request 107 for feasibility, paired bootstrap of micro-F1 from
-request 93 part D otherwise). On grouped folds (b,c) it is the Conover test after Friedman
-(code/analysis/grouped_fold_tests.py). Writes figures/si/benchmark/paired_single_test.pdf.
-"""
 import sys
 from pathlib import Path
 
@@ -18,8 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-import style  # noqa: E402
-from refresh_figures import SELECTED_BLUE, bar_color, panel_heading  # noqa: E402
+import style
+from refresh_figures import SELECTED_BLUE, bar_color, panel_heading
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data/benchmark_refresh/source_data"
@@ -37,7 +27,6 @@ POS = [0, 1, 2.5, 3.5, 4.5, 5.5, 6.5]
 
 
 def seed_samples(task, test):
-    """Per-seed micro-F1 on a native test set, as scored in the paired tests."""
     sub = paired[(paired.task == task) & (paired.test == test)]
     out = [sub[(sub.fingerprint == m) & (sub.baseline == OTHERS[0])].sort_values("seed").score_fingerprint for m in CONFIGS]
     out += [sub[(sub.fingerprint == CONFIGS[0]) & (sub.baseline == m)].sort_values("seed").score_baseline for m in OTHERS]
@@ -95,7 +84,7 @@ H = 87
 fig, axes = plt.subplots(2, 3, figsize=(176 / 25.4, H / 25.4))
 fig.subplots_adjust(left=.065, right=.998, bottom=10 / H, top=1 - 8.8 / H, wspace=.3, hspace=.46)
 colors = [bar_color(m) for m in METHODS]
-bottom, top = axes[1, 0].get_position(), axes[0, 0].get_position()      # a takes both rows of the first column
+bottom, top = axes[1, 0].get_position(), axes[0, 0].get_position()
 axes[1, 0].remove()
 axes[0, 0].set_position([top.x0, bottom.y0, top.width, top.y1 - bottom.y0])
 for letter, (row, col, title, ylabel, samples, mark) in PANELS.items():
@@ -105,7 +94,7 @@ for letter, (row, col, title, ylabel, samples, mark) in PANELS.items():
     style.group_separators(ax, [1.75])
     low, high = min(v.min() for v in samples), max(v.max() for v in samples)
     span = high - low
-    stretch = ax.get_position().height / axes[0, 1].get_position().height   # keeps the marks equally spaced
+    stretch = ax.get_position().height / axes[0, 1].get_position().height
     ax.set_ylim(low - .06 * span, high + .36 * span / stretch)
     for x, other in zip(POS[2:], OTHERS):
         for line, (conf, color) in enumerate(zip(CONFIGS, (bar_color(CONFIGS[0]), SELECTED_BLUE))):

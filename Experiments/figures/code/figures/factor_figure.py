@@ -1,11 +1,3 @@
-"""SI Fig. S3: contribution of each factor of the 72-configuration factorial (figures/si/benchmark/factor_spread.pdf).
-
-a  Share of between-configuration score variance per factor and task (source_data/construction_variance.csv).
-b  Spread of the mean rank between the worst and best level of each factor, with the best level named
-   (source_data/factorial_levels.csv).
-c-i  Mean rank of every configuration for each task as a surface (source_data/factorial_construction_rank.csv).
-Tasks are rows in panels a and b so that each task reads across.
-"""
 import sys
 from pathlib import Path
 
@@ -13,25 +5,24 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figu
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from scipy.ndimage import zoom  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+from scipy.ndimage import zoom
 
 HERE = Path(__file__).resolve().parent
-import style  # noqa: E402
+import style
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data"
 OUT = ROOT / "figures/si/benchmark/factor_spread.pdf"
 TASKS = ["classification", "clustering", "yield", "barrier", "feasibility", "reagent", "condition"]
-# factor key, label, colour, levels in factorial_levels.csv
 FACTORS = [("mode", "Side combination", style.FACTOR_COLORS[0], ("D", "U", "D+U", "D+S")),
            ("tokenizer", "Tokenizer", style.FACTOR_COLORS[1], ("WL", "Morgan", "Path")),
            ("sketch", "Sketch", style.FACTOR_COLORS[2], ("Parity", "MinHash", "CWS")),
            ("radius", "Radius", style.FACTOR_COLORS[3], ("r2", "r3"))]
-INTERACTIONS = "#cfcfcf"   # factor colours match main Fig. 2a
+INTERACTIONS = "#cfcfcf"
 SHORT = {"Morgan": "Mo", "Path": "Pa", "Parity": "P", "MinHash": "M", "CWS": "C"}
 
 
@@ -40,14 +31,13 @@ TITLES = ("Classification", "Clustering", "Yield", "Barriers", "Feasibility", "R
 
 
 def landscapes(fig):
-    """c-i: one rank surface per task. Facets are linear, so no surface passes a measured rank."""
     ranks = pd.read_csv(SRC / "factorial_construction_rank.csv")
     ranks = ranks.set_index(["task", "tokenizer", "radius", "sketch", "mode"])["rank"]
     cols = [(t, r) for t in ("wl", "morgan", "path") for r in (2, 3)]
     rows = [(m, k) for m in ("delta", "union", "delta_union", "roles") for k in ("parity", "minhash", "cw")]
     grid = fig.add_gridspec(2, 4, left=0, right=.975, bottom=-.07, top=1.12, wspace=0, hspace=-.42)
     for i, (task, title) in enumerate(zip(TASKS, TITLES)):
-        q = 72 - np.array([[ranks.loc[task, t, r, k, m] for t, r in cols] for m, k in rows])  # higher is better
+        q = 72 - np.array([[ranks.loc[task, t, r, k, m] for t, r in cols] for m, k in rows])
         ax = fig.add_subplot(grid[i // 4, i % 4], projection="3d")
         fine = zoom(q, 6, order=1)
         gx, gy = np.meshgrid(np.linspace(0, 5, fine.shape[1]), np.linspace(0, 11, fine.shape[0]))
@@ -92,7 +82,6 @@ def figure(out=OUT):
     y = np.arange(len(TASKS))
     names = [t.capitalize() for t in TASKS]
 
-    # a: variance share, stacked to 100%
     ax = fig.add_subplot(gs[0])
     left = np.zeros(len(TASKS))
     for key, label, color, _ in FACTORS + [("interactions", "Interactions", INTERACTIONS, ())]:
@@ -110,7 +99,6 @@ def figure(out=OUT):
     ax.tick_params(axis="y", length=0)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # b: rank spread per factor, best level named; task rows shared with a
     ax = fig.add_subplot(gs[1])
     h = .21
     for k, (_, label, color, levs) in enumerate(FACTORS):

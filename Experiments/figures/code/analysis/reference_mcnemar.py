@@ -1,7 +1,3 @@
-"""SI S4.5: exact McNemar tests of the default SynRFP design against SynCat (feasibility accuracy, training
-seed 1) and T5Chem (exact reagent set, seed 42), from the saved counts of reactions that only one of the
-two models got right. Writes data/neural_comparison/reference_mcnemar.csv.
-"""
 from pathlib import Path
 
 import pandas as pd

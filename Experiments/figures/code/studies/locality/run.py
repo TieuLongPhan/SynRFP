@@ -1,5 +1,3 @@
-"""Recompute the manuscript's WL locality bounds from the mapped Mech31k rows."""
-
 import argparse
 import json
 from collections import deque
@@ -22,7 +20,6 @@ TOKENIZER = WLTokenizer(
 
 
 def center_maps(reactants, products):
-    """Positive map IDs whose bonds, hydrogen counts, or charges change."""
     unmapped = count(-1, -1)
 
     def signatures(graph):
@@ -59,7 +56,6 @@ def center_maps(reactants, products):
 
 
 def local_occurrences(graph, center):
-    """Mark each token occurrence whose root is within its own radius of the center."""
     distances = {i: 0 for i, atom in graph.nodes.items() if atom["atom_map"] in center}
     queue = deque(distances)
     while queue:
@@ -173,7 +169,12 @@ def verify(frame, classes, summary):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Recompute the manuscript's WL locality bounds from the mapped Mech31k "
+            "rows."
+        )
+    )
     parser.add_argument("--mech31k", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)

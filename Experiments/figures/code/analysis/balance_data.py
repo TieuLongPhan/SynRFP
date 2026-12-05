@@ -1,15 +1,3 @@
-"""Source data for the SI figure on recorded reagents (data/balance_effect/).
-
-Copies the score, count and per-class recall tables of SynRFP Experiments/96_balance_effect and recounts,
-from the row-aligned inputs, which classes share exact signed counts once the recorded reagents are also
-written on the product side.
-
-The returned class_recall.csv numbers the Schneider classes by the string order of the original labels
-("0", "1", "10", ...) but attaches names in numeric order. The names are reassigned here, and the recoding
-is checked against every example row that the request returned.
-
-Usage: python3 code/analysis/balance_data.py --synrfp <SynRFP checkout>
-"""
 import sys
 from pathlib import Path
 
@@ -27,9 +15,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "data/balance_effect"
 RESULT = "2da87407"
-INPUTS = "5711eb54"                                       # request commit, tagged archive/request/96-balance-effect
+INPUTS = "5711eb54"
 FOLDER = "Experiments/96_balance_effect"
-ORDER = sorted(map(str, range(50)))                      # recoded label -> original Schneider label
+ORDER = sorted(map(str, range(50)))
 
 
 def show(repo, ref, name):
@@ -86,7 +74,6 @@ def main(repo):
     pd.DataFrame([{"classes": " / ".join(names.loc[list(k), "name"]), "rows": v}
                   for k, v in pairs.most_common()]).to_csv(OUT / "mixed_class_groups.csv", index=False)
 
-    # example pair: identical signed counts after copying, different classes
     a, b = position("sch_1055"), position("sch_13406")
     assert keys[a] == keys[b] and table.y.iloc[a] != table.y.iloc[b]
     assert signed_counts(table.rxn_ub.iloc[a]) != signed_counts(table.rxn_ub.iloc[b])

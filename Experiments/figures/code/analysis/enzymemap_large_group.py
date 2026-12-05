@@ -1,11 +1,3 @@
-"""Describe the largest EnzymeMap test group (counting only, no model fits).
-
-Run inside a directory holding enzymemap_cohort.py, audit_quantumpioneer_graphs.py, audit_inputs.py and
-inputs/enzymemap_v2_brenda2023.csv.gz exported from SynRFP 832e158, Experiments/74_context_dependence.
-On 2026-12-04 this gave 14,847 source test rows in 446 groups (release: 14,744 in 441, the difference
-coming from the local environment) and a largest group of 13,174 rows (release: 13,120) with 68
-product scaffold keys, 15 of them acyclic.
-"""
 from collections import Counter
 from enzymemap_cohort import read_candidates, assign_groups
 c,_ = read_candidates('enzymemap_v2_brenda2023.csv.gz', 12)

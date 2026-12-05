@@ -1,13 +1,3 @@
-"""Main figure: how the way a reaction is written changes what subtraction keeps.
-
-a     One real Schneider pair whose signed counts differ or agree with where the acid is written.
-b     Schneider MCC of D and D+U with the recorded reagents among the reactants only, on both sides or deleted,
-      for the MLP and 5-nearest neighbors.
-c     Recall with D of all 50 classes for both placements.
-d     Class pairs that share signed counts with the reagents on both sides, which also keys c.
-e, f  An imidazole arylation screen with the ligand written in two places.
-Reads the paper data and the pinned recording-study fold scores. Writes figures/main/recording_external.pdf.
-"""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -24,12 +14,25 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-import style  # noqa: E402
-from molecule_plot import MMAxes, draw_mol, mix  # noqa: E402
+import style
+from molecule_plot import MMAxes, draw_mol, mix
 
 ROOT = Path(__file__).resolve().parents[2]
 BAL = ROOT / "data/balance_effect"
-parser = argparse.ArgumentParser(description=__doc__)
+parser = argparse.ArgumentParser(
+    description=(
+        "Main figure: how the way a reaction is written changes what subtraction "
+        "keeps.\n\na     One real Schneider pair whose signed counts differ or agree "
+        "with where the acid is written.\nb     Schneider MCC of D and D+U with the "
+        "recorded reagents among the reactants only, on both sides or deleted,"
+        "\n      for the MLP and 5-nearest neighbors.\nc     Recall with D of all 50 "
+        "classes for both placements.\nd     Class pairs that share signed counts "
+        "with the reagents on both sides, which also keys c.\ne, f  An imidazole "
+        "arylation screen with the ligand written in two places.\nReads the paper "
+        "data and the pinned recording-study fold scores. Writes "
+        "figures/main/recording_external.pdf.\n"
+    )
+)
 parser.add_argument("--synrfp", type=Path)
 args = parser.parse_args()
 
@@ -48,12 +51,10 @@ def recording_fold_scores():
 
 
 style.apply_style(7)
-D_C, DU_C = "#9ca3af", style.PRIMARY      # grey for D, purple for D+U
+D_C, DU_C = "#9ca3af", style.PRIMARY
 H = 180.0
-# One grid for all panels: letters at LETTER_L or LETTER_R, left-column axes from L0 to L1 and
-# right-column axes ending at R1. Panels with long row labels (b, f) share the left edge RL.
 LETTER_L, LETTER_R, L0, L1, RL, R1 = .9, 115.0, 29.0, 103.0, 143.0, 173.0
-UP = 12.0                                 # offset of panels a to d above the imidazole screen
+UP = 12.0
 fig = plt.figure(figsize=(176 / 25.4, H / 25.4))
 place = lambda x, y, w, h: fig.add_axes([x / 176, (y + UP) / H, w / 176, h / H])
 
@@ -68,9 +69,8 @@ def clean(ax):
     ax.tick_params(labelsize=6)
 
 
-# a: atoms whose environments survive subtraction, from code/analysis/recording_highlights.py
 marks = json.loads((BAL / "highlight_atoms.json").read_text())["cases"]
-LOST, KEPT_GAIN, GONE = "#D1332E", "#009E73", "#9aa3ad"   # lost and gained as in the SI schematics
+LOST, KEPT_GAIN, GONE = "#D1332E", "#009E73", "#9aa3ad"
 cv = MMAxes(place(0, 104, 112, 59))
 kw = dict(bond=5.6, lw=.85, fontsize=6.8, label_scale=.48, thesis_colors=True)
 ACID = "H$_2$SO$_4$"
@@ -78,7 +78,6 @@ box = lambda color: dict(boxstyle="round,pad=.25", fc=mix(color, .72), ec="none"
 
 
 def molecule(entry, center, color):
-    """Draw one molecule with its surviving atoms haloed and the rest in grey."""
     count = len(entry["elements"])
     kept = {node - 1 for node in entry["marked"]}
     draw_mol(cv, entry["smiles"], center, halo={i: color for i in kept}, halo_r=2.3,
@@ -113,7 +112,6 @@ for x, color, label in ((5, LOST, "lost, in D"), (35, KEPT_GAIN, "gained, in D")
     cv.ax.plot([x], [2.0], "o", ms=5.5, color=mix(color, .5), mew=0)
     cv.text(x + 2.6, 2.0, label, size=6.2, color=style.TEXT, ha="left")
 
-# b: the 25 test folds behind each score (five repeats of five scaffold-grouped folds)
 ARMS = (("ub", "reactant side"), ("ub_copy", "both sides"), ("ub_removed", "deleted"))
 s = pd.read_csv(BAL / "summary.csv")
 s = s[s.row_type.eq("score") & s.scope.eq("full") & s.dataset.eq("schneider")].set_index(["learner", "arm", "mode"])
@@ -147,8 +145,6 @@ for j, (learner, name) in enumerate((("mlp", "MLP"), ("knn", "5-nearest neighbor
         ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (D_C, DU_C)], labels=["D", "D+U"],
                   loc="lower center", bbox_to_anchor=(.5, .98), ncol=2, fontsize=6.4, frameon=False, handlelength=1)
 
-# c: recall with D of all 50 classes before and after the reagents are written on both sides, marked by
-# the class pairs whose signed counts then coincide
 recall = pd.read_csv(BAL / "class_recall.csv")
 recall = recall[recall["mode"].eq("delta") & recall.learner.eq("mlp")]
 recall = recall.pivot(index="class_name", columns="arm", values="recall")[["ub", "ub_copy"]]
@@ -162,9 +158,9 @@ PAIRS = (("Methyl esterification / Fischer-Speier esterification", "o", "#D1332E
          ("Bromo Suzuki coupling / Bromo Suzuki-type coupling", "s", "#0f766e"),
          ("Hydroxy to methoxy / Methoxy to hydroxy", "^", "#d97706"),
          ("Iodo N-alkylation / Methylation", "D", "#1d4ed8"))
-SIDE = 55.0                                                    # height of c (mm)
-CR = 112.0                                                     # right edge of the plots of c and e
-CL = 12.0                                                      # left edge of the plots of c and e
+SIDE = 55.0
+CR = 112.0
+CL = 12.0
 ax = place(CL, 36, CR - CL, SIDE)
 lim = (.69, 1.015)
 ax.plot(lim, lim, color=style.TEXT, lw=.7, ls=(0, (3, 3)), zorder=1)
@@ -185,7 +181,6 @@ ax.set_xlabel("Recall, reagents on reactant side", fontsize=6.4, labelpad=1)
 ax.set_ylabel("Recall, reagents on both sides", fontsize=6.4, labelpad=1)
 clean(ax)
 
-# d: the reactions whose signed counts also occur under the partner class of each pair, which also keys c
 SHORT = ("Methyl / Fischer\u2013Speier esterification", "Bromo Suzuki / Suzuki-type coupling",
          "Hydroxy to methoxy / reverse", "Iodo N-alkylation / methylation", "Four other pairs")
 KW = R1 - LETTER_R
@@ -208,7 +203,6 @@ for x, y_, letter, text in ((LETTER_L, 164, "a", "Where the acid is written"),
                             (LETTER_L, 96, "c", "Recall of each class with D"),
                             (LETTER_R, 96, "d", "Reactions with a shared D")):
     title(x, y_, letter, text)
-# e, f: an independent imidazole arylation screen with the ligand recorded in two places, same 25 outer folds
 EXT = ROOT / "data/external_sources"
 rmse = {}
 for place_key, stem in (("reactant", "primary"), ("both", "sensitivity")):

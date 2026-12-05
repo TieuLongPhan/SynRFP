@@ -1,4 +1,3 @@
-"""Build the benchmark figures from the published SynRFP result ledgers."""
 import sys
 from pathlib import Path
 
@@ -24,10 +23,10 @@ from refresh_figures import make_figures
 ROOT = Path(__file__).resolve().parents[2]
 COMMIT = "37cc5e64e6345696592d807a9c3cde5d13426a6e"
 BARRIER_COMMIT = "55181ba9058380404144dc70ea5743f53962e3a0"
-GROUPED_COMMIT = "445dcf5119cf4580753eb57d32c207362bb2a301"      # matched Cyclo and GDB7 grouped D-MPNN scores
+GROUPED_COMMIT = "445dcf5119cf4580753eb57d32c207362bb2a301"
 GROUPED_PATH = "72_completed_references/publication_metadata/20261123/dmpnn/grouped_cyclo_gdb7"
 EXPERIMENTS = "Experiments"
-YIELD_CONTEXT_COMMIT = "d7039111"                              # request 98: D+U at the default design on yield
+YIELD_CONTEXT_COMMIT = "d7039111"
 YIELD_CONTEXT = "98_continuous_default"
 CONTEXT_CONFIG = "synrfp-wl-r2-b2048-parity-delta_union"
 MAIN = "65_default_optimal/publication_metadata/default_optimal_v1"
@@ -56,7 +55,6 @@ YIELD_PANELS = {
     "ncs_cluster_ood": "BH cluster OOD", "uspto_patent_publication_duplicate_connected": "USPTO grouped",
 }
 
-# These are the identities of an evaluation in each published cell ledger.
 CELL_KEYS = {
     "classification": ["dataset", "model", "repeat", "fold"],
     "clustering": ["dataset", "population", "seed"],
@@ -106,14 +104,11 @@ class Release:
 
 
 def copy_selected_as_default(frame):
-    """Barriers: the selected design is the D+U default, so the default arm is the selected arm."""
     selected = frame[frame.method == METHODS[1]].assign(method=METHODS[0])
     return pd.concat([frame[frame.method != METHODS[0]], selected], ignore_index=True)
 
 
 class YieldContext:
-    """Yield scores of D+U at the default design, fitted on the released partitions."""
-
     def __init__(self, checkout):
         release = Release(checkout, YIELD_CONTEXT_COMMIT)
         receipt = release.json(f"{YIELD_CONTEXT}/COMPLETE.json")
@@ -139,7 +134,6 @@ class YieldContext:
         return cells
 
     def replace_summary(self, summary, panel_column):
-        """Replace the mean and SD of the default arm. The cluster holdouts report ten iteration means."""
         summary = summary.copy()
         for index in summary.index[summary.method == METHODS[0]]:
             panel = summary.at[index, panel_column]
@@ -201,7 +195,6 @@ def summarize_references(release, cells, classification):
             and all(matched[a].eq(matched[b]).all() for a, b in (
                 ("ntrain", "n_train"), ("nval", "n_val"), ("ntest", "n_test")
             )), "D-MPNN reference does not match the fingerprint barrier partition ledger")
-    # Average folds within repeat for repeated CV, and keep other partitions separate.
     repeat = matched["split"].str.extract(r"^(cv_r\d+)_f\d+$", expand=False)
     units = matched.assign(unit=repeat.fillna(matched["split"])).groupby(
         ["dataset", "protocol", "unit"]
@@ -212,7 +205,6 @@ def summarize_references(release, cells, classification):
 
 
 def yield_context_pairs(cells, configurations, contrasts):
-    """Pair each pooled-context score with delta on the same saved yield split."""
     factors = ["tokenizer", "radius", "sketch"]
     configs = pd.DataFrame.from_dict(configurations, orient="index")
     configs = configs.loc[configs["mode"].isin(["delta", "delta_union"]), [*factors, "mode"]]
@@ -238,7 +230,6 @@ def yield_context_pairs(cells, configurations, contrasts):
 
 
 def context_score_changes(summary, configurations, contrasts):
-    """Compare the same 18 construction settings in every evaluation panel."""
     factors = ["tokenizer", "radius", "sketch"]
     configs = pd.DataFrame.from_dict(configurations, orient="index")
     configs = configs.loc[configs["mode"].isin(["delta", "delta_union"]), [*factors, "mode"]]
@@ -261,8 +252,6 @@ def context_score_changes(summary, configurations, contrasts):
     require(panels.size().eq(18).all() and panels.mean().index.equals(expected.index)
             and np.allclose(panels.mean(), expected, rtol=0, atol=1e-12),
             "Construction-level changes disagree with published panel contrasts")
-    # A shared denominator preserves the endpoint's published contrast direction,
-    # while expressing RMSE differences from different datasets on a common scale.
     barrier_delta = pairs.loc[is_barrier].groupby(level=keys).delta_mean.transform("mean")
     require(barrier_delta.gt(0).all(), "Expected positive delta-only RMSE")
     pairs.loc[is_barrier, "barrier_rmse_reduction_pct"] = (
@@ -341,7 +330,6 @@ def prepare(release, context):
                     and partitions.n_test.nunique().eq(1).all(),
                     "Classification fingerprints do not share the published test partitions")
         summaries[task] = summary
-        # Per-evaluation scores of the seven fingerprint arms, for per-endpoint distribution figures.
         metric_cols = [c for c in ("mcc", "ami", "ari", "r2", "rmse", "mae", "auroc", "average_precision",
                                    "micro_f1", "exact_set_accuracy", "recall_at_5") if c in common.columns]
         id_cols = list(dict.fromkeys(c for c in (*keys, "protocol", "population", "method") if c in common.columns))
@@ -366,8 +354,6 @@ def prepare(release, context):
 
     contrasts = release.csv(f"{FACTORIAL}/matched_factor_contrasts.csv")
     contrasts = contrasts[(contrasts.factor == "mode") & (contrasts.protocol != "native")]
-    # The producer defines benefit_difference as the right arm minus the left
-    # arm, with the sign reversed for RMSE. Count directions across panels.
     wins = contrasts.groupby(["task", "left", "right"]).benefit_difference.agg(
         evaluated="size", improved=lambda scores: scores.gt(0).sum()
     ).reindex(pd.MultiIndex.from_tuples(
@@ -383,7 +369,6 @@ def prepare(release, context):
     ].sum().groupby(["task", "term"]).mean().unstack().reindex(TASKS)
     require(np.allclose(explained.sum(axis=1), 1), "Unexpected construction variance decomposition")
 
-    # Workstation receipts contain absolute paths. Only read their tracked scalar exports.
     configurations = release.json(f"{FACTORIAL}/configurations.json")
     extras = {
         "benchmark_overview": build_scorecard(summaries, blind, yields, METHODS),
@@ -410,12 +395,10 @@ def prepare(release, context):
 
 
 def add_factorial_ranks(release, extras):
-    """Compute the rank summaries used in the benchmark plots."""
     configs = release.json(f"{FACTORIAL}/configurations.json")
     summary = release.csv(f"{FACTORIAL}/configuration_summary.csv")
     summary = summary[summary.protocol != "native"].copy()
     lower = {"rmse", "mae"}
-    # rank direction depends on the metric, so rank per panel explicitly
     ranks = []
     for _, panel in summary.groupby(["task", "dataset", "protocol"]):
         ascending = panel.metric.iloc[0] in lower
@@ -426,7 +409,6 @@ def add_factorial_ranks(release, extras):
         task_rank[key] = task_rank.config.map(lambda c, key=key: configs[c][key])
     names = {"wl": "WL", "morgan": "Morgan", "path": "Path", "parity": "Parity", "minhash": "MinHash", "cw": "CWS",
              "delta": "D", "union": "U", "delta_union": "D+U", "roles": "D+S"}
-    # Mean rank of each factor level
     rows = []
     for key, group in (("tokenizer", ("wl", "morgan", "path")), ("radius", (2, 3)), ("sketch", ("parity", "minhash", "cw")),
                        ("mode", ("delta", "union", "delta_union", "roles"))):
@@ -501,7 +483,11 @@ def write_values(out, summaries, blind, yields, syn, feasibility, barriers, wins
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Build the benchmark figures from the published SynRFP result ledgers."
+        )
+    )
     parser.add_argument("--synrfp", type=Path, required=True, help="SynRFP Git checkout containing the pinned commit")
     args = parser.parse_args()
     release = Release(args.synrfp)

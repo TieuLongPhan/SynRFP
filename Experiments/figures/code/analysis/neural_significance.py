@@ -1,13 +1,3 @@
-"""SI S4.3 and S4.4: paired tests of SynRFP against the task-trained yield and barrier models.
-
-Same workflow as the fingerprint tests: Friedman, then Conover's post hoc test, Holm-corrected over all pairs.
-Yield (R2): the two SynRFP configurations and the four neural models (15 pairs), on the splits of each panel,
-with the expanded Buchwald-Hartwig holdouts as ten iteration means. Per-split neural scores come from
-request 99. Barriers (RMSE): D-MPNN and the six distinct fingerprints (21 pairs), on the 25 random-CV folds
-and the five reactant-grouped folds. Writes data/neural_comparison/.
-
-Usage: python3 code/analysis/neural_significance.py --synrfp <SynRFP checkout>
-"""
 import sys
 from pathlib import Path
 
@@ -21,7 +11,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import conover_friedman, holm  # noqa: E402
+from nonparametric import conover_friedman, holm
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data"
@@ -71,7 +61,6 @@ def yield_tests(repo):
     rows = []
     for protocol, g in cells.groupby("protocol"):
         rows += tests("yield", protocol, g, "r2", OURS + NEURAL, OURS, NEURAL, True)
-    # the exported rows must reproduce the published panel means
     published = pd.read_csv(SRC / "yield_references.csv").replace({"method": {"rxnfp_ft": "rxnfp"}})
     means = cells[cells.method.isin(NEURAL)].groupby(["protocol", "method", "split"]).r2.mean().groupby(
         ["protocol", "method"]).mean()
@@ -108,7 +97,20 @@ def barrier_tests(repo):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "SI S4.3 and S4.4: paired tests of SynRFP against the task-trained yield "
+            "and barrier models.\n\nSame workflow as the fingerprint tests: Friedman, "
+            "then Conover's post hoc test, Holm-corrected over all pairs.\nYield (R2): "
+            "the two SynRFP configurations and the four neural models (15 pairs), on "
+            "the splits of each panel,\nwith the expanded Buchwald-Hartwig holdouts as "
+            "ten iteration means. Per-split neural scores come from\nrequest 99. "
+            "Barriers (RMSE): D-MPNN and the six distinct fingerprints (21 pairs), on "
+            "the 25 random-CV folds\nand the five reactant-grouped folds. Writes "
+            "data/neural_comparison/.\n\nUsage: python3 "
+            "code/analysis/neural_significance.py --synrfp <SynRFP checkout>\n"
+        )
+    )
     parser.add_argument("--synrfp", type=Path, required=True)
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)

@@ -1,5 +1,3 @@
-"""Plot the external-source policy replay from the released 25 folds per source."""
-
 import argparse
 import json
 import subprocess
@@ -157,7 +155,12 @@ def plot(folds):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Plot the external-source policy replay from the released 25 folds per "
+            "source."
+        )
+    )
     parser.add_argument("--synrfp", type=Path, default=ROOT.parent)
     args = parser.parse_args()
     plot(load_folds(args.synrfp))

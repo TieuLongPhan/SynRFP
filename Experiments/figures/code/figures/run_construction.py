@@ -1,4 +1,3 @@
-"""Rebuild main-paper Fig. 3 from the saved score tables."""
 import sys
 from pathlib import Path
 

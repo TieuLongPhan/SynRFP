@@ -1,11 +1,3 @@
-"""SI S3 external test: D against D+U on eight further sources.
-
-a, b  D+U minus D on each of the 25 outer scaffold folds, for regression (percent of the D RMSE) and
-      classification (MCC in points). Where a source has a middle field, the placement of the primary
-      analysis (reactant side) and the sensitivity placement (both sides) are shown side by side.
-
-Reads data/external_sources/. Writes figures/si/external_sources.pdf, data/external_sources/summary.csv, and checks the released policy cells against the fit cells.
-"""
 import sys
 from pathlib import Path
 
@@ -16,12 +8,12 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-import style  # noqa: E402
+import style
 
 D = ROOT / "data/external_sources"
 cells = {k: pd.read_csv(D / f"{k}_fit_cells.csv").query("repeat < 5") for k in ("primary", "sensitivity")}
 policy = pd.read_csv(D / "primary_outer_policy_cells.csv")
-SOURCES = (  # id, label, task
+SOURCES = (
     ("chemlex_amide_conversion", "ChemLex\namide coupling", "regression"),
     ("general_scope_aryl_yield", "Imidazole\narylation", "regression"),
     ("hte_os_suzuki_lc_area", "HTE OS\nSuzuki", "regression"),
@@ -56,7 +48,7 @@ for source, _, task in SOURCES:
     g = cells["primary"][cells["primary"].endpoint == source]
     column, stat = ("mcc", "mean") if task == "classification" else ("r2", "median")
     score = g.groupby("mode")[column].agg(stat)
-    n = int(g[g.repeat == 0].drop_duplicates("fold").n_test.sum())       # the five folds cover every row once
+    n = int(g[g.repeat == 0].drop_duplicates("fold").n_test.sum())
     rows.append({"source": source, "task": task, "rows": n, "share_percent": 100 * share, "du_minus_d": diff.mean(),
                  "metric": column, "d_score": score.delta, "du_score": score.delta_union, **means})
 summary = pd.DataFrame(rows)
@@ -74,7 +66,7 @@ print("without HTE OS", s[summary.source != "hte_os_suzuki_lc_area"].mean().roun
 print("always D+U minus always D", gain.mean().round(2), interval.round(2))
 
 style.apply_style(7)
-PRIMARY, OTHER = style.DARK_BLUE, style.LIGHT_BLUE      # reagent placement, not a channel
+PRIMARY, OTHER = style.DARK_BLUE, style.LIGHT_BLUE
 fig = plt.figure(figsize=(6.9, 1.78))
 grid = fig.add_gridspec(1, 2, width_ratios=[5, 3.2], wspace=.28)
 for ax, task, ylabel, title, letter in (

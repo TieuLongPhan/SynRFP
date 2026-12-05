@@ -1,9 +1,3 @@
-"""SI S4: Friedman and Conover tests that complement the repeated cross-validation of MLP MCC and random-CV RMSE.
-
-Activation-barrier RMSE on the five reactant-grouped folds of the nine datasets, and 5-nearest-neighbor MCC
-on the 25 splits of the 14 classification benchmarks. Exact repeats of a design (default and selected on
-barriers) are tested once. Writes data/method_comparison/{barrier_grouped,knn}_conover.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -14,7 +8,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import conover_friedman, distinct_columns, holm  # noqa: E402
+from nonparametric import conover_friedman, distinct_columns, holm
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data"

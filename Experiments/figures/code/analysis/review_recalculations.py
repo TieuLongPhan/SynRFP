@@ -1,14 +1,3 @@
-"""Two recalculations from released summary tables (no model fits).
-
-1. Share of between-configuration score variance per factor, with and without the context-only mode U, over
-   the factorial configuration means of SynRFP commit 37cc5e64. Native single splits are excluded, as in the
-   main figure.
-2. Barrier association between resolved within-group variance and RMSE change, raw and degrees-of-freedom
-   adjusted, with and without the two datasets sharing the identity substitutions (SN2 and E2/SN2).
-
-  python code/analysis/review_recalculations.py /path/to/SynRFP
-Writes data/review_recalculations/{variance_share.csv,barrier_association.csv,values.tex}.
-"""
 import io
 import subprocess
 import sys

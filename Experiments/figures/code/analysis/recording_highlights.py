@@ -1,12 +1,3 @@
-"""Which atoms of the Schneider examples in the main recording figure keep a WL environment in D.
-
-An atom is marked when at least one of its radius 0 to 2 WL environments has no partner on the other side, so
-the token it emits survives subtraction. Uses the tokenizer of SynRFP commit 37cc5e64 and checks that the two
-esterifications with the acid on both sides have identical signed counts.
-
-  python code/analysis/recording_highlights.py /path/to/SynRFP
-Writes data/balance_effect/highlight_atoms.json.
-"""
 import sys
 from pathlib import Path
 

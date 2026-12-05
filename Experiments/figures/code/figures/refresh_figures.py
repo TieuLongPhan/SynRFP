@@ -1,4 +1,3 @@
-"""Vector figures for the seven-task SynRFP benchmark paper."""
 import sys
 from pathlib import Path
 
@@ -43,13 +42,12 @@ SELECTED_BLUE = "#2f6fb5"
 
 
 def bar_color(method):
-    if method == "synrfp_optimal":      # selected configuration: its own hue, distinct from the default purple
+    if method == "synrfp_optimal":
         return SELECTED_BLUE
     return COLORS[method]
 
 
 def score_cloud(ax, data, methods, labels, metric, lower, upper, show_method_labels):
-    """Mean score per method as a solid bar, black dots for the endpoints, SE whiskers."""
     means, errors, points = [], [], []
     for method in methods:
         values = data.loc[data.method == method, f"{metric}_mean"].to_numpy()
@@ -89,7 +87,6 @@ EXAMPLES = {
 
 
 def inset_reaction(fig, ax, rect, key, bond=2.7):
-    """Draw an example reaction in the empty part of `ax`; rect is (x, y, w, h) in axes fractions."""
     from molecule_plot import MMAxes, draw_mol
     box = ax.get_position()
     cv = MMAxes(fig.add_axes([box.x0 + rect[0] * box.width, box.y0 + rect[1] * box.height,
@@ -113,7 +110,6 @@ def inset_reaction(fig, ax, rect, key, bond=2.7):
 
 
 def construction(directory, wins, explained, changes, extras, endpoints=None, yield_panels=None):
-    """Main Fig. 2: variance shares and the standardized change for every task, with the test counts."""
     style.apply_style(7)
     W, H = 160.0, 194.0
     fig = plt.figure(figsize=(W / 25.4, H / 25.4))
@@ -145,7 +141,7 @@ def construction(directory, wins, explained, changes, extras, endpoints=None, yi
     shape = (len(tasks), -1)
     positive = wins.improved.to_numpy().reshape(shape)
     total = wins.evaluated.to_numpy().reshape(shape)
-    column = 1      # D+U versus D
+    column = 1
     keys = ["classification", "clustering", "yield", "barrier", "feasibility", "reagent", "condition"]
     labels = ["Classification", "Clustering", "Yield", "Barrier", "Feasibility", "Reagent", "Condition set"]
     data = changes.copy()
@@ -178,8 +174,6 @@ def construction(directory, wins, explained, changes, extras, endpoints=None, yi
     fig.text(89 / W, 139 / H, "Effect of moving half the delta bits to pooled context", fontsize=7, ha="center",
              va="center")
     fig.text(1 / W, 139 / H, "b", fontsize=9, fontweight="bold", va="center")
-    # c: mean rank of each factor level; d: the best construction for each task
-    # c and d: the same effect size endpoint by endpoint for the tasks with several endpoints
     def endpoint_panel(rect, tasks_labels, title, letter, y_text, xlim=(-4.5, 4.5)):
         ex = mm(*rect)
         samples, labels_e, cols, gaps = [], [], [], 0
@@ -225,7 +219,6 @@ def tint(color, amount=.78):
 
 
 def construction_rows(directory, wins, explained, changes, extras, endpoints=None, yield_panels=None):
-    """Main figure on side combination: variance and effect of context by task, then every benchmark."""
     style.apply_style(7)
     W, H = 160.0, 156.0
     fig = plt.figure(figsize=(W / 25.4, H / 25.4))
@@ -239,12 +232,10 @@ def construction_rows(directory, wins, explained, changes, extras, endpoints=Non
     row = height / 7
     ylim = (6.5, -.5)
 
-    # a: variance shares
     ax = mm(21, top, 52, height)
     offset = np.zeros(7)
     colors = style.FACTOR_COLORS
     terms = ("mode", "tokenizer", "sketch", "radius", "interactions")
-    # designs that keep the direction of the change (D, D+U, D+S), from code/analysis/review_recalculations.py
     share = pd.read_csv(Path(__file__).resolve().parents[2] / "data/review_recalculations/variance_share.csv")
     share = share[share.modes.eq("without_U")].set_index("task").loc[keys]
     labels_t = {"mode": "Combination", "tokenizer": "Tokenizer", "sketch": "Sketch", "radius": "Radius",
@@ -267,7 +258,6 @@ def construction_rows(directory, wins, explained, changes, extras, endpoints=Non
     fig.text(1 / W, 118.5 / H, "b", fontsize=9, fontweight="bold", va="center")
     fig.text(21 / W, 118.5 / H, "Variance among D, D+U, D+S", fontsize=6.8, fontweight="bold", va="center")
 
-    # b: effect size of pooled context
     data = changes.copy()
     spread = data.groupby(["task", "dataset", "protocol"]).delta_mean.transform("std")
     data = data.assign(z=data.benefit_difference / spread).replace([np.inf, -np.inf], np.nan).dropna(subset=["z"])
@@ -311,12 +301,6 @@ def construction_rows(directory, wins, explained, changes, extras, endpoints=Non
 
 
 def association_panels(mm, fig, W, H, changes):
-    """Fig. panels d to f: the change from D to D+U in every classification, barrier and yield dataset.
-
-    One violin per benchmark, dataset or split over the 18 designs, with the interquartile range, the range
-    and the mean, which is printed at right. Classification and barrier rows are ordered by the statistic printed
-    beside the mean.
-    """
     root = Path(__file__).resolve().parents[2]
     gain_color, loss_color = style.PRIMARY, "#8b929d"
 
@@ -338,7 +322,7 @@ def association_panels(mm, fig, W, H, changes):
                        zorder=5)
             ax.text(1.03, i, signed(values.mean()), transform=ax.get_yaxis_transform(), va="center", fontsize=5.8,
                     color=color, fontweight="bold")
-        above = -.5 - 1.9 / (ax.get_position().height * H) * len(samples)       # header line 1.9 mm above the rows
+        above = -.5 - 1.9 / (ax.get_position().height * H) * len(samples)
         ax.text(1.03, above, "mean", transform=ax.get_yaxis_transform(), va="center", fontsize=5.6, color=style.MUTED)
         if notes:
             for i, text in enumerate(notes):
@@ -367,7 +351,6 @@ def association_panels(mm, fig, W, H, changes):
              "syntemp_r0": "SynTemp R0", "syntemp_r1": "SynTemp R1", "syntemp_r2": "SynTemp R2",
              "tpl_b": "TPL B", "tpl_ub": "TPL UB", "uspto50k_b": "USPTO50K B", "uspto50k_ub": "USPTO50K UB"}
 
-    # d: classification benchmarks, ordered by their mixed-label share
     data = pd.read_csv(root / "data/delta_ceiling/endpoint_summary.csv")
     d = data[(data.tokenizer == "wl_r2") & (data.channel_set == "D")].set_index("endpoint")
     if len(d) != 14:
@@ -380,7 +363,6 @@ def association_panels(mm, fig, W, H, changes):
          [f"{100 * d.collision_share[k]:.2f}" if d.collision_share[k] < .001 else f"{100 * d.collision_share[k]:.1f}"
           for k in order], "mixed %")
 
-    # e: barrier datasets, ordered by the share of variance that pooled counts resolve
     barrier_names = {"b97xd3": "B97XD3", "cyclo": "Cyclo", "e2": "E2", "e2sn2": "E2/SN2", "gdb7": "GDB7",
                      "rdb7": "RDB7", "rgd1": "RGD1", "sn2": "SN2", "snar": "SNAr"}
     g = pd.read_csv(root / "data/clustering_barrier/barrier_groups.csv").set_index("dataset")
@@ -392,13 +374,11 @@ def association_panels(mm, fig, W, H, changes):
     ax = mm(100, 38, 33, 27)
     rows(ax, samples, [barrier_names[k] for k in order], "RMSE reduction (%)", 1,
          [f"{100 * share[k]:.1f}" for k in order], "resolved %")
-    # SN2 and E2/SN2 refitted without their identity substitutions (request 101, part H)
     refit = pd.read_csv(root / "data/review_controls/request101/H/barrier_no_identity_fit_summary.csv").set_index("dataset")
     for key in ("sn2", "e2sn2"):
         ax.scatter([refit.rmse_reduction_pct[key]], [list(order).index(key)], marker="D", s=17, facecolors="white",
                    edgecolors="#d97706", linewidths=1.1, zorder=6)
 
-    # f: yield panels
     panels = (("bh_classic", "bh_random", "BH random"), ("bh_classic", "bh_published_ood", "BH holdouts"),
               ("ncs_bh", "ncs_cluster_ood", "BH clusters"), ("suzuki_hte", "suzuki_random", "Suzuki random"))
     rows(mm(100, 9, 43, 13.5), [pick("yield", a, b) for a, b, _ in panels], [n for *_, n in panels],
@@ -411,8 +391,6 @@ def association_panels(mm, fig, W, H, changes):
 
 
 def benchmark_panel(mm, fig, W, H):
-    """Fig. panel a: mean score of the SynRFP default and five other fingerprints on one comparison per task,
-    shaded by rank among the six (ties at the three printed decimals share a rank)."""
     root = Path(__file__).resolve().parents[2]
     data = pd.read_csv(root / "data/benchmark_refresh/source_data/benchmark_overview.csv").set_index(["task", "evaluation"])
     tasks = (("classification", "Multilayer perceptron", "Classification", "MCC"),
@@ -466,7 +444,6 @@ def benchmark_panel(mm, fig, W, H):
 
 
 def selection_figure(directory):
-    """SI figure: D against D+U on eight further sources and the choices of two training-only selectors."""
     style.apply_style(7)
     W, H = 160.0, 50.0
     fig = plt.figure(figsize=(W / 25.4, H / 25.4))
@@ -475,8 +452,6 @@ def selection_figure(directory):
 
 
 def selection_panel(mm, fig, W, H):
-    """The change from D to D+U on 25 outer folds of eight further sources, and how two
-    selectors that see only training rows chose between them (request 108, part B)."""
     root = Path(__file__).resolve().parents[2]
     folds = pd.read_csv(root / "data/selection_replay/folds.csv").query("placement == 'primary'")
     sources = pd.read_csv(root / "data/selection_replay/sources.csv").query("placement == 'primary'").set_index("source_id")
@@ -511,7 +486,6 @@ def selection_panel(mm, fig, W, H):
         ax.scatter(values, y + rng.uniform(-.2, .2, 25), s=3, color=style.TEXT, linewidths=0, alpha=.55, zorder=4)
         ax.scatter([values.mean()], [y], marker="D", s=17, color="white", edgecolors=style.TEXT, linewidths=.8,
                    zorder=5)
-        # folds choosing D+U as shaded dots, as in the yield plates, and the smaller mean shortfall in bold
         for x, count in zip(columns[:2], (int(row.rule_du_folds), int(row.nested_du_folds))):
             ax.scatter([frac(x)], [y], transform=at, s=92, color=shade(count / 25), edgecolors="#c9c2d6",
                        linewidths=.4, clip_on=False, zorder=6)
@@ -543,8 +517,6 @@ def selection_panel(mm, fig, W, H):
 
 
 def construction_detail(directory, changes, endpoints, yield_panels):
-    """Heat map of the paired change D+U minus D: rows are endpoints grouped by task, columns
-    the 18 matched constructions grouped by tokenizer, radius and sketch."""
     style.apply_style(7)
     tasks = [("classification", "Classification", "MCC"), ("clustering", "Clustering", "AMI"),
              ("yield", "Yield", "R\u00b2"), ("barrier", "Barriers", "RMSE %"),
@@ -588,7 +560,6 @@ def construction_detail(directory, changes, endpoints, yield_panels):
                                                ec="none"))
             if stop - start > 1:
                 canvas.text(x0 - 1.5, y - rh / 2, label, ha="right", va="center", fontsize=5.8)
-            # mean as a short bar to the right
             mx = x0 + 18 * cw + 2 * 1.6 + 12
             canvas.plot([mx, mx], [y - rh + .3, y - .3], color="#d1d5db", lw=.4)
             canvas.add_patch(plt.Rectangle((mx, y - rh * .78), 9 * np.clip(mean, -1, 1), rh * .56,
@@ -597,7 +568,6 @@ def construction_detail(directory, changes, endpoints, yield_panels):
             canvas.text(mx + 11, y - rh / 2, txt.replace("-", "\u2212"), ha="left", va="center", fontsize=5.4,
                         color=style.TEXT)
             y -= rh
-        # group bracket
         bx = 6.5 if stop - start > 1 else x0 - 1.5
         if stop - start > 1:
             canvas.plot([x0 - 24, x0 - 24], [top - .4, y + .4], color="#6b7280", lw=.6)
@@ -605,7 +575,6 @@ def construction_detail(directory, changes, endpoints, yield_panels):
         else:
             canvas.text(x0 - 1.5, top - rh / 2, title, ha="right", va="center", fontsize=6.4, weight="bold")
         y -= gap
-    # column headers
     yh = H - 8
     for t, tname in enumerate(("WL", "Morgan", "Path")):
         cx0 = x0 + t * 6 * cw + t * 1.6
@@ -618,7 +587,6 @@ def construction_detail(directory, changes, endpoints, yield_panels):
     mx = x0 + 18 * cw + 2 * 1.6 + 12
     canvas.text(mx + 5, yh + .6, "Mean", ha="center", fontsize=6.0, weight="bold")
     canvas.plot([mx, mx], [y + 2.2, H - 15.5], color="#6b7280", lw=.5, zorder=3)
-    # colour key
     ky = 5.5
     kx = x0 + 3 * cw
     for i in range(60):
@@ -631,7 +599,6 @@ def construction_detail(directory, changes, endpoints, yield_panels):
 
 
 def rank_surface(ax, ranks, shades, norm, mode_labels, tokenizer_labels):
-    """Draw one flat tile per categorical combination, joined by vertical faces."""
     n_modes, n_tokenizers = ranks.shape
     faces, colors = [], []
     for mode, tokenizer in np.ndindex(ranks.shape):
@@ -680,7 +647,6 @@ def rank_surface(ax, ranks, shades, norm, mode_labels, tokenizer_labels):
 
 
 def score_boxes(ax, samples, methods, labels, show_method_labels):
-    """One box per fingerprint, with every scored unit as a dot and the mean as a diamond."""
     rng = np.random.default_rng(0)
     for row, (method, values) in enumerate(zip(methods, samples)):
         color = bar_color(method)
@@ -701,7 +667,6 @@ def score_boxes(ax, samples, methods, labels, show_method_labels):
 
 
 def rank_map(ax, panels, methods):
-    """Rank of each fingerprint's mean score (to the displayed three decimals) on every task."""
     means = pd.DataFrame([[np.mean(v) for v in samples] for samples in panels], columns=list(methods)).round(3)
     ranks = means.rank(axis=1, ascending=False, method="min").to_numpy().T
     values = np.column_stack([ranks, ranks.mean(axis=1)])
@@ -723,7 +688,6 @@ def rank_map(ax, panels, methods):
 
 
 def task_overview(directory, summaries, blind, yields, methods, labels, cells):
-    """The comparison of Table S6 with the scores behind every mean."""
     style.apply_style(7)
     classification = summaries["classification"].query("model == 'mlp'")
     barrier = summaries["barrier"]
@@ -767,13 +731,11 @@ def task_overview(directory, summaries, blind, yields, methods, labels, cells):
 
 
 def yield_test_map(ax, protocols, methods):
-    """Default minus each other fingerprint on every yield panel, marked by the Holm-corrected Conover test."""
     tests = pd.read_csv(Path(__file__).resolve().parents[2] / "data/method_comparison/yield_conover.csv")
     tests = tests[tests.synrfp == "synrfp_default"].set_index(["other", "dataset"])
     others = methods[2:]
     values = np.array([[100 * tests.loc[(m, d), "mean_diff"] for d in protocols] for m in others])
     significant = np.array([[tests.loc[(m, d), "p_holm"] < .05 for d in protocols] for m in others])
-    # Light shades only, so that dark text stays legible; non-significant cells stay grey.
     shades = LinearSegmentedColormap.from_list("lead", [tint(style.PRIMARY, .90), tint(style.PRIMARY, .52)])
     ax.imshow(np.ma.masked_where(~significant, values), cmap=shades, vmin=0, vmax=20, aspect="auto")
     ax.set_facecolor("#f3f3f3")
@@ -858,7 +820,7 @@ def make_figures(directory, summaries, blind, yields, feasibility, barrier,
                  wins, explained, extras, methods, labels, endpoints, yield_panels):
     construction_rows(directory, wins, explained, extras["context_score_changes"], extras, endpoints, yield_panels)
     construction_detail(directory, extras["context_score_changes"], endpoints, yield_panels)
-    from factor_figure import figure as factor_figure  # two-panel version used in the SI
+    from factor_figure import figure as factor_figure
     factor_figure(directory / "factor_spread.pdf")
     task_overview(directory, summaries, blind, yields, methods, labels,
                   {t: extras[f"{t}_eval_cells"] for t in ("feasibility", "reagent", "condition")})

@@ -1,7 +1,3 @@
-"""Critical-difference diagram (Demsar 2006): average ranks of the seven fingerprints across benchmarks, a
-Friedman test, and pairwise Wilcoxon signed-rank tests Holm-corrected over the 21 pairs. A bar joins
-fingerprints that are not significantly different. Writes data/method_comparison/cd_<task>.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -35,7 +31,6 @@ def holm(ps):
 
 
 def cliques(names, sig):
-    """Maximal runs of consecutive (by rank) methods with no significant pair inside."""
     out = []
     for i in range(len(names)):
         j = i
@@ -46,7 +41,6 @@ def cliques(names, sig):
     return out
 
 
-# vertical positions (axes fraction) and sizes: a full-width strip, or a taller half-width panel
 STRIP = dict(xlim=(-.6, 8.6), axis=.82, tick=.05, number=.9, bar=.75, bar_step=.05, row=.6, row_step=.16,
              font=6.5, marker=16, line=.9, clique=2.2)
 PANEL = dict(xlim=(-1.55, 9.9), axis=.84, tick=.035, number=.895, bar=.765, bar_step=.075, row=.50, row_step=.155,
@@ -80,13 +74,11 @@ def cd_panel(ax, table, higher_better, task, g=STRIP, methods=METHODS):
             t = ax.text(.85 if side == "left" else n_m + .15, y, label, ha="right" if side == "left" else "left",
                         va="center", fontsize=g["font"])
             mono(t, SHORT[m])
-            t.set_fontsize(g["font"])          # the monospace font file carries its own size
+            t.set_fontsize(g["font"])
     for n, (i, j) in enumerate(cliques(names, sig)):
         y = g["bar"] - n * g["bar_step"]
         ax.plot([ranks[names[i]] - .03, ranks[names[j]] + .03], [y, y], color=style.TEXT, lw=g["clique"],
                 solid_capstyle="round")
-    # Nonsignificant pairs that no bar over neighbouring ranks can show: a thin line with a dot on each member
-    # of a largest set, containing the pair, in which no two fingerprints differ significantly
     drawn = cliques(names, sig)
     open_pairs = [(i, j) for i, j in combinations(range(len(names)), 2)
                   if not sig[frozenset((names[i], names[j]))] and not any(a <= i and j <= b for a, b in drawn)]

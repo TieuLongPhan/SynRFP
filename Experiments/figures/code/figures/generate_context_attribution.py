@@ -1,4 +1,3 @@
-"""Verify the SynRFP yield-ablation release and rebuild the paper artifacts."""
 import sys
 from pathlib import Path
 
@@ -24,7 +23,7 @@ import pandas as pd
 from rdkit import Chem
 
 import style
-from molecule_plot import MMAxes, draw_mol  # noqa: E402
+from molecule_plot import MMAxes, draw_mol
 style.apply_style(7)
 
 
@@ -83,7 +82,6 @@ def sensitivity_results():
                                   np.arange(n_rows)):
                 raise ValueError(f"Grouped tests do not cover {dataset} exactly once")
 
-        # The exact-count check reports sample variance over the cohort.
         total_ss = (n_rows - 1) * float(classes[dataset]["total_var"])
         for control in ("d_rehash", "d2048"):
             pooled = [fits[dataset, "S", "1", fold, "d_pooled"] for fold in grouped_tests]
@@ -272,7 +270,7 @@ def gap_panels(design, errors, pairs, averages):
     points = [[gap_reduction(pair) for pair in pairs if pair["delta_class"] == row["delta_class"]]
               for row in averages[:3]]
     jitter = np.random.default_rng(0)
-    for k, values in enumerate(points):       # three holdouts per class: show the points themselves
+    for k, values in enumerate(points):
         errors.scatter(k + jitter.uniform(-.2, .2, len(values)), values, s=20, color=style.PRIMARY, alpha=.65,
                        linewidths=0, zorder=3)
     errors.axhline(0, color=style.TEXT, lw=.6, ls=(0, (3, 3)), zorder=0)
@@ -292,7 +290,6 @@ ENCODINGS = (("2,048-bit D", "#4b5563"), ("two D sketches", "#b8bfc8"), ("D+U", 
 
 
 def level_panel(axes, grouped):
-    """Pooled out-of-fold R\u00b2 on grouped folds, indicators present, as bars for the three encodings."""
     placements = (("S", "outside graphs"), ("R", "reactant side"), ("A", "both sides"))
     for k, (ax, (dataset, name)) in enumerate(zip(axes, (("bh", "Buchwald\u2013Hartwig"),
                                                          ("suzuki", "Suzuki\u2013Miyaura")))):
@@ -367,7 +364,6 @@ def plot(grouped, pairs, averages):
     handles = [Patch(facecolor=color, label=label) for label, color in ENCODINGS]
     handles.append(Line2D([], [], marker="D", color="white", mec=style.TEXT, ls="", markersize=4,
                           label="pooled estimate (c to e)"))
-    # one key for c to f, on its own line between the holdout panels and the panels it describes
     fig.text(12 / W, 99.0 / H, "Key to c\u2013f", fontsize=6.2, fontweight="bold", va="center", color=style.TEXT)
     fig.legend(handles=handles, loc="center left", bbox_to_anchor=(29 / W, 99.0 / H), ncol=4, frameon=False,
                fontsize=6.2, handlelength=.9, handletextpad=.4, columnspacing=2.0, borderaxespad=0)
@@ -383,7 +379,11 @@ def plot(grouped, pairs, averages):
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(
+        description=(
+            "Verify the SynRFP yield-ablation release and rebuild the paper artifacts."
+        )
+    )
     parser.add_argument("synrfp_repo", type=Path, help="SynRFP Git checkout with the fetched result commit")
     args = parser.parse_args()
     files, grouped = read_release(args.synrfp_repo)

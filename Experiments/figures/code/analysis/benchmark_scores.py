@@ -1,5 +1,3 @@
-"""Summarize the seven common fingerprint arms across benchmark evaluations."""
-
 import numpy as np
 import pandas as pd
 
@@ -46,7 +44,6 @@ COMPONENT_PROTOCOLS = {"group_disjoint": "Reactant grouped", "native": "Native s
 
 
 def score_matrix(frame, index, expected, metric, methods, statistic="mean"):
-    """Require one finite score for every expected endpoint–method pair."""
     common = frame.loc[frame.method.isin(methods)]
     matrix = common.pivot(index=index, columns="method", values=f"{metric}_{statistic}")
     if set(matrix.index) != set(expected) or set(matrix.columns) != set(methods):
@@ -60,7 +57,6 @@ def score_matrix(frame, index, expected, metric, methods, statistic="mean"):
 
 
 def build_scorecard(summaries, blind, yields, methods):
-    """Average endpoints only for classification and clustering."""
     rows = []
 
     def add(task, evaluation, metric, means, deviations):
@@ -119,7 +115,6 @@ def build_scorecard(summaries, blind, yields, methods):
         )
     ]
     add_panels("barrier", grouped, "dataset", BARRIER_ENDPOINTS, "rmse")
-    # RMSE units differ between datasets, so the cross-dataset summary uses R2.
     scores = score_matrix(grouped, "dataset", BARRIER_ENDPOINTS, "r2", methods)
     add("barrier", "Mean of datasets", "r2", scores.mean(), scores.std(ddof=1))
 

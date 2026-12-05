@@ -1,10 +1,3 @@
-"""SI S7.3: yield R2 against the other fingerprints on the same split, per panel (figure and table).
-
-a reads data/benchmark_refresh/source_data/yield_eval_cells.csv (one R2 per method and split). b,c give
-the pooled MAE by quintile of the maximum Tanimoto similarity of each test reaction to the fit-train rows
-(request 92, common DRFP space, data/yield_ood; the default D+U from request 105, CPU refits,
-data/yield_default), error bars the SD over splits. Writes figures/si/benchmark/yield_paired.pdf.
-"""
 import sys
 from pathlib import Path
 
@@ -17,13 +10,13 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-import style  # noqa: E402
-from refresh_figures import bar_color  # noqa: E402
+import style
+from refresh_figures import bar_color
 
 ROOT = HERE.parents[1]
 cells = pd.read_csv(ROOT / "data/benchmark_refresh/source_data/yield_eval_cells.csv")
 r2 = cells.pivot_table(index=["protocol", "split"], columns="method", values="r2")
-PANELS = [  # random splits first, then splits that hold out reactions unlike the training set
+PANELS = [
     ("bh_random", "Classic BH\nrandom"), ("suzuki_random", "Suzuki\nrandom"),
     ("bh_published_ood", "Classic BH\nholdouts"), ("ncs_cluster_ood", "Expanded BH\ncluster holdouts"),
     ("uspto_patent_publication_duplicate_connected", "USPTO\ngrouped"),
@@ -73,7 +66,7 @@ ax.text(.5, .48, "Random splits (wins / splits)", ha="center", va="bottom", clip
 ax.text(3.0, .48, "Dissimilar test reactions (wins / splits)", ha="center", va="bottom", clip_on=False, fontsize=6.3, color=style.TEXT, weight="bold")
 fig.text(.004, 80.5 / H, "a", fontsize=9, fontweight="bold", va="bottom")
 d = pd.read_csv(ROOT / "data/yield_ood/distance_bins.csv")
-d = d[d.space.eq("common") & d.method.ne("synrfp_default")]      # request 92 "default" is D alone
+d = d[d.space.eq("common") & d.method.ne("synrfp_default")]
 du = pd.read_csv(ROOT / "data/yield_default/distance_bins.csv")
 du = du[du.space.eq("common")].assign(method="synrfp_default")
 d = pd.concat([d, du[d.columns]], ignore_index=True)
@@ -89,7 +82,7 @@ for axis, (key, title, letter) in zip(low, (("ncs_bh", "Expanded BH, 40 cluster 
                                       color=bar_color(m), lw=1.8 if m == "synrfp_optimal" else 1.2,
                                       marker=style.METHOD_MARKER[m], ms=size(m), capsize=1.5, elinewidth=.6,
                                       zorder=3 if m == "synrfp_optimal" else 2)
-        for part in (*caps, *bars):          # lighter spread, so that the four means stay readable
+        for part in (*caps, *bars):
             part.set_alpha(.35)
     edges = sub[sub.method.eq("drfp")].sort_values("bin")
     axis.set_xticks(edges.bin, [f"{lo:.2f}–{hi:.2f}" for lo, hi in zip(edges.similarity_lower, edges.similarity_upper)],
@@ -113,7 +106,6 @@ clip = sum(int((s < -.4).sum()) for s in samples)
 fig.savefig(ROOT / "figures/si/benchmark/yield_paired.pdf", metadata={"CreationDate": None, "ModDate": None})
 print(tab.round(3).to_string()); print("points below axis:", clip)
 
-# Wilcoxon signed-rank tests reported in SI S7.3 (splits share reactions, so p-values are approximate)
 from scipy import stats
 held = r2.loc[["bh_published_ood", "ncs_cluster_ood", "uspto_patent_publication_duplicate_connected"]]
 rnd = r2.loc[["bh_random", "suzuki_random"]]

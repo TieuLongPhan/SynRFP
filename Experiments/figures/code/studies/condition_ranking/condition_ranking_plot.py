@@ -1,5 +1,3 @@
-"""Rebuild the held-out alcohol condition-ranking figure from saved scores."""
-
 import hashlib
 import json
 import sys
@@ -24,7 +22,6 @@ def ranked_conditions(panel, method):
 
 
 def budget_scores(predictions):
-    """Evaluate shortlist sizes using the saved order and tie-breaking rule."""
     scores = {}
     for method in FIG_LABELS:
         rows = []
@@ -74,7 +71,6 @@ FLUORIDE_ORDER = (
     ("PyFluor", "PyFluor"),
 )
 BASE_ORDER = ("DBU", "MTBD", "BTMG", "BTPP")
-# The alcohols whose best-of-three yield differs between D and D+U, by the substrate string of the assay.
 CHANGED_NAMES = {
     "OCCCCC1=CC=CC=C1": "4-Phenyl-1-butanol",
     "FC(C=C1)=CC=C1C2=CC(CO)=NO2": "(Fluorophenyl)isoxazole\nmethanol",
@@ -95,7 +91,6 @@ def yield_cmap():
 
 
 def component_strip(cv):
-    """The four bases and five sulfonyl fluorides of the screen, drawn."""
     base_smiles = {name: smiles for smiles, name in BASES.items()}
     fluoride_smiles = {name: smiles for smiles, name in FLUORIDES.items()}
     items = [(name, base_smiles[name]) for name in BASE_ORDER]
@@ -133,7 +128,6 @@ def component_strip(cv):
 
 
 def yield_map(ax, predictions):
-    """Measured yields as a plate: one column per alcohol, one row per base and sulfonyl fluoride."""
     frame = predictions.assign(
         b=predictions.base.map(BASES), f=predictions.fluoride.map(FLUORIDES)
     )
@@ -186,7 +180,6 @@ def yield_map(ax, predictions):
 
 
 def example_plate(fig, place, predictions, colors):
-    """One held-out alcohol: the three conditions chosen by D and by D+U, and the best measured one."""
     candidates = []
     for _, panel in predictions.groupby("substrate", sort=True):
         delta = ranked_conditions(panel, "delta2048").head(3)
@@ -277,7 +270,6 @@ def example_plate(fig, place, predictions, colors):
 
 
 def changed_alcohols(fig, place, regrets, colors):
-    """The alcohols whose best-of-three yield differs between D and D+U: structure and the two yields."""
     wide = regrets.pivot(index="substrate", columns="method", values="top3_best")
     changed = wide[wide.delta2048 != wide.delta_pooled]
     if set(changed.index) != set(CHANGED_NAMES):
@@ -297,7 +289,6 @@ def changed_alcohols(fig, place, regrets, colors):
             color=style.TEXT,
             weight="bold",
         )
-        # long axis horizontal, bond length as large as the space above the bars allows
         mol, xy = mol_coords(key, None, False)
         xy = xy - xy.mean(axis=0)
         _, _, axes = np.linalg.svd(xy, full_matrices=False)
@@ -324,7 +315,6 @@ def changed_alcohols(fig, place, regrets, colors):
             thesis_colors=True,
         )
         d, du = changed.delta2048[key], changed.delta_pooled[key]
-        # best of three with D and with D+U, as plain text; the higher yield is bold
         for x, name, value in ((cv.w / 2 - 8.0, "D", d), (cv.w / 2 + 8.0, "D+U", du)):
             cv.text(
                 x,

@@ -1,6 +1,3 @@
-"""Paired contrasts for E1. usage: python analyze.py ablation.csv OUT_DIR
-Contrast = score(arm_a) - score(arm_b), matched on dataset, placement, one-hot, split.
-Intervals: bootstrap over splits within each split family (random/group). Descriptive only."""
 import sys, numpy as np, pandas as pd
 from pathlib import Path
 CONTRASTS = [("d_pooled", "d2048", "context vs same-width delta"),

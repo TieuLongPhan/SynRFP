@@ -1,11 +1,3 @@
-"""SI figure: held-out against measured yields on the deoxyfluorination screen for D and D+U.
-
-a, b  all 720 held-out predictions, with the six alcohols whose best-of-three yield differs marked. A ring
-      marks the condition ranked first for each of them.
-c     those alcohols, with the predicted and measured yield of the condition ranked first.
-
-Reads the saved held-out predictions from the condition-ranking study.
-"""
 import sys
 from pathlib import Path
 
@@ -14,13 +6,13 @@ sys.path[:0] = [str(ROOT / "code"), str(ROOT / "code/studies/condition_ranking")
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-import style  # noqa: E402
-from molecule_plot import MMAxes, draw_mol, mol_coords  # noqa: E402
-from condition_ranking_plot import (  # noqa: E402
+import style
+from molecule_plot import MMAxes, draw_mol, mol_coords
+from condition_ranking_plot import (
     BASES, CHANGED_NAMES, FLUORIDES, FLUORIDE_ORDER, ranked_conditions,
 )
 

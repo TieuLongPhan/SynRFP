@@ -1,17 +1,3 @@
-"""SI S5: paired tests of adding context to the signed delta.
-
-S5.2  Pooled context against two delta sketches on the ten random splits of the classic Buchwald-Hartwig
-      and Suzuki-Miyaura screens, Wilcoxon signed-rank, Holm over the 12 contrasts (2 screens x 3
-      placements x 2 indicator settings). Five grouped folds cannot reach 0.05 and are not tested here.
-S5.3  Reduction in squared yield-gap error against the zero-gap delta control within each joint holdout,
-      paired bootstrap over matched recipes (10,000 draws, seed 0), Holm over the nine holdouts.
-S5.1  Shared and pooled context added to the delta of the yield configuration with a random forest on the
-      five panels, Wilcoxon over splits, Holm over the ten contrasts. D+U against D+S on the same
-      splits, Holm over the five panels.
-
-Writes data/context_attribution/random_split_tests.csv, data/context_attribution/e3/gap_tests.csv and
-data/yield_learner/context_tests.csv and context_pair_tests.csv.
-"""
 import sys
 from pathlib import Path
 
@@ -22,7 +8,7 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 HERE = Path(__file__).resolve().parent
-from nonparametric import holm  # noqa: E402
+from nonparametric import holm
 
 ROOT = HERE.parents[1]
 DATA = ROOT / "data"

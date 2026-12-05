@@ -1,9 +1,3 @@
-"""SI figures: per-endpoint score distributions of the seven fingerprint arms.
-
-Reads the per-evaluation exports of generate_refresh.py (data/benchmark_refresh/source_data/*_eval_cells.csv)
-and writes one figure per task to figures/si/benchmark/<task>_endpoints.pdf. Each panel is one
-endpoint; each row one fingerprint, drawn as a box over the evaluation units with the units as dots.
-"""
 import sys
 from pathlib import Path
 
@@ -16,10 +10,10 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-import style  # noqa: E402
-from refresh_figures import COLORS, bar_color, panel_heading  # noqa: E402
-from cd_diagram import PANEL, cd_panel  # noqa: E402
-from nonparametric import merge_ecreact  # noqa: E402
+import style
+from refresh_figures import COLORS, bar_color, panel_heading
+from cd_diagram import PANEL, cd_panel
+from nonparametric import merge_ecreact
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data"
@@ -43,7 +37,6 @@ POS = [0, 1, 2.9, 3.9, 4.9, 5.9, 6.9]
 
 
 def strip_mean(ax, positions, samples, colors, seed=0, jitter=.22):
-    """Each evaluation unit as a dot, with the mean as a bar and one SD as a vertical line."""
     rng = np.random.default_rng(seed)
     for p, vals, c in zip(positions, samples, colors):
         vals = np.asarray(vals, float)
@@ -56,13 +49,11 @@ def strip_mean(ax, positions, samples, colors, seed=0, jitter=.22):
 
 
 def grid_figure(frame, panel_col, order, value, ylabel, path, ncols=3, units="", row_mm=40, ranks=(), single=False):
-    """`single`: the selected configuration is the default design, so only one SynRFP violin is drawn."""
     methods = [m for m in METHODS if not (single and m[0] == "synrfp_optimal")]
     labels = ["SynRFP", *SHORT[2:]] if single else SHORT
     pos = [0, *(p - 1 for p in POS[2:])] if single else POS
-    """One panel per endpoint: violins with box and dots over the evaluation units."""
     panels = [p for p in order if p in set(frame[panel_col])]
-    nrows = int(np.ceil((len(panels) + 2 * len(ranks)) / ncols))     # each rank diagram takes two cells
+    nrows = int(np.ceil((len(panels) + 2 * len(ranks)) / ncols))
     style.apply_style(7)
     height = row_mm * nrows + 4
     fig, axes = plt.subplots(nrows, ncols, figsize=(176 / 25.4, height / 25.4), squeeze=False)
@@ -84,10 +75,10 @@ def grid_figure(frame, panel_col, order, value, ylabel, path, ncols=3, units="",
         panel_heading(ax, "abcdefghijklmnop"[k], f"{NAMES.get(p, p)} (n = {n})")
     for ax in axes.flat[len(panels):]:
         ax.set_axis_off()
-    for k, (means_, task, title) in enumerate(ranks):      # critical-difference diagrams in the free cells
+    for k, (means_, task, title) in enumerate(ranks):
         start = len(panels) + 2 * k
         first, last = axes.flat[start].get_position(), axes.flat[start + 1].get_position()
-        drop = 7 / height                                        # also use the room of the tick labels below
+        drop = 7 / height
         cd = fig.add_axes([first.x0 - .02, first.y0 - drop, last.x1 - first.x0 + .02, first.height + drop])
         cd_panel(cd, means_, True, task, g=PANEL)
         panel_heading(axes.flat[start], "abcdefghijklmnop"[len(panels) + k], "")
@@ -101,13 +92,12 @@ means = pd.read_csv(SRC / "classification.csv")
 means = means[means.model.eq("mlp")].pivot_table(index="dataset", columns="method", values="mcc_mean")
 grid_figure(cls[cls.model.eq("mlp")], "dataset", list(NAMES), "mcc", "MCC (MLP)", OUT / "classification_endpoints.pdf",
             ncols=4, ranks=[(means, "classification", "Average rank, 14 benchmarks (1 best)")])
-# Clustering: rank diagrams of k-means (a, b) and BitBIRCH (c, d) only. The per-benchmark means are tabulated.
 known = pd.read_csv(SRC / "clustering.csv")
 known = known[known.population.eq("all_rows")].pivot_table(index="dataset", columns="method", values="ami_mean")
 means = pd.read_csv(SRC / "class_count_blind.csv").pivot_table(index="dataset", columns="method", values="ami_mean")
 ops = pd.read_csv(ROOT / "data/bitbirch_factorial/operating_points.csv")
 REPR = {"synrfp-wl-r2-b2048-parity-delta": "synrfp_default", "synrfp-path-r2-b2048-parity-delta": "synrfp_optimal",
-        **{m: m for m in ("drfp", "rdkit_diff", "rdkit_struct", "rxnfp_mlm")}}       # cRXNFP is constant when binarized
+        **{m: m for m in ("drfp", "rdkit_diff", "rdkit_struct", "rxnfp_mlm")}}
 birch = [ops[ops.operating_point.eq(op) & ops.representation.isin(REPR)].assign(method=lambda t: t.representation.map(REPR))
          .pivot_table(index="endpoint", columns="method", values="ami_mean")
          for op in ("fixed_0.35", "closest_to_row_count_k")]
@@ -121,7 +111,7 @@ fig, axes = plt.subplots(2, 2, figsize=(176 / 25.4, H / 25.4))
 fig.subplots_adjust(left=.02, right=.98, bottom=.01, top=1 - 6 / H, wspace=.08, hspace=.22)
 for ax, letter, (table, task, title, methods) in zip(axes.flat, "abcd", PANELS):
     assert len(table) == 12, task
-    table = merge_ecreact(table)                 # ten blocks: the three ECReact levels label the same reactions
+    table = merge_ecreact(table)
     cd_panel(ax, table, True, task, g=PANEL, **({"methods": methods} if methods else {}))
     box = ax.get_position()
     fig.text(box.x0, box.y1 + 1 / H, letter, fontsize=9, fontweight="bold", ha="left", va="bottom")

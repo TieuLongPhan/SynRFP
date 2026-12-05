@@ -1,13 +1,3 @@
-"""SI S4.2 figure: BitBIRCH across Tanimoto thresholds (requests 91 and 106).
-
-a  AMI against the reference classes, b occupied clusters relative to the k estimated from dataset size,
-c share of reactions left as singletons, d share of reactions in the largest cluster. Mean over the
-12 benchmarks (b: median) of the per-benchmark means over five input orders. cRXNFP is constant when
-binarized.
-e share of records in coherent clusters (at least 10 records, at least 90% of one reference class) and
-f share of reference classes that are the majority of a coherent cluster, over thresholds 0.10 to 0.80,
-mean over ten blocks with the three ECReact levels averaged (data/bitbirch_coherence). Writes figures/si/benchmark/bitbirch_sweep.pdf.
-"""
 import sys
 from pathlib import Path
 
@@ -19,9 +9,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.lines import Line2D
 
-import style  # noqa: E402
-from refresh_figures import bar_color, panel_heading  # noqa: E402
-from cd_diagram import MONO  # noqa: E402
+import style
+from refresh_figures import bar_color, panel_heading
+from cd_diagram import MONO
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/bitbirch_factorial"
@@ -64,7 +54,7 @@ for ax, (letter, column, how, title, ylabel) in zip(axes.flat, PANELS):
                 ms=5 if m == "synrfp_optimal" else 3.2, lw=1.8 if m == "synrfp_default" else 1.0,
                 zorder=4 if m == "synrfp_default" else 2)
     ax.axvline(.35, color="#9aa3ad", lw=.7, ls=(0, (3, 3)), zorder=0)
-    first = .1 if letter in "ef" else .2  # coherence was also scored below the released range
+    first = .1 if letter in "ef" else .2
     ax.set_xticks([x / 10 for x in range(int(10 * first), 9)])
     ax.set_xlim(first - .03, .83)
     ax.set_xlabel("Tanimoto threshold", fontsize=6.5)
