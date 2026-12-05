@@ -50,6 +50,7 @@ Core Wrapper & Token Sweeps
 
 .. automodule:: synrfp.encode.core
    :members:
+   :exclude-members: SynRFP
    :undoc-members:
    :show-inheritance:
 

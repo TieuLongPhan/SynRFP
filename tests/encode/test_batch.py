@@ -3,6 +3,7 @@ import unittest
 
 import numpy as np
 
+from synrfp import synrfp
 from synrfp.encode.batch import BatchEncoder
 
 # Detect joblib for parallel tests
@@ -68,6 +69,18 @@ class TestBatchEncoder(unittest.TestCase):
         )
         self.assertIsInstance(X, np.ndarray)
         self.assertEqual(X.shape, (2, 16))
+
+    def test_preset_batch_matches_single_reaction_encoding(self):
+        reactions = ["CCO>>CCO", "CCO>>CC=O"]
+        for preset in ("classification", "regression"):
+            with self.subTest(preset=preset):
+                expected = [synrfp(rsmi, preset=preset) for rsmi in reactions]
+                batch = BatchEncoder.encode(reactions, preset=preset, batch_size=1)
+                np.testing.assert_array_equal(batch, expected)
+                self.assertEqual(batch.shape, (2, 2048))
+
+        with self.assertRaisesRegex(ValueError, "positive even bit length"):
+            BatchEncoder(preset="regression", bits=31)
 
     def test_batch_size_chunks_correctly(self):
         # batch_size=1 forces per-example chunks; behaviour should still match

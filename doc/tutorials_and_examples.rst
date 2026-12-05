@@ -224,7 +224,7 @@ across 12 benchmarks. Here is a minimal implementation:
    labels = [0, 0, 1, 1]
 
    # 1) Encode reactions to SynRFP bitvectors
-   X = BatchEncoder.encode(rxn_data, tokenizer="wl", radius=2, bits=1024)
+   X = BatchEncoder.encode(rxn_data, preset="classification")
    y = np.array(labels)
 
    # 2) Train / test split

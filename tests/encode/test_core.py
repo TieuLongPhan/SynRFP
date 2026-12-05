@@ -1,7 +1,10 @@
 # tests/encode/test_core.py
+from collections import Counter
 import unittest
 
-from synrfp.encode.core import synrfp
+import numpy as np
+
+from synrfp.encode.core import fingerprint_from_tokens, synrfp
 
 # Optional tokenizers / sketchers for smoke tests
 try:
@@ -27,6 +30,41 @@ except Exception:
 
 
 class TestSynRFP(unittest.TestCase):
+    def test_paper_presets_use_the_expected_width_and_channels(self):
+        reaction = "CCO.O>>CC=O.O"
+        self.assertEqual(len(synrfp(reaction)), 1024)
+        self.assertEqual(
+            synrfp(reaction, preset="classification"),
+            synrfp(reaction, tokenizer="wl", radius=2, seed=1, bits=2048, mode="delta"),
+        )
+        delta = synrfp(reaction, bits=1024, mode="delta")
+        pooled = synrfp(reaction, bits=1024, mode="union")
+        self.assertEqual(synrfp(reaction, preset="regression"), delta + pooled)
+
+    def test_regression_preset_from_precomputed_tokens(self):
+        reactants = Counter({17: 2, 21: 1})
+        products = Counter({17: 1, 23: 1})
+        expected = np.concatenate(
+            [
+                fingerprint_from_tokens(reactants, products, bits=32, mode=mode)
+                for mode in ("delta", "union")
+            ]
+        )
+        composite = fingerprint_from_tokens(
+            reactants, products, preset="regression", bits=64
+        )
+        np.testing.assert_array_equal(composite, expected)
+        self.assertEqual(composite.dtype, np.uint8)
+
+    def test_composite_validation(self):
+        reaction = "CCO>>CC=O"
+        with self.assertRaisesRegex(ValueError, "Unknown preset"):
+            synrfp(reaction, preset="unknown")
+        with self.assertRaisesRegex(ValueError, "positive even bit length"):
+            synrfp(reaction, mode="delta_union", bits=63)
+        with self.assertRaisesRegex(ValueError, "requires sketch='parity'"):
+            synrfp(reaction, preset="regression", sketch="minhash")
+
     def test_wl_parity_delta_basic_all_zero_for_identical_sides(self):
         """Delta mode on identical reactant/product should give an all-zero bit vector."""
         rsmi = "CCO>>CCO"

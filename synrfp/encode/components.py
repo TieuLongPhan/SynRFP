@@ -22,6 +22,31 @@ _TOKENIZERS = {
     "path": PathTokenizer,
     "map": MAPTokenizer,
 }
+_PRESET_MODES = {"classification": "delta", "regression": "delta_union"}
+
+
+def resolve_encoding(
+    bits: int | None, mode: str | None, sketch: str, preset: str | None
+) -> tuple[int, str]:
+    """Resolve the bit budget and side combination for any bit-vector encoder."""
+    if preset is not None and preset not in _PRESET_MODES:
+        raise ValueError(
+            f"Unknown preset: {preset!r} (choose 'classification' or 'regression')"
+        )
+    if bits is None:
+        bits = 1024 if preset is None else 2048
+    if mode is None:
+        mode = "delta" if preset is None else _PRESET_MODES[preset]
+    if mode not in ("delta", "union", "delta_union"):
+        raise ValueError(
+            f"Unknown mode: {mode!r} (choose 'delta', 'union', or 'delta_union')"
+        )
+    if mode == "delta_union":
+        if sketch.lower() != "parity":
+            raise ValueError("mode='delta_union' requires sketch='parity'")
+        if not isinstance(bits, int) or bits <= 0 or bits % 2:
+            raise ValueError("mode='delta_union' requires a positive even bit length")
+    return bits, mode
 
 
 def make_tokenizer(

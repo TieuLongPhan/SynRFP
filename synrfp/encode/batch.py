@@ -15,6 +15,8 @@ except Exception:  # pragma: no cover - optional dependency
 
 from synrfp.encode.core import synrfp as _synrfp_call
 
+from .components import resolve_encoding
+
 
 class BatchEncoder:
     """
@@ -32,14 +34,20 @@ class BatchEncoder:
     :type radius: int
     :param sketch: Sketcher name ('parity', 'minhash', 'cw', 'srp', ...).
     :type sketch: str
-    :param bits: Length of the final bit-vector for bit-based sketches.
-    :type bits: int
+    :param bits: Total fingerprint width. Omit for 1,024 bits or the
+        preset's 2,048 bits.
+    :type bits: int | None
     :param m: Sketch size parameter (e.g. number of hash samples/projections).
     :type m: int
     :param seed: RNG seed forwarded to tokenizers/sketchers.
     :type seed: int
-    :param mode: Token aggregation mode: 'delta' or 'union'.
-    :type mode: str
+    :param mode: ``"delta"``, ``"union"`` or ``"delta_union"``. Omit to use
+        the preset's mode or ``"delta"``.
+    :type mode: str | None
+    :param preset: ``"classification"`` for signed delta or ``"regression"``
+        for signed delta followed by pooled context. Explicit encoder settings
+        override preset defaults.
+    :type preset: str | None
     :param node_attrs: Optional node attribute names passed to tokenizers.
     :type node_attrs: Sequence[str] | None
     :param edge_attrs: Optional edge attribute names passed to tokenizers.
@@ -71,13 +79,14 @@ class BatchEncoder:
         tokenizer: str = "wl",
         radius: int = 2,
         sketch: str = "parity",
-        bits: int = 1024,
+        bits: int | None = None,
         m: Optional[int] = None,
         seed: int = 1,
-        mode: str = "delta",
+        mode: str | None = None,
         node_attrs: Optional[Sequence[str]] = None,
         edge_attrs: Optional[Sequence[str]] = None,
         *,
+        preset: str | None = None,
         agents: str = "both",
         n_jobs: int = 1,
         batch_size: Optional[int] = None,
@@ -87,12 +96,11 @@ class BatchEncoder:
         # validation
         if not isinstance(n_jobs, int) or n_jobs == 0:
             raise ValueError("n_jobs must be a non-zero integer; use 1 for serial.")
+        bits, mode = resolve_encoding(bits, mode, sketch, preset)
         if bits <= 0:
             raise ValueError("bits must be a positive integer.")
         if m is not None and m <= 0:
             raise ValueError("m must be a positive integer or None.")
-        if mode not in ("delta", "union"):
-            raise ValueError("mode must be either 'delta' or 'union'.")
         if batch_size is not None and (
             not isinstance(batch_size, int) or batch_size < 1
         ):
@@ -131,7 +139,7 @@ class BatchEncoder:
     def _encode_one(self, rsmi: str) -> List[int]:
         """
         Encode a single reaction SMILES string by delegating to the
-        top-level :func:`synrfp.encode.api.synrfp` function.
+        top-level :func:`synrfp.encode.core.synrfp` function.
 
         :param rsmi: Reaction SMILES string (RSMI).
         :type rsmi: str
@@ -236,13 +244,14 @@ class BatchEncoder:
         tokenizer: str = "wl",
         radius: int = 2,
         sketch: str = "parity",
-        bits: int = 1024,
+        bits: int | None = None,
         m: Optional[int] = None,
         seed: int = 1,
-        mode: str = "delta",
+        mode: str | None = None,
         node_attrs: Optional[Sequence[str]] = None,
         edge_attrs: Optional[Sequence[str]] = None,
         batch_size: Optional[int] = None,
+        preset: str | None = None,
     ) -> np.ndarray:
         """
         Convenience classmethod to encode many reactions (serial execution).
@@ -255,14 +264,16 @@ class BatchEncoder:
         :type radius: int
         :param sketch: Sketcher name.
         :type sketch: str
-        :param bits: Fingerprint length for bit-based sketches.
-        :type bits: int
+        :param bits: Total fingerprint width, including both blocks in a composite.
+        :type bits: int | None
         :param m: Sketch size for MinHash/CWS; ``None`` derives it from ``bits``.
         :type m: int | None
         :param seed: RNG seed.
         :type seed: int
-        :param mode: Token aggregation mode ('delta'|'union').
-        :type mode: str
+        :param mode: ``"delta"``, ``"union"`` or ``"delta_union"``.
+        :type mode: str | None
+        :param preset: ``"classification"`` or ``"regression"``.
+        :type preset: str | None
         :param node_attrs: Node attribute names for tokenizer.
         :type node_attrs: Sequence[str] | None
         :param edge_attrs: Edge attribute names for tokenizer.
@@ -287,6 +298,7 @@ class BatchEncoder:
             mode=mode,
             node_attrs=node_attrs,
             edge_attrs=edge_attrs,
+            preset=preset,
             n_jobs=1,
             batch_size=batch_size,
         )

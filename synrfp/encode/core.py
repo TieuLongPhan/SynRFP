@@ -7,7 +7,7 @@ import numpy as np
 
 from synrfp.graph.reaction import Reaction
 from synrfp.utils import signature_to_bits
-from .components import make_engine, make_tokenizer
+from .components import make_engine, make_tokenizer, resolve_encoding
 from .engine import SynRFP
 from .result import SynRFPResult
 
@@ -20,15 +20,16 @@ def synrfp(
     tokenizer: str = "wl",
     radius: int = 2,
     sketch: str = "parity",
-    bits: int = 1024,
+    bits: int | None = None,
     m: Optional[int] = None,
     seed: int = 1,
-    mode: str = "delta",
+    mode: str | None = None,
     node_attrs: Optional[Sequence[str]] = None,
     edge_attrs: Optional[Sequence[str]] = None,
     bbit: int = 2,
     fold: str = "bbit",
     agents: str = "both",
+    preset: str | None = None,
 ) -> List[int]:
     """
     Convert a reaction SMILES (RSMI) into a binary fingerprint bit-vector.
@@ -37,8 +38,7 @@ def synrfp(
 
     - A tokenizer (WL, Nauty, Morgan, Path, MAP) converts each side into
       multiset tokens.
-    - Depending on ``mode``, either token *delta* (P−R) or *union* (R+P)
-      is computed.
+    - ``mode`` selects signed delta (P−R), pooled counts (R+P), or both.
     - A sketcher (parity, minhash, cw, srp) converts the token set/weights into
       a fixed-size sketch.
     - The sketch is finally mapped into a binary vector of length ``bits``.
@@ -56,19 +56,19 @@ def synrfp(
         ``"cw"`` (consistent weighted sampling) or ``"srp"`` (signed random
         projection, cosine-oriented).
     :type sketch: str
-    :param bits: Length of the final binary fingerprint. For ``"parity"`` it
-        is the internal length of :class:`ParityFold`; for the other sketches it
-        is the bin count used by :func:`signature_to_bits`.
-    :type bits: int
+    :param bits: Total fingerprint width. Omit for 1,024 bits or for the
+        preset's 2,048 bits.
+    :type bits: int | None
     :param m: Number of MinHash/CWS samples. ``None`` sets
         ``m = bits // 2**bbit`` so that the b-bit encoding fills exactly
         ``bits`` positions. SRP always uses ``m = bits`` (one sign per bit).
     :type m: Optional[int]
     :param seed: Hash seed of the sketch.
     :type seed: int
-    :param mode: ``"delta"`` (signed difference P−R) or ``"union"`` (tokens
-        of either side).
-    :type mode: str
+    :param mode: ``"delta"`` (signed difference P−R), ``"union"`` (pooled
+        counts R+P), or ``"delta_union"`` (two equal parity blocks in that
+        order). Omit to use the preset's mode or ``"delta"``.
+    :type mode: str | None
     :param node_attrs: Node attribute names passed to the tokenizer
         (e.g. ``["element"]``).
     :type node_attrs: Optional[Sequence[str]]
@@ -84,15 +84,28 @@ def synrfp(
         ``"both"``, ``"reactants"`` or ``"drop"``; see
         :meth:`synrfp.graph.reaction.Reaction.from_rsmi`.
     :type agents: str
+    :param preset: ``"classification"`` uses signed delta and ``"regression"``
+        uses equal signed-delta and pooled blocks. Both use the standard WL
+        radius-2, parity and seed-1 settings with 2,048 total bits. Explicit
+        encoder arguments override preset defaults.
+    :type preset: str | None
     :return: Fingerprint as a list of 0/1 bits of length ``bits``.
     :rtype: List[int]
-    :raises ValueError: On invalid ``tokenizer``, ``sketch`` or ``mode`` names.
+    :raises ValueError: If the encoder settings are invalid or incompatible.
     :raises RuntimeError: If an optional dependency (e.g. ``datasketch``) is
         missing.
     """
+    bits, mode = resolve_encoding(bits, mode, sketch, preset)
+    channel_bits, channel_mode = _first_channel(bits, mode)
     tokenizer_obj = make_tokenizer(tokenizer, node_attrs, edge_attrs)
     engine = make_engine(
-        tokenizer_obj, radius, sketch=sketch, bits=bits, m=m, seed=seed, bbit=bbit
+        tokenizer_obj,
+        radius,
+        sketch=sketch,
+        bits=channel_bits,
+        m=m,
+        seed=seed,
+        bbit=bbit,
     )
 
     parsed = Reaction.from_rsmi(rsmi, agents=agents)
@@ -104,12 +117,12 @@ def synrfp(
     res: SynRFPResult = engine.fingerprint(
         reactant_G,
         product_G,
-        mode=mode,
+        mode=channel_mode,
         node_attrs=node_attrs,
         edge_attrs=edge_attrs,
     )
 
-    return _to_bits(res, sketch.lower(), bits, fold)
+    return _finish_encoding(engine, res, mode, sketch.lower(), bits, fold)
 
 
 def fingerprint_from_tokens(
@@ -117,12 +130,13 @@ def fingerprint_from_tokens(
     tokens_P,
     *,
     sketch: str = "parity",
-    bits: int = 1024,
+    bits: int | None = None,
     m: Optional[int] = None,
     seed: int = 1,
-    mode: str = "delta",
+    mode: str | None = None,
     bbit: int = 2,
     fold: str = "bbit",
+    preset: str | None = None,
 ) -> np.ndarray:
     """
     Bit fingerprint from precomputed side token counts.
@@ -132,12 +146,39 @@ def fingerprint_from_tokens(
 
     :param tokens_R: Reactant-side token counts (``collections.Counter``).
     :param tokens_P: Product-side token counts (``collections.Counter``).
+    :param mode: Side combination, including ``"delta_union"`` for parity.
+    :type mode: str | None
+    :param bits: Total fingerprint width, including both blocks in a composite.
+    :type bits: int | None
+    :param preset: ``"classification"`` or ``"regression"`` supplies the
+        default width and side combination for the supplied token counts.
+    :type preset: str | None
     :return: ``uint8`` array of length ``bits``.
     :rtype: numpy.ndarray
     """
-    engine = make_engine(None, 0, sketch=sketch, bits=bits, m=m, seed=seed, bbit=bbit)
-    res = engine.fingerprint_from_tokens(tokens_R, tokens_P, mode=mode)
-    return np.asarray(_to_bits(res, sketch.lower(), bits, fold), dtype=np.uint8)
+    bits, mode = resolve_encoding(bits, mode, sketch, preset)
+    channel_bits, channel_mode = _first_channel(bits, mode)
+    engine = make_engine(
+        None, 0, sketch=sketch, bits=channel_bits, m=m, seed=seed, bbit=bbit
+    )
+    res = engine.fingerprint_from_tokens(tokens_R, tokens_P, mode=channel_mode)
+    bits_out = _finish_encoding(engine, res, mode, sketch.lower(), bits, fold)
+    return np.asarray(bits_out, dtype=np.uint8)
+
+
+def _first_channel(bits: int, mode: str) -> tuple[int, str]:
+    return (bits // 2, "delta") if mode == "delta_union" else (bits, mode)
+
+
+def _finish_encoding(
+    engine: SynRFP, res: SynRFPResult, mode: str, sketch: str, bits: int, fold: str
+) -> List[int]:
+    if mode == "delta_union":
+        pooled = engine.fingerprint_from_tokens(
+            res.tokens_R, res.tokens_P, mode="union"
+        )
+        return res.to_binary() + pooled.to_binary()
+    return _to_bits(res, sketch, bits, fold)
 
 
 def _to_bits(res: SynRFPResult, sketch_lower: str, bits: int, fold: str) -> List[int]:

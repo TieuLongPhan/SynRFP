@@ -77,6 +77,7 @@ Decomposes molecular graphs into discrete structural motifs:
 Combines reactant ($C_G$) and product ($C_H$) token multisets:
 - **Signed Delta ($\Delta = C_H - C_G$, `mode="delta"`)**: Encodes the net chemical change. Formed motifs have $\Delta > 0$, consumed motifs have $\Delta < 0$, and unchanged spectators have $\Delta = 0$. Sign-lifting ($\mathcal{C} \times \{+, -\}$) preserves directionality.
 - **Total Count ($U = C_H + C_G$, `mode="union"`)**: Retains coarse molecular context across both reaction sides.
+- **Delta + pooled context** (`mode="delta_union"`) concatenates two equal-width parity sketches, with signed delta first and pooled context second.
 
 ### 3. Sketcher ($\mathcal{S}_\Xi$)
 Compresses sparse token summaries into fixed-length vectors:
@@ -91,7 +92,7 @@ Compresses sparse token summaries into fixed-length vectors:
 
 The [seven-task comparison](Experiments/releases/65_default_optimal/publication_metadata/default_optimal_v1/README.md) evaluates classification, clustering, yield, activation barriers, feasibility, reagent prediction and condition prediction. The [factorial](Experiments/releases/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md) compares 72 constructions at a fixed 2,048-bit budget. The [specialist reference release](Experiments/releases/72_completed_references/README.md) adds the completed yield, D-MPNN and SynCat comparisons.
 
-The shared study preset uses WL, radius 2, parity folding, signed delta, 2,048 bits and seed 1. The Python API defaults to 1,024 bits. The factorial also evaluates two-channel fingerprints and uses unit weights for CWS after count combination. Its corrected Morgan rows use the [graph-native count implementation at revision 54cebc43](https://github.com/TieuLongPhan/SynRFP/blob/54cebc43c5814370c1be26220df76bbb1454f1fc/synrfp/tokenizers/morgan.py).
+The original shared benchmark reference uses WL, radius 2, parity folding, signed delta, 2,048 bits and seed 1. The factorial also evaluates two-channel fingerprints and uses unit weights for CWS after count combination. Its corrected Morgan rows use the [graph-native count implementation at revision 54cebc43](https://github.com/TieuLongPhan/SynRFP/blob/54cebc43c5814370c1be26220df76bbb1454f1fc/synrfp/tokenizers/morgan.py).
 
 From this benchmark checkout, list the released data directories and verify their contents with Python 3.11+ and Git.
 
@@ -130,6 +131,24 @@ pytest
 
 ## 🚀 Quick Start & Usage Examples
 
+### Task presets
+
+Both presets use WL radius 2, parity folding, seed 1 and 2,048 total bits.
+Classification uses signed delta. Regression uses 1,024 signed-delta bits
+followed by 1,024 pooled-context bits.
+
+```python
+from synrfp import BatchEncoder, synrfp
+
+reaction = "CCO>>CC=O"
+classification_fp = synrfp(reaction, preset="classification")
+regression_fp = synrfp(reaction, preset="regression")
+regression_features = BatchEncoder.encode([reaction], preset="regression")
+```
+
+With no preset, the API defaults to 1,024-bit signed delta. Explicit settings
+override preset defaults. `delta_union` uses parity folding and an even bit width.
+
 ### 1. One-Line Fingerprint Generation
 Compute a fixed-length binary fingerprint directly from a reaction SMILES:
 
@@ -143,7 +162,7 @@ bits = synrfp(
     radius=2,          # neighborhood radius
     sketch="parity",   # "parity", "minhash", "cw", "srp"
     bits=1024,         # fingerprint bit length
-    mode="delta",      # "delta" (net change) or "union" (total abundance)
+    mode="delta",      # "delta", "union" or "delta_union"
     seed=42,
 )
 
@@ -266,7 +285,7 @@ from sklearn.metrics import matthews_corrcoef, classification_report
 from synrfp import BatchEncoder
 
 # Encode reactions
-X = BatchEncoder.encode(reactions, tokenizer="wl", radius=2, bits=1024)
+X = BatchEncoder.encode(reactions, preset="classification")
 y = np.array(labels)
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -292,8 +311,9 @@ Parameters for single-reaction and batch encoding are listed below.
 | `tokenizer` | `str` | `"wl"` | Subgraph extractor: `"wl"`, `"morgan"`, `"path"`, `"nauty"`, `"map"`. |
 | `radius` | `int` | `2` | Context radius or refinement iterations (used by WL, Morgan, Nauty). |
 | `sketch` | `str` | `"parity"` | Compression scheme: `"parity"` (ParityFold), `"minhash"` (MinHash), `"cw"` (CWSketch), `"srp"` (Signed Random Projection). |
-| `bits` | `int` | `1024` | Total bit length of the resulting fingerprint vector. |
-| `mode` | `str` | `"delta"` | Combiner mode: `"delta"` (signed net change $C_H - C_G$) or `"union"` (total count $C_H + C_G$). |
+| `preset` | `str` or `None` | `None` | `"classification"` or `"regression"` supplies the default width and side combination. |
+| `bits` | `int` or `None` | `None` | Total bit width. Omit for 1,024 bits or the preset’s 2,048 bits. |
+| `mode` | `str` or `None` | `None` | `"delta"` (signed net change), `"union"` (pooled counts), or `"delta_union"` (two parity blocks). Omit for the preset’s mode or `"delta"`. |
 | `seed` | `int` | `1` | Hash randomization seed for reproducible sketching. |
 | `agents` | `str` | `"both"` | Treatment of spectator agents written in SMILES: `"both"` (cancels in delta), `"reactants"`, or `"drop"`. |
 | `bbit` | `int` | `2` | Bits per sample for $b$-bit minwise hashing in MinHash/CWS (single-reaction API). |

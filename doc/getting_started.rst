@@ -96,6 +96,7 @@ Core Concepts & The Three Stages
 2. **Combination ($\operatorname{Comb}_\omega$)**:
    - ``mode="delta"`` ($\Delta = C_H - C_G$): Signed net change. Identifies created motifs ($\Delta > 0$) vs. consumed motifs ($\Delta < 0$), cancels spectator agents, and enforces directionality ($\Delta(H \to G) = -\Delta(G \to H)$).
    - ``mode="union"`` ($U = C_H + C_G$): Unsigned total motif abundance preserving overall chemical context.
+   - ``mode="delta_union"`` concatenates equal-width parity sketches of the signed delta and pooled context, in that order.
 
 3. **Sketching ($\mathcal{S}$)**:
    - :class:`~synrfp.sketchers.parity_fold.ParityFold`: Compact XOR parity folding into $B$ bits.
@@ -107,10 +108,31 @@ Core Concepts & The Three Stages
 Minimal Examples
 ----------------
 
+Classification and regression presets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Both presets use Weisfeiler–Lehman radius 2, parity folding, seed 1 and 2,048 total bits.
+
+* ``preset="classification"`` uses signed delta for all 2,048 bits.
+* ``preset="regression"`` uses 1,024 signed-delta bits followed by 1,024 pooled-context bits.
+
+.. code-block:: python
+
+   from synrfp import BatchEncoder, synrfp
+
+   reaction = "CCO>>CC=O"
+   classifier_input = synrfp(reaction, preset="classification")
+   regressor_input = synrfp(reaction, preset="regression")
+   batch = BatchEncoder(preset="regression").encode_many([reaction])
+
+Explicit encoder arguments override preset defaults. With no preset, the API
+defaults to 1,024-bit signed delta. ``mode="delta_union"`` uses parity folding
+and requires a positive even bit width.
+
 1. High-Level One-Liner
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Compute a 1024-bit binary fingerprint with default parameters:
+Configure a 1,024-bit signed-delta fingerprint with explicit parameters.
 
 .. code-block:: python
 

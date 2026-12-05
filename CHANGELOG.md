@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Add classification and regression presets to single-reaction, batch and
+precomputed-token encoding. Both use a 2,048-bit budget with WL radius 2 and
+parity folding. Regression splits that budget equally between signed delta
+and pooled context.
+
 ## 0.0.4
 
 MorganTokenizer now implements graph-native count ECFP with fixed atom invariants
