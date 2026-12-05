@@ -1,0 +1,934 @@
+experiment,package_or_hardware,version,source,evidence
+05,Python,unknown,unknown,No experiment-bound recorded version established
+05,NumPy,unknown,unknown,No experiment-bound recorded version established
+05,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+05,PyTorch,unknown,unknown,No experiment-bound recorded version established
+05,CUDA,unknown,unknown,No experiment-bound recorded version established
+05,RDKit,unknown,unknown,No experiment-bound recorded version established
+05,SynKit,unknown,unknown,No experiment-bound recorded version established
+05,SynRFP,unknown,unknown,No experiment-bound recorded version established
+05,DRFP,unknown,unknown,No experiment-bound recorded version established
+07,Python,unknown,unknown,No experiment-bound recorded version established
+07,NumPy,unknown,unknown,No experiment-bound recorded version established
+07,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+07,PyTorch,unknown,unknown,No experiment-bound recorded version established
+07,CUDA,unknown,unknown,No experiment-bound recorded version established
+07,RDKit,unknown,unknown,No experiment-bound recorded version established
+07,SynKit,unknown,unknown,No experiment-bound recorded version established
+07,SynRFP,unknown,unknown,No experiment-bound recorded version established
+07,DRFP,unknown,unknown,No experiment-bound recorded version established
+12,Python,3.11.16,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,NumPy,1.23.5,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,NumPy,2.4.6,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,scikit-learn,0.23.1,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,scikit-learn,1.9.1,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,PyTorch,unknown,unknown,No experiment-bound recorded version established
+12,CUDA,unknown,unknown,No experiment-bound recorded version established
+12,RDKit,2026.3.6,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,SynKit,1.6.2,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,SynRFP,unknown,unknown,No experiment-bound recorded version established
+12,DRFP,0.3.7,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,pandas,3.0.5,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,SciPy,1.17.1,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,SciPy,1.4.1,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,transformers,4.46.3,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,tokenizers,0.20.3,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,rxnfp,0.1.0,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,openpyxl,3.1.5,run record,Experiments/12_validation/runs/environment/pip_freeze.txt
+12,joblib,1.4.2,run record,Experiments/12_validation/runs/environment/rxnfp_pip_freeze.txt
+12,joblib,1.6.0,run record,Experiments/12_validation/publication_metadata/environment/environment.json; Experiments/12_validation/publication_metadata/manifests/03_retrieval_proxy_freeze.json; Experiments/12_validation/runs/environment/environment.json
+12,xgboost,3.2.0,run record,Experiments/12_validation/runs/environment/pip_freeze.txt
+13,Python,unknown,unknown,No experiment-bound recorded version established
+13,NumPy,1.23.5,run record,Experiments/13_yield/runs/context_i0_f0_groupcv_v1/inner/context_all__baseline512__f0/training.json; Experiments/13_yield/runs/context_i0_f0_groupcv_v1/inner/context_all__baseline512__f1/training.json; Experiments/13_yield/runs/context_i0_f0_groupcv_v1/inner/context_all__baseline512__f2/training.json
+13,NumPy,2.4.6,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+13,scikit-learn,1.9.1,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+13,PyTorch,2.13.0+cu130,run record,Experiments/13_yield/runs/config_screen_v1/models/inner_0/drfp/training.json; Experiments/13_yield/runs/config_screen_v1/models/inner_0/synrfp_default/training.json; Experiments/13_yield/runs/config_screen_v1/models/inner_0/synrfp_r2b2048/training.json
+13,PyTorch,2.4.0.post301,run record,Experiments/13_yield/runs/context_i0_f0_groupcv_v1/inner/context_all__baseline512__f0/training.json; Experiments/13_yield/runs/context_i0_f0_groupcv_v1/inner/context_all__baseline512__f1/training.json; Experiments/13_yield/runs/context_i0_f0_groupcv_v1/inner/context_all__baseline512__f2/training.json
+13,CUDA,unknown,unknown,No experiment-bound recorded version established
+13,RDKit,2026.3.6,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+13,SynKit,1.6.2,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+13,SynRFP,unknown,unknown,No experiment-bound recorded version established
+13,DRFP,0.3.7,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+13,pandas,3.0.5,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+13,joblib,1.6.0,run record,Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json; Experiments/13_yield/publication_metadata/continuous_allfps_v1/preflight.json @ exp/reproducible-benchmark; Experiments/13_yield/runs/continuous_allfps_v1/preflight.json
+14,Python,unknown,unknown,No experiment-bound recorded version established
+14,NumPy,2.4.6,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,scikit-learn,1.9.0,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,PyTorch,2.13.0,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,PyTorch,2.13.0+cu130,run record,Experiments/12_validation/runs/barrier_r2_2048_cpu_v1/models/cyclo/cv_r0_f0_f100/synrfp_r2b2048/training.json; Experiments/12_validation/runs/barrier_r2_2048_cpu_v1/models/cyclo/cv_r0_f1_f100/synrfp_r2b2048/training.json; Experiments/12_validation/runs/barrier_r2_2048_cpu_v1/models/cyclo/cv_r0_f2_f100/synrfp_r2b2048/training.json
+14,PyTorch,2.4.0.post301,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/crxnfp/training.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/drfp/training.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/rdkit_diff/training.json
+14,CUDA,13.0.3.0,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,RDKit,2026.3.4,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,SynKit,1.6.0,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,SynRFP,unknown,unknown,No experiment-bound recorded version established
+14,DRFP,unknown,unknown,No experiment-bound recorded version established
+14,pandas,3.0.5,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,SciPy,1.17.1,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,Chemprop,2.3.0,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,torch-geometric,2.8.0.post1,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,openpyxl,3.1.5,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+14,joblib,1.5.3,run record,Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f0_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f1_f100/chemprop_v2_default/chemprop/environment.json; Experiments/12_validation/runs/barrier_allfps_v1/models/cyclo/cv_r0_f2_f100/chemprop_v2_default/chemprop/environment.json
+16,Python,unknown,unknown,No experiment-bound recorded version established
+16,NumPy,unknown,unknown,No experiment-bound recorded version established
+16,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+16,PyTorch,unknown,unknown,No experiment-bound recorded version established
+16,CUDA,unknown,unknown,No experiment-bound recorded version established
+16,RDKit,unknown,unknown,No experiment-bound recorded version established
+16,SynKit,unknown,unknown,No experiment-bound recorded version established
+16,SynRFP,unknown,unknown,No experiment-bound recorded version established
+16,DRFP,unknown,unknown,No experiment-bound recorded version established
+19,Python,unknown,unknown,No experiment-bound recorded version established
+19,NumPy,2.4.6,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+19,scikit-learn,1.9.1,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+19,PyTorch,1.11.0,run record,Experiments/19_syncluster_reference/external/SynCluster/environment.yaml
+19,CUDA,unknown,unknown,No experiment-bound recorded version established
+19,RDKit,unknown,unknown,No experiment-bound recorded version established
+19,SynKit,unknown,unknown,No experiment-bound recorded version established
+19,SynRFP,unknown,unknown,No experiment-bound recorded version established
+19,DRFP,unknown,unknown,No experiment-bound recorded version established
+19,pandas,3.0.5,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+19,SciPy,1.17.1,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+20,Python,unknown,unknown,No experiment-bound recorded version established
+20,NumPy,unknown,unknown,No experiment-bound recorded version established
+20,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+20,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/focused_factorial_v1/models/yield/bh_classic/FullCV_01/drfp/attempt-001/training.json; ../../../../.local/share/synrfp-runs/focused_factorial_v1/models/yield/bh_classic/FullCV_01/synrfp-morgan-r2-b2048-cw-delta/attempt-001/training.json; ../../../../.local/share/synrfp-runs/focused_factorial_v1/models/yield/bh_classic/FullCV_01/synrfp-morgan-r2-b2048-cw-delta_union/attempt-001/training.json
+20,CUDA,unknown,unknown,No experiment-bound recorded version established
+20,RDKit,unknown,unknown,No experiment-bound recorded version established
+20,SynKit,unknown,unknown,No experiment-bound recorded version established
+20,SynRFP,unknown,unknown,No experiment-bound recorded version established
+20,DRFP,unknown,unknown,No experiment-bound recorded version established
+22,Python,unknown,unknown,No experiment-bound recorded version established
+22,NumPy,unknown,unknown,No experiment-bound recorded version established
+22,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+22,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/all_endpoint_factorial_full_v1/models/classification__ecreact_1__f0__synrfp-morgan-r2-b2048-cw-delta/attempt-001/training.json; ../../../../.local/share/synrfp-runs/all_endpoint_factorial_full_v1/models/classification__ecreact_1__f0__synrfp-morgan-r2-b2048-cw-delta_union/attempt-001/training.json; ../../../../.local/share/synrfp-runs/all_endpoint_factorial_full_v1/preflight_fixture_v1/yield_reference/training.json
+22,CUDA,unknown,unknown,No experiment-bound recorded version established
+22,RDKit,unknown,unknown,No experiment-bound recorded version established
+22,SynKit,unknown,unknown,No experiment-bound recorded version established
+22,SynRFP,unknown,unknown,No experiment-bound recorded version established
+22,DRFP,unknown,unknown,No experiment-bound recorded version established
+23,Python,unknown,unknown,No experiment-bound recorded version established
+23,NumPy,unknown,unknown,No experiment-bound recorded version established
+23,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+23,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/reagent_prediction_v1/models/crxnfp__group_fold0/training.json; ../../../../.local/share/synrfp-runs/reagent_prediction_v1/models/crxnfp__group_fold1/training.json; ../../../../.local/share/synrfp-runs/reagent_prediction_v1/models/crxnfp__group_fold2/training.json
+23,CUDA,13.0,run record,../../../../.local/share/synrfp-runs/reagent_prediction_v1/models/crxnfp__group_fold0/training.json; ../../../../.local/share/synrfp-runs/reagent_prediction_v1/models/crxnfp__group_fold1/training.json; ../../../../.local/share/synrfp-runs/reagent_prediction_v1/models/crxnfp__group_fold2/training.json
+23,RDKit,unknown,unknown,No experiment-bound recorded version established
+23,SynKit,unknown,unknown,No experiment-bound recorded version established
+23,SynRFP,unknown,unknown,No experiment-bound recorded version established
+23,DRFP,unknown,unknown,No experiment-bound recorded version established
+24,Python,unknown,unknown,No experiment-bound recorded version established
+24,NumPy,unknown,unknown,No experiment-bound recorded version established
+24,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+24,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/feasibility_frea_v1/models/crxnfp__seed0/attempt-001/training.json; ../../../../.local/share/synrfp-runs/feasibility_frea_v1/preflight_fixture_v1/first/training.json; ../../../../.local/share/synrfp-runs/feasibility_frea_v1/preflight_fixture_v1/repeated/training.json
+24,CUDA,13.0,run record,../../../../.local/share/synrfp-runs/feasibility_frea_v1/models/crxnfp__seed0/attempt-001/training.json; ../../../../.local/share/synrfp-runs/feasibility_frea_v1/preflight_fixture_v1/first/training.json; ../../../../.local/share/synrfp-runs/feasibility_frea_v1/preflight_fixture_v1/repeated/training.json
+24,RDKit,unknown,unknown,No experiment-bound recorded version established
+24,SynKit,unknown,unknown,No experiment-bound recorded version established
+24,SynRFP,unknown,unknown,No experiment-bound recorded version established
+24,DRFP,unknown,unknown,No experiment-bound recorded version established
+35,Python,unknown,unknown,No experiment-bound recorded version established
+35,NumPy,1.26.4,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/runtime_environment.json
+35,NumPy,2.4.6,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+35,scikit-learn,1.6.0,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/runtime_environment.json
+35,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/models/seed2/result.json; ../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/models/seed3/result.json; ../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/models/seed4/result.json
+35,PyTorch,2.4.0,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/runtime_environment.json
+35,PyTorch,2.4.0+cu121,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/models/seed0/result.json; ../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/models/seed1/result.json
+35,PyTorch,2.4.0.post301,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+35,CUDA,unknown,unknown,No experiment-bound recorded version established
+35,RDKit,2024.3.3,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/runtime_environment.json
+35,RDKit,2026.3.6,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+35,SynKit,unknown,unknown,No experiment-bound recorded version established
+35,SynRFP,unknown,unknown,No experiment-bound recorded version established
+35,DRFP,unknown,unknown,No experiment-bound recorded version established
+35,pandas,2.0.3,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+35,pandas,3.0.5,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+35,SciPy,1.14.1,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/runtime_environment.json
+35,torch-geometric,2.5.2,run record,../../../../.local/share/synrfp-runs/specialist_references_v1/syncat_feasibility/runtime_environment.json
+37,Python,unknown,unknown,No experiment-bound recorded version established
+37,NumPy,unknown,unknown,No experiment-bound recorded version established
+37,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+37,PyTorch,unknown,unknown,No experiment-bound recorded version established
+37,CUDA,unknown,unknown,No experiment-bound recorded version established
+37,RDKit,unknown,unknown,No experiment-bound recorded version established
+37,SynKit,unknown,unknown,No experiment-bound recorded version established
+37,SynRFP,unknown,unknown,No experiment-bound recorded version established
+37,DRFP,unknown,unknown,No experiment-bound recorded version established
+47,Python,unknown,unknown,No experiment-bound recorded version established
+47,NumPy,unknown,unknown,No experiment-bound recorded version established
+47,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+47,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/morgan_all_tasks_correction_v1/models/barrier__b97xd3__synrfp-morgan-r2-b2048-cw-delta__group_cv_f0/attempt-001/training.json; ../../../../.local/share/synrfp-runs/morgan_all_tasks_correction_v1/models/barrier__b97xd3__synrfp-morgan-r2-b2048-cw-delta__group_cv_f1/attempt-001/training.json; ../../../../.local/share/synrfp-runs/morgan_all_tasks_correction_v1/models/barrier__b97xd3__synrfp-morgan-r2-b2048-cw-delta__group_cv_f2/attempt-001/training.json
+47,CUDA,unknown,unknown,No experiment-bound recorded version established
+47,RDKit,unknown,unknown,No experiment-bound recorded version established
+47,SynKit,unknown,unknown,No experiment-bound recorded version established
+47,SynRFP,unknown,unknown,No experiment-bound recorded version established
+47,DRFP,unknown,unknown,No experiment-bound recorded version established
+48,Python,unknown,unknown,No experiment-bound recorded version established
+48,NumPy,unknown,unknown,No experiment-bound recorded version established
+48,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+48,PyTorch,unknown,unknown,No experiment-bound recorded version established
+48,CUDA,unknown,unknown,No experiment-bound recorded version established
+48,RDKit,2024.03.5,run record,../../../../.local/share/synrfp-runs/yield_input_repair_v1/parser_audit/COMPLETE.json
+48,SynKit,unknown,unknown,No experiment-bound recorded version established
+48,SynRFP,unknown,unknown,No experiment-bound recorded version established
+48,DRFP,unknown,unknown,No experiment-bound recorded version established
+51,Python,unknown,unknown,No experiment-bound recorded version established
+51,NumPy,unknown,unknown,No experiment-bound recorded version established
+51,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+51,PyTorch,unknown,unknown,No experiment-bound recorded version established
+51,CUDA,unknown,unknown,No experiment-bound recorded version established
+51,RDKit,unknown,unknown,No experiment-bound recorded version established
+51,SynKit,unknown,unknown,No experiment-bound recorded version established
+51,SynRFP,unknown,unknown,No experiment-bound recorded version established
+51,DRFP,unknown,unknown,No experiment-bound recorded version established
+56,Python,unknown,unknown,No experiment-bound recorded version established
+56,NumPy,unknown,unknown,No experiment-bound recorded version established
+56,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+56,PyTorch,unknown,unknown,No experiment-bound recorded version established
+56,CUDA,unknown,unknown,No experiment-bound recorded version established
+56,RDKit,unknown,unknown,No experiment-bound recorded version established
+56,SynKit,unknown,unknown,No experiment-bound recorded version established
+56,SynRFP,unknown,unknown,No experiment-bound recorded version established
+56,DRFP,unknown,unknown,No experiment-bound recorded version established
+57,Python,unknown,unknown,No experiment-bound recorded version established
+57,NumPy,unknown,unknown,No experiment-bound recorded version established
+57,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+57,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/uspto_literal_fullrow_v1/models/uspto_yield__pubdup_f0__crxnfp/attempt_d54-1792768812520891881/training.json; ../../../../.local/share/synrfp-runs/uspto_literal_fullrow_v1/models/uspto_yield__pubdup_f0__drfp/attempt_d54-1792603927222922043/training.json; ../../../../.local/share/synrfp-runs/uspto_literal_fullrow_v1/models/uspto_yield__pubdup_f0__rdkit_diff/attempt_d54-1792611082718160663/training.json
+57,CUDA,unknown,unknown,No experiment-bound recorded version established
+57,RDKit,unknown,unknown,No experiment-bound recorded version established
+57,SynKit,unknown,unknown,No experiment-bound recorded version established
+57,SynRFP,unknown,unknown,No experiment-bound recorded version established
+57,DRFP,unknown,unknown,No experiment-bound recorded version established
+65,Python,unknown,unknown,No experiment-bound recorded version established
+65,NumPy,unknown,unknown,No experiment-bound recorded version established
+65,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+65,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/default_optimal_benchmark_v1/models/barrier__b97xd3__cv_r0_f0__1.0__synrfp_optimal/attempt-1793076124471356511/training.json; ../../../../.local/share/synrfp-runs/default_optimal_benchmark_v1/models/barrier__b97xd3__cv_r0_f1__1.0__synrfp_optimal/attempt-1793077120164941606/training.json; ../../../../.local/share/synrfp-runs/default_optimal_benchmark_v1/models/barrier__b97xd3__cv_r0_f2__1.0__synrfp_optimal/attempt-1793081392037272894/training.json
+65,CUDA,unknown,unknown,No experiment-bound recorded version established
+65,RDKit,unknown,unknown,No experiment-bound recorded version established
+65,SynKit,unknown,unknown,No experiment-bound recorded version established
+65,SynRFP,unknown,unknown,No experiment-bound recorded version established
+65,DRFP,unknown,unknown,No experiment-bound recorded version established
+72,Python,unknown,unknown,No experiment-bound recorded version established
+72,NumPy,unknown,unknown,No experiment-bound recorded version established
+72,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+72,PyTorch,unknown,unknown,No experiment-bound recorded version established
+72,CUDA,unknown,unknown,No experiment-bound recorded version established
+72,RDKit,unknown,unknown,No experiment-bound recorded version established
+72,SynKit,unknown,unknown,No experiment-bound recorded version established
+72,SynRFP,unknown,unknown,No experiment-bound recorded version established
+72,DRFP,unknown,unknown,No experiment-bound recorded version established
+73:E1,Python,3.12.7,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:E1,NumPy,2.4.4,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:E1,scikit-learn,1.7.2,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:E1,PyTorch,unknown,unknown,No experiment-bound recorded version established
+73:E1,CUDA,unknown,unknown,No experiment-bound recorded version established
+73:E1,RDKit,2026.3.1,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:E1,SynKit,1.7.0,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:E1,SynRFP,unknown,unknown,No experiment-bound recorded version established
+73:E1,DRFP,unknown,unknown,No experiment-bound recorded version established
+73:E1,pandas,2.3.3,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:E1,joblib,1.5.3,run record,../SynRFP-context-e1/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221613Z/results/manifest.json; ../SynRFP-context-e1/Experiments/work/context_attribution/E1-20261123T221902Z-24cpu/results/manifest.json
+73:resume,Python,unknown,unknown,No experiment-bound recorded version established
+73:resume,NumPy,2.4.6,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+73:resume,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+73:resume,PyTorch,2.4.0.post301,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+73:resume,CUDA,unknown,unknown,No experiment-bound recorded version established
+73:resume,RDKit,2026.3.6,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+73:resume,SynKit,unknown,unknown,No experiment-bound recorded version established
+73:resume,SynRFP,unknown,unknown,No experiment-bound recorded version established
+73:resume,DRFP,unknown,unknown,No experiment-bound recorded version established
+73:resume,pandas,2.0.3,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+73:resume,pandas,3.0.5,run record,Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+74:context,Python,3.12.7,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:context,NumPy,2.4.4,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:context,scikit-learn,1.7.2,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:context,PyTorch,unknown,unknown,No experiment-bound recorded version established
+74:context,CUDA,unknown,unknown,No experiment-bound recorded version established
+74:context,RDKit,2026.3.1,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:context,SynKit,1.7.0,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:context,SynRFP,unknown,unknown,No experiment-bound recorded version established
+74:context,DRFP,unknown,unknown,No experiment-bound recorded version established
+74:context,pandas,2.3.3,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:context,joblib,1.5.3,run record,../../../../.local/share/synrfp-runs/context_dependence_d421d7ae/qp_primary_v1/manifest.json; ../SynRFP-target-dependence/Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json; Experiments/74_context_dependence/publication_metadata/quantumpioneer_v1/manifest.json @ exp/enzymemap-target-dependence
+74:delta,Python,unknown,unknown,No experiment-bound recorded version established
+74:delta,NumPy,unknown,unknown,No experiment-bound recorded version established
+74:delta,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+74:delta,PyTorch,unknown,unknown,No experiment-bound recorded version established
+74:delta,CUDA,unknown,unknown,No experiment-bound recorded version established
+74:delta,RDKit,unknown,unknown,No experiment-bound recorded version established
+74:delta,SynKit,unknown,unknown,No experiment-bound recorded version established
+74:delta,SynRFP,unknown,unknown,No experiment-bound recorded version established
+74:delta,DRFP,unknown,unknown,No experiment-bound recorded version established
+75,Python,unknown,unknown,No experiment-bound recorded version established
+75,NumPy,unknown,unknown,No experiment-bound recorded version established
+75,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+75,PyTorch,unknown,unknown,No experiment-bound recorded version established
+75,CUDA,unknown,unknown,No experiment-bound recorded version established
+75,RDKit,unknown,unknown,No experiment-bound recorded version established
+75,SynKit,unknown,unknown,No experiment-bound recorded version established
+75,SynRFP,unknown,unknown,No experiment-bound recorded version established
+75,DRFP,unknown,unknown,No experiment-bound recorded version established
+78,Python,unknown,unknown,No experiment-bound recorded version established
+78,NumPy,unknown,unknown,No experiment-bound recorded version established
+78,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+78,PyTorch,unknown,unknown,No experiment-bound recorded version established
+78,CUDA,unknown,unknown,No experiment-bound recorded version established
+78,RDKit,unknown,unknown,No experiment-bound recorded version established
+78,SynKit,unknown,unknown,No experiment-bound recorded version established
+78,SynRFP,unknown,unknown,No experiment-bound recorded version established
+78,DRFP,unknown,unknown,No experiment-bound recorded version established
+86,Python,unknown,unknown,No experiment-bound recorded version established
+86,NumPy,1.23.5,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request86_invariance_v1/rxnfp_mlm_COMPLETE.json
+86,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/classical_COMPLETE.json; ../SynRFP-invariance-all-fps/Experiments/86_invariance_all_fps/publication_metadata/error_floor_ec_mech_v1/COMPLETE.json; Experiments/86_invariance_all_fps/publication_metadata/error_floor_ec_mech_v1/COMPLETE.json @ exp/86-invariance-all-fps
+86,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+86,PyTorch,2.4.0.post301,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request86_invariance_v1/rxnfp_mlm_COMPLETE.json
+86,CUDA,unknown,unknown,No experiment-bound recorded version established
+86,RDKit,2024.3.5,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request86_invariance_v1/rxnfp_mlm_COMPLETE.json
+86,RDKit,2026.3.6,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/classical_COMPLETE.json
+86,SynKit,1.6.2,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/classical_COMPLETE.json
+86,SynRFP,unknown,unknown,No experiment-bound recorded version established
+86,DRFP,0.3.7,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/classical_COMPLETE.json
+86,pandas,3.0.5,run record,../SynRFP-invariance-all-fps/Experiments/86_invariance_all_fps/publication_metadata/error_floor_ec_mech_v1/COMPLETE.json; Experiments/86_invariance_all_fps/publication_metadata/error_floor_ec_mech_v1/COMPLETE.json @ exp/86-invariance-all-fps
+86,transformers,4.46.3,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request86_invariance_v1/rxnfp_mlm_COMPLETE.json
+86,rxnfp,0.1.0,run record,../../../../.local/share/synrfp-runs/request86_invariance_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request86_invariance_v1/rxnfp_mlm_COMPLETE.json
+88,Python,unknown,unknown,No experiment-bound recorded version established
+88,NumPy,2.4.6,run record,../SynRFP-witness-examples/Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json; Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json @ exp/88-witness-examples
+88,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+88,PyTorch,unknown,unknown,No experiment-bound recorded version established
+88,CUDA,unknown,unknown,No experiment-bound recorded version established
+88,RDKit,2026.3.6,run record,../SynRFP-witness-examples/Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json; Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json @ exp/88-witness-examples
+88,SynKit,1.6.2,run record,../SynRFP-witness-examples/Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json; Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json @ exp/88-witness-examples
+88,SynRFP,unknown,unknown,No experiment-bound recorded version established
+88,DRFP,0.3.7,run record,../SynRFP-witness-examples/Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json; Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json @ exp/88-witness-examples
+88,pandas,3.0.5,run record,../SynRFP-witness-examples/Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json; Experiments/88_witness_examples/publication_metadata/witness_examples_v1/COMPLETE.json @ exp/88-witness-examples
+89,Python,unknown,unknown,No experiment-bound recorded version established
+89,NumPy,2.4.6,run record,../SynRFP-benchmark-examples/Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json; Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json @ exp/89-benchmark-examples
+89,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+89,PyTorch,unknown,unknown,No experiment-bound recorded version established
+89,CUDA,unknown,unknown,No experiment-bound recorded version established
+89,RDKit,2026.3.6,run record,../SynRFP-benchmark-examples/Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json; Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json @ exp/89-benchmark-examples
+89,SynKit,1.6.2,run record,../SynRFP-benchmark-examples/Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json; Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json @ exp/89-benchmark-examples
+89,SynRFP,unknown,unknown,No experiment-bound recorded version established
+89,DRFP,unknown,unknown,No experiment-bound recorded version established
+89,pandas,3.0.5,run record,../SynRFP-benchmark-examples/Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json; Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json @ exp/89-benchmark-examples
+89,SciPy,1.17.1,run record,../SynRFP-benchmark-examples/Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json; Experiments/89_benchmark_examples/publication_metadata/benchmark_examples_v1/COMPLETE.json @ exp/89-benchmark-examples
+90,Python,unknown,unknown,No experiment-bound recorded version established
+90,NumPy,2.4.6,run record,../SynRFP-synccluster-matched/Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json; Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+90,scikit-learn,1.9.1,run record,../SynRFP-synccluster-matched/Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json; Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+90,PyTorch,unknown,unknown,No experiment-bound recorded version established
+90,CUDA,unknown,unknown,No experiment-bound recorded version established
+90,RDKit,unknown,unknown,No experiment-bound recorded version established
+90,SynKit,unknown,unknown,No experiment-bound recorded version established
+90,SynRFP,unknown,unknown,No experiment-bound recorded version established
+90,DRFP,unknown,unknown,No experiment-bound recorded version established
+90,pandas,3.0.5,run record,../SynRFP-synccluster-matched/Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json; Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+90,SciPy,1.17.1,run record,../SynRFP-synccluster-matched/Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json; Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+91,Python,unknown,unknown,No experiment-bound recorded version established
+91,NumPy,unknown,unknown,No experiment-bound recorded version established
+91,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+91,PyTorch,unknown,unknown,No experiment-bound recorded version established
+91,CUDA,unknown,unknown,No experiment-bound recorded version established
+91,RDKit,unknown,unknown,No experiment-bound recorded version established
+91,SynKit,unknown,unknown,No experiment-bound recorded version established
+91,SynRFP,unknown,unknown,No experiment-bound recorded version established
+91,DRFP,unknown,unknown,No experiment-bound recorded version established
+92,Python,unknown,unknown,No experiment-bound recorded version established
+92,NumPy,2.4.6,run record,../SynRFP-yield-ood-analysis/Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json; ../SynRFP-yield-ood-analysis/Experiments/92_yield_ood_analysis/publication_metadata/preflight_v1/PREFLIGHT.json; Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json @ exp/92-yield-ood-analysis
+92,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+92,PyTorch,unknown,unknown,No experiment-bound recorded version established
+92,CUDA,unknown,unknown,No experiment-bound recorded version established
+92,RDKit,2026.3.6,run record,../SynRFP-yield-ood-analysis/Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json; Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json @ exp/92-yield-ood-analysis
+92,SynKit,unknown,unknown,No experiment-bound recorded version established
+92,SynRFP,unknown,unknown,No experiment-bound recorded version established
+92,DRFP,unknown,unknown,No experiment-bound recorded version established
+92,pandas,3.0.5,run record,../SynRFP-yield-ood-analysis/Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json; ../SynRFP-yield-ood-analysis/Experiments/92_yield_ood_analysis/publication_metadata/preflight_v1/PREFLIGHT.json; Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json @ exp/92-yield-ood-analysis
+92,SciPy,1.17.1,run record,../SynRFP-yield-ood-analysis/Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json; Experiments/92_yield_ood_analysis/publication_metadata/ood_analysis_v1/COMPLETE.json @ exp/92-yield-ood-analysis
+93,Python,3.12.7,run record,../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json @ exp/93-yield-learner
+93,NumPy,2.2.6,run record,../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json @ exp/93-yield-learner
+93,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/request93_yield_learner_v1/FIT_COMPLETE.json; ../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json @ exp/93-yield-learner
+93,scikit-learn,1.8.0,run record,../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json @ exp/93-yield-learner
+93,scikit-learn,1.9.0,run record,../../../../.local/share/synrfp-runs/request93_yield_learner_v1/FIT_COMPLETE.json; ../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json @ exp/93-yield-learner
+93,PyTorch,2.13.0,run record,../../../../.local/share/synrfp-runs/request93_yield_learner_v1/FIT_COMPLETE.json
+93,CUDA,unknown,unknown,No experiment-bound recorded version established
+93,RDKit,unknown,unknown,No experiment-bound recorded version established
+93,SynKit,unknown,unknown,No experiment-bound recorded version established
+93,SynRFP,unknown,unknown,No experiment-bound recorded version established
+93,DRFP,unknown,unknown,No experiment-bound recorded version established
+93,pandas,2.3.3,run record,../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json @ exp/93-yield-learner
+93,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/request93_yield_learner_v1/FIT_COMPLETE.json; ../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json @ exp/93-yield-learner
+93,SciPy,1.16.3,run record,../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/PAIRED_TESTS_COMPLETE.json @ exp/93-yield-learner
+93,SciPy,1.17.1,run record,../SynRFP-yield-learner/Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json; Experiments/93_yield_learner/publication_metadata/yield_learner_v1/COMPLETE.json @ exp/93-yield-learner
+96,Python,unknown,unknown,No experiment-bound recorded version established
+96,NumPy,unknown,unknown,No experiment-bound recorded version established
+96,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+96,PyTorch,unknown,unknown,No experiment-bound recorded version established
+96,CUDA,unknown,unknown,No experiment-bound recorded version established
+96,RDKit,unknown,unknown,No experiment-bound recorded version established
+96,SynKit,unknown,unknown,No experiment-bound recorded version established
+96,SynRFP,unknown,unknown,No experiment-bound recorded version established
+96,DRFP,unknown,unknown,No experiment-bound recorded version established
+97,Python,unknown,unknown,No experiment-bound recorded version established
+97,NumPy,2.4.6,run record,Experiments/97_its_barriers/COMPLETE.json @ exp/97-its-barriers
+97,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+97,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/request97_its_barriers_v2/COMPLETE_rgd1.json; ../../../../.local/share/synrfp-runs/request97_its_barriers_v2/COMPLETE_standard.json; ../../../../.local/share/synrfp-runs/request97_its_barriers_v2/cuda/fits/b97xd3/random/r0_f0/D_ITS/training.json
+97,CUDA,unknown,unknown,No experiment-bound recorded version established
+97,RDKit,2026.3.6,run record,Experiments/97_its_barriers/COMPLETE.json @ exp/97-its-barriers
+97,SynKit,1.6.2,run record,Experiments/97_its_barriers/COMPLETE.json @ exp/97-its-barriers
+97,SynRFP,unknown,unknown,No experiment-bound recorded version established
+97,DRFP,unknown,unknown,No experiment-bound recorded version established
+97,pandas,3.0.5,run record,Experiments/97_its_barriers/COMPLETE.json @ exp/97-its-barriers
+97,SciPy,1.17.1,run record,Experiments/97_its_barriers/COMPLETE.json @ exp/97-its-barriers
+98,Python,unknown,unknown,No experiment-bound recorded version established
+98,NumPy,2.4.6,run record,Experiments/98_continuous_default/COMPLETE.json @ exp/98-continuous-default
+98,scikit-learn,1.9.1,run record,Experiments/98_continuous_default/COMPLETE.json @ exp/98-continuous-default
+98,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/request98_continuous_default_v2/FIT_COMPLETE.json; ../../../../.local/share/synrfp-runs/request98_continuous_default_v2/fits/bh_published_ood/Test1/D/result.json; ../../../../.local/share/synrfp-runs/request98_continuous_default_v2/fits/bh_published_ood/Test1/D/training.json
+98,CUDA,unknown,unknown,No experiment-bound recorded version established
+98,RDKit,2026.3.6,run record,Experiments/98_continuous_default/COMPLETE.json @ exp/98-continuous-default
+98,SynKit,1.6.2,run record,Experiments/98_continuous_default/COMPLETE.json @ exp/98-continuous-default
+98,SynRFP,unknown,unknown,No experiment-bound recorded version established
+98,DRFP,unknown,unknown,No experiment-bound recorded version established
+98,pandas,3.0.5,run record,Experiments/98_continuous_default/COMPLETE.json @ exp/98-continuous-default
+99,Python,unknown,unknown,No experiment-bound recorded version established
+99,NumPy,2.2.6,run record,../SynRFP-neural-yield-cells/Experiments/99_neural_yield_cells/publication_metadata/neural_yield_cells_v1/COMPLETE.json; Experiments/99_neural_yield_cells/publication_metadata/neural_yield_cells_v1/COMPLETE.json @ exp/99-neural-yield-cells
+99,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+99,PyTorch,unknown,unknown,No experiment-bound recorded version established
+99,CUDA,unknown,unknown,No experiment-bound recorded version established
+99,RDKit,unknown,unknown,No experiment-bound recorded version established
+99,SynKit,unknown,unknown,No experiment-bound recorded version established
+99,SynRFP,unknown,unknown,No experiment-bound recorded version established
+99,DRFP,unknown,unknown,No experiment-bound recorded version established
+99,pandas,2.3.3,run record,../SynRFP-neural-yield-cells/Experiments/99_neural_yield_cells/publication_metadata/neural_yield_cells_v1/COMPLETE.json; Experiments/99_neural_yield_cells/publication_metadata/neural_yield_cells_v1/COMPLETE.json @ exp/99-neural-yield-cells
+100,Python,3.11.16,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+100,NumPy,2.4.6,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+100,scikit-learn,1.9.1,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+100,PyTorch,unknown,unknown,No experiment-bound recorded version established
+100,CUDA,unknown,unknown,No experiment-bound recorded version established
+100,RDKit,2026.3.6,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+100,SynKit,1.6.2,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+100,SynRFP,unknown,unknown,No experiment-bound recorded version established
+100,DRFP,unknown,unknown,No experiment-bound recorded version established
+100,pandas,3.0.5,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+100,SciPy,1.17.1,run record,../SynRFP-unseen-substrates/Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json; Experiments/100_unseen_substrates/publication_metadata/unseen_substrate_v1/COMPLETE.json @ exp/100-unseen-substrates
+101,Python,3.10,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml
+101,Python,3.12.7,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json
+101,NumPy,1.26.4,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,NumPy,2.4.4,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json
+101,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/h_fits/COMPLETE.json
+101,scikit-learn,1.5.2,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,scikit-learn,1.7.2,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json
+101,PyTorch,2.13.0,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/h_fits/COMPLETE.json
+101,PyTorch,2.5.1+cu118,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,CUDA,unknown,unknown,No experiment-bound recorded version established
+101,RDKit,2025.03.6,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml
+101,RDKit,2026.3.1,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json
+101,SynKit,1.7.0,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json
+101,SynRFP,unknown,unknown,No experiment-bound recorded version established
+101,DRFP,unknown,unknown,No experiment-bound recorded version established
+101,pandas,2.2.3,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,pandas,2.3.3,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json
+101,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/h_fits/COMPLETE.json
+101,SciPy,1.12.0,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,transformers,4.46.3,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,tokenizers,0.20.3,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,openpyxl,3.1.5,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml
+101,pyarrow,23.0.0,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment.yml; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+101,joblib,1.5.3,run record,../../../../.local/share/synrfp-runs/request101_review_controls_v1/encoder-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../../../../.local/share/synrfp-runs/request101_review_controls_v1/mirji/environment_lock.yml
+102,Python,3.12.7,run record,../SynRFP-frozen-sources/Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json @ exp/102a-frozen-sources
+102,NumPy,2.4.6,run record,../SynRFP-frozen-results/Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json @ exp/102b-frozen-results
+102,scikit-learn,1.9.0,run record,../SynRFP-frozen-results/Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json @ exp/102b-frozen-results
+102,PyTorch,unknown,unknown,No experiment-bound recorded version established
+102,CUDA,unknown,unknown,No experiment-bound recorded version established
+102,RDKit,2025.3.3,run record,../SynRFP-frozen-sources/Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json @ exp/102a-frozen-sources
+102,RDKit,2026.3.4,run record,../SynRFP-frozen-results/Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json @ exp/102b-frozen-results
+102,SynKit,1.6.0,run record,../SynRFP-frozen-results/Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json @ exp/102b-frozen-results
+102,SynRFP,unknown,unknown,No experiment-bound recorded version established
+102,DRFP,unknown,unknown,No experiment-bound recorded version established
+102,pandas,3.0.5,run record,../SynRFP-frozen-results/Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_results_v1/A/prefit/COMPLETE.json @ exp/102b-frozen-results
+102,openpyxl,3.1.5,run record,../SynRFP-frozen-sources/Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json @ exp/102a-frozen-sources
+102,pyarrow,21.0.0,run record,../SynRFP-frozen-sources/Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json; Experiments/102_frozen_selection/publication_metadata/frozen_sources_v1/COMPLETE.json @ exp/102a-frozen-sources
+103,Python,unknown,unknown,No experiment-bound recorded version established
+103,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barrier_local/FEATURES_COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json
+103,scikit-learn,1.9.0,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/classification/COMPLETE.json
+103,PyTorch,2.13.0,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/classification/COMPLETE.json
+103,CUDA,unknown,unknown,No experiment-bound recorded version established
+103,RDKit,2026.3.4,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/classification/COMPLETE.json
+103,RDKit,2026.3.6,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barrier_local/FEATURES_COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json
+103,SynKit,1.6.0,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/classification/COMPLETE.json
+103,SynKit,1.6.2,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barrier_local/FEATURES_COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json
+103,SynRFP,unknown,unknown,No experiment-bound recorded version established
+103,DRFP,0.3.7,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/yield/COMPLETE.json
+103,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barrier_local/FEATURES_COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json
+103,SciPy,1.17.1,run record,../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barrier_local/FEATURES_COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_grouped/COMPLETE.json; ../../../../.local/share/synrfp-runs/request103_side_sketches_amendment1_v1/barriers_random/COMPLETE.json
+105,Python,unknown,unknown,No experiment-bound recorded version established
+105,NumPy,2.4.6,run record,../SynRFP-yield-default-completion/Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json; Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json @ exp/105-yield-default-completion
+105,scikit-learn,1.9.0,run record,../SynRFP-yield-default-completion/Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json; Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json @ exp/105-yield-default-completion
+105,PyTorch,2.13.0,run record,../SynRFP-yield-default-completion/Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json; Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json @ exp/105-yield-default-completion
+105,CUDA,unknown,unknown,No experiment-bound recorded version established
+105,RDKit,2026.3.4,run record,../SynRFP-yield-default-completion/Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json; Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json @ exp/105-yield-default-completion
+105,SynKit,unknown,unknown,No experiment-bound recorded version established
+105,SynRFP,unknown,unknown,No experiment-bound recorded version established
+105,DRFP,unknown,unknown,No experiment-bound recorded version established
+105,pandas,3.0.5,run record,../SynRFP-yield-default-completion/Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json; Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json @ exp/105-yield-default-completion
+105,SciPy,1.17.1,run record,../SynRFP-yield-default-completion/Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json; Experiments/105_yield_default_completion/publication_metadata/COMPLETE.json @ exp/105-yield-default-completion
+106,Python,unknown,unknown,No experiment-bound recorded version established
+106,NumPy,2.4.6,run record,../SynRFP-bitbirch-rule-discovery/Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json; Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json @ exp/106-bitbirch-rule-discovery
+106,scikit-learn,1.9.1,run record,../SynRFP-bitbirch-rule-discovery/Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json; Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json @ exp/106-bitbirch-rule-discovery
+106,PyTorch,unknown,unknown,No experiment-bound recorded version established
+106,CUDA,unknown,unknown,No experiment-bound recorded version established
+106,RDKit,unknown,unknown,No experiment-bound recorded version established
+106,SynKit,unknown,unknown,No experiment-bound recorded version established
+106,SynRFP,unknown,unknown,No experiment-bound recorded version established
+106,DRFP,unknown,unknown,No experiment-bound recorded version established
+106,pandas,3.0.5,run record,../SynRFP-bitbirch-rule-discovery/Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json; Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json @ exp/106-bitbirch-rule-discovery
+106,SciPy,1.17.1,run record,../SynRFP-bitbirch-rule-discovery/Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json; Experiments/106_bitbirch_rule_discovery/publication_metadata/COMPLETE.json @ exp/106-bitbirch-rule-discovery
+107,Python,3.11.16,run record,../SynRFP-feasibility-mcc-tests/Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json; Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json @ exp/107-feasibility-mcc-tests
+107,NumPy,2.4.6,run record,../SynRFP-feasibility-mcc-tests/Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json; Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json @ exp/107-feasibility-mcc-tests
+107,scikit-learn,1.9.1,run record,../SynRFP-feasibility-mcc-tests/Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json; Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json @ exp/107-feasibility-mcc-tests
+107,PyTorch,unknown,unknown,No experiment-bound recorded version established
+107,CUDA,unknown,unknown,No experiment-bound recorded version established
+107,RDKit,unknown,unknown,No experiment-bound recorded version established
+107,SynKit,unknown,unknown,No experiment-bound recorded version established
+107,SynRFP,unknown,unknown,No experiment-bound recorded version established
+107,DRFP,unknown,unknown,No experiment-bound recorded version established
+107,pandas,3.0.5,run record,../SynRFP-feasibility-mcc-tests/Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json; Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json @ exp/107-feasibility-mcc-tests
+107,SciPy,1.17.1,run record,../SynRFP-feasibility-mcc-tests/Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json; Experiments/107_feasibility_mcc_tests/publication_metadata/feasibility_mcc_v1/COMPLETE.json @ exp/107-feasibility-mcc-tests
+108,Python,unknown,unknown,No experiment-bound recorded version established
+108,NumPy,2.4.6,run record,../SynRFP-width-rule-enzymemap/Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json; Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json @ exp/108-width-rule-enzymemap
+108,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+108,PyTorch,unknown,unknown,No experiment-bound recorded version established
+108,CUDA,unknown,unknown,No experiment-bound recorded version established
+108,RDKit,2026.3.4,run record,../SynRFP-width-rule-enzymemap/Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json; Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json @ exp/108-width-rule-enzymemap
+108,SynKit,1.6.0,run record,../SynRFP-width-rule-enzymemap/Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json; Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json @ exp/108-width-rule-enzymemap
+108,SynRFP,unknown,unknown,No experiment-bound recorded version established
+108,DRFP,unknown,unknown,No experiment-bound recorded version established
+108,pandas,3.0.5,run record,../SynRFP-width-rule-enzymemap/Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json; Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json @ exp/108-width-rule-enzymemap
+108,SciPy,1.17.1,run record,../SynRFP-width-rule-enzymemap/Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json; Experiments/108_width_rule_enzymemap/publication_metadata/C/COMPLETE.json @ exp/108-width-rule-enzymemap
+109,Python,unknown,unknown,No experiment-bound recorded version established
+109,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/author_replay.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu0_predictions.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu1_predictions.json
+109,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+109,PyTorch,2.13.0,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/author_replay.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu0_predictions.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu1_predictions.json
+109,CUDA,unknown,unknown,No experiment-bound recorded version established
+109,RDKit,2026.3.6,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/report/COMPLETE.json; ../SynRFP-parrot-published/Experiments/109_parrot_published/publication_metadata/parrot_published_v1/provenance.json; Experiments/109_parrot_published/publication_metadata/parrot_published_v1/provenance.json @ exp/109-parrot-published
+109,SynKit,unknown,unknown,No experiment-bound recorded version established
+109,SynRFP,unknown,unknown,No experiment-bound recorded version established
+109,DRFP,unknown,unknown,No experiment-bound recorded version established
+109,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/author_replay.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu0_predictions.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu1_predictions.json
+109,SciPy,1.17.1,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/report/COMPLETE.json; ../SynRFP-parrot-published/Experiments/109_parrot_published/publication_metadata/parrot_published_v1/provenance.json; Experiments/109_parrot_published/publication_metadata/parrot_published_v1/provenance.json @ exp/109-parrot-published
+109,transformers,4.46.3,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/author_replay.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu0_predictions.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu1_predictions.json
+109,rxnfp,0.1.0,run record,../../../../.local/share/synrfp-runs/request109_parrot_published_v1/author_replay.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu0_predictions.json; ../../../../.local/share/synrfp-runs/request109_parrot_published_v1/gpu1_predictions.json
+17,Python,3.10,run record,Experiments/17_yield_baselines/external/mfp/environment.yml
+17,NumPy,1.23.5,run record,Experiments/17_yield_baselines/publication_metadata/baseline_preflight_v2/environment.json
+17,NumPy,1.26.4,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,scikit-learn,1.5.2,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/yield_factorial_closure_v1/models/bh_classic/FullCV_01/synrfp_r3b1024/attempt_1/training.json; ../../../../.local/share/synrfp-runs/yield_factorial_closure_v1/models/bh_classic/FullCV_01/synrfp_union_r3b1024/attempt_1/training.json; ../../../../.local/share/synrfp-runs/yield_factorial_closure_v1/models/bh_classic/FullCV_02/synrfp_r3b1024/attempt_1/training.json
+17,PyTorch,2.4.0.post301,run record,Experiments/17_yield_baselines/publication_metadata/baseline_preflight_v2/environment.json
+17,PyTorch,2.5.1+cu118,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,CUDA,unknown,unknown,No experiment-bound recorded version established
+17,RDKit,2024.3.5,run record,Experiments/17_yield_baselines/publication_metadata/baseline_preflight_v2/environment.json
+17,RDKit,2025.03.6,run record,Experiments/17_yield_baselines/external/mfp/environment.yml
+17,SynKit,unknown,unknown,No experiment-bound recorded version established
+17,SynRFP,unknown,unknown,No experiment-bound recorded version established
+17,DRFP,unknown,unknown,No experiment-bound recorded version established
+17,pandas,2.0.3,run record,Experiments/17_yield_baselines/publication_metadata/baseline_preflight_v2/environment.json
+17,pandas,2.2.3,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,SciPy,1.12.0,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,transformers,4.46.3,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml; Experiments/17_yield_baselines/publication_metadata/baseline_preflight_v2/environment.json
+17,tokenizers,0.20.3,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,rxnfp,0.1.0,run record,Experiments/17_yield_baselines/publication_metadata/baseline_preflight_v2/environment.json
+17,openpyxl,3.1.5,run record,Experiments/17_yield_baselines/external/mfp/environment.yml
+17,pyarrow,23.0.0,run record,Experiments/17_yield_baselines/external/mfp/environment.yml; Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+17,joblib,1.5.3,run record,Experiments/17_yield_baselines/external/mfp/environment_lock.yml
+18,Python,unknown,unknown,No experiment-bound recorded version established
+18,NumPy,unknown,unknown,No experiment-bound recorded version established
+18,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+18,PyTorch,unknown,unknown,No experiment-bound recorded version established
+18,CUDA,unknown,unknown,No experiment-bound recorded version established
+18,RDKit,unknown,unknown,No experiment-bound recorded version established
+18,SynKit,unknown,unknown,No experiment-bound recorded version established
+18,SynRFP,unknown,unknown,No experiment-bound recorded version established
+18,DRFP,unknown,unknown,No experiment-bound recorded version established
+26,Python,unknown,unknown,No experiment-bound recorded version established
+26,NumPy,unknown,unknown,No experiment-bound recorded version established
+26,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+26,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/ncs_continuous_v1/cpu_mlp_probe_1791835244477322384/training.json
+26,CUDA,13.0,run record,../../../../.local/share/synrfp-runs/ncs_continuous_v1/cpu_mlp_probe_1791835244477322384/training.json
+26,RDKit,unknown,unknown,No experiment-bound recorded version established
+26,SynKit,unknown,unknown,No experiment-bound recorded version established
+26,SynRFP,unknown,unknown,No experiment-bound recorded version established
+26,DRFP,unknown,unknown,No experiment-bound recorded version established
+29,Python,unknown,unknown,No experiment-bound recorded version established
+29,NumPy,unknown,unknown,No experiment-bound recorded version established
+29,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+29,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/condition_prediction_v1/models/condition__crxnfp__group_fold0_seed42/attempt-001/training.json; ../../../../.local/share/synrfp-runs/condition_prediction_v1/models/condition__crxnfp__group_fold0_seed43/attempt-001/training.json; ../../../../.local/share/synrfp-runs/condition_prediction_v1/models/condition__crxnfp__group_fold0_seed44/attempt-001/training.json
+29,CUDA,13.0,run record,../../../../.local/share/synrfp-runs/condition_prediction_v1/models/condition__crxnfp__group_fold0_seed42/attempt-001/training.json; ../../../../.local/share/synrfp-runs/condition_prediction_v1/models/condition__crxnfp__group_fold0_seed43/attempt-001/training.json; ../../../../.local/share/synrfp-runs/condition_prediction_v1/models/condition__crxnfp__group_fold0_seed44/attempt-001/training.json
+29,RDKit,unknown,unknown,No experiment-bound recorded version established
+29,SynKit,unknown,unknown,No experiment-bound recorded version established
+29,SynRFP,unknown,unknown,No experiment-bound recorded version established
+29,DRFP,unknown,unknown,No experiment-bound recorded version established
+30,Python,unknown,unknown,No experiment-bound recorded version established
+30,NumPy,unknown,unknown,No experiment-bound recorded version established
+30,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+30,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/cross_task_factorial_v1/models/barrier__b97xd3__synrfp-morgan-r2-b2048-cw-delta__group_cv_f0/attempt-001/training.json; ../../../../.local/share/synrfp-runs/cross_task_factorial_v1/models/barrier__b97xd3__synrfp-morgan-r2-b2048-cw-delta__group_cv_f1/attempt-001/training.json; ../../../../.local/share/synrfp-runs/cross_task_factorial_v1/models/barrier__b97xd3__synrfp-morgan-r2-b2048-cw-delta__group_cv_f2/attempt-001/training.json
+30,CUDA,unknown,unknown,No experiment-bound recorded version established
+30,RDKit,unknown,unknown,No experiment-bound recorded version established
+30,SynKit,unknown,unknown,No experiment-bound recorded version established
+30,SynRFP,unknown,unknown,No experiment-bound recorded version established
+30,DRFP,unknown,unknown,No experiment-bound recorded version established
+34,Python,unknown,unknown,No experiment-bound recorded version established
+34,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/final_comparison_v1/clustering/PREFLIGHT_READY.json; Experiments/34_final_comparison/publication_metadata/final_comparison_v1/clustering/preflight.json
+34,scikit-learn,1.9.1,run record,../../../../.local/share/synrfp-runs/final_comparison_v1/clustering/PREFLIGHT_READY.json; Experiments/34_final_comparison/publication_metadata/final_comparison_v1/clustering/preflight.json
+34,PyTorch,2.4.0.post301,run record,../../../../.local/share/synrfp-runs/final_comparison_v1/gpu0_assist/COMPLETE.json; ../../../../.local/share/synrfp-runs/final_comparison_v1/regression/COMPLETE.json; ../../../../.local/share/synrfp-runs/final_comparison_v1/regression/PREFLIGHT.json
+34,CUDA,unknown,unknown,No experiment-bound recorded version established
+34,RDKit,unknown,unknown,No experiment-bound recorded version established
+34,SynKit,unknown,unknown,No experiment-bound recorded version established
+34,SynRFP,unknown,unknown,No experiment-bound recorded version established
+34,DRFP,unknown,unknown,No experiment-bound recorded version established
+34,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/final_comparison_v1/clustering/PREFLIGHT_READY.json; Experiments/34_final_comparison/publication_metadata/final_comparison_v1/clustering/preflight.json
+34,SciPy,1.17.1,run record,../../../../.local/share/synrfp-runs/final_comparison_v1/clustering/PREFLIGHT_READY.json; Experiments/34_final_comparison/publication_metadata/final_comparison_v1/clustering/preflight.json
+40,Python,unknown,unknown,No experiment-bound recorded version established
+40,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f1/attempt_000/native_attempt_000/environment.json
+40,scikit-learn,1.9.0,run record,../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f1/attempt_000/native_attempt_000/environment.json
+40,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f1/attempt_000/native_attempt_000/environment.json
+40,CUDA,unknown,unknown,No experiment-bound recorded version established
+40,RDKit,2026.3.4,run record,../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f1/attempt_000/native_attempt_000/environment.json
+40,SynKit,unknown,unknown,No experiment-bound recorded version established
+40,SynRFP,unknown,unknown,No experiment-bound recorded version established
+40,DRFP,unknown,unknown,No experiment-bound recorded version established
+40,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/b97xd3__dh__cv_r0_f1/attempt_000/native_attempt_000/environment.json
+40,Chemprop,2.3.0,run record,../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/native_attempt_000/job.json; ../../../../.local/share/synrfp-runs/synrxn_dmpnn_reference_v1/models/__excluded_runtime_pilot__/attempt_000/result.json
+41,Python,unknown,unknown,No experiment-bound recorded version established
+41,NumPy,2.4.6,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+41,scikit-learn,1.9.1,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+41,PyTorch,unknown,unknown,No experiment-bound recorded version established
+41,CUDA,unknown,unknown,No experiment-bound recorded version established
+41,RDKit,unknown,unknown,No experiment-bound recorded version established
+41,SynKit,unknown,unknown,No experiment-bound recorded version established
+41,SynRFP,unknown,unknown,No experiment-bound recorded version established
+41,DRFP,unknown,unknown,No experiment-bound recorded version established
+41,pandas,3.0.5,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+41,SciPy,1.17.1,run record,Experiments/90_syncluster_matched/publication_metadata/matched_v1/COMPLETE.json @ exp/90-syncluster-matched
+43,Python,unknown,unknown,No experiment-bound recorded version established
+43,NumPy,unknown,unknown,No experiment-bound recorded version established
+43,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+43,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/morgan_ecfp_correction_v1/models/classification__ecreact_1__f0__synrfp-morgan-r2-b2048-cw-delta/attempt-001/training.json; ../../../../.local/share/synrfp-runs/morgan_ecfp_correction_v1/models/classification__ecreact_1__f0__synrfp-morgan-r2-b2048-cw-delta_union/attempt-001/training.json; ../../../../.local/share/synrfp-runs/morgan_ecfp_correction_v1/models/classification__ecreact_1__f0__synrfp-morgan-r2-b2048-cw-roles/attempt-001/training.json
+43,CUDA,unknown,unknown,No experiment-bound recorded version established
+43,RDKit,unknown,unknown,No experiment-bound recorded version established
+43,SynKit,unknown,unknown,No experiment-bound recorded version established
+43,SynRFP,unknown,unknown,No experiment-bound recorded version established
+43,DRFP,unknown,unknown,No experiment-bound recorded version established
+44,Python,unknown,unknown,No experiment-bound recorded version established
+44,NumPy,unknown,unknown,No experiment-bound recorded version established
+44,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+44,PyTorch,unknown,unknown,No experiment-bound recorded version established
+44,CUDA,unknown,unknown,No experiment-bound recorded version established
+44,RDKit,unknown,unknown,No experiment-bound recorded version established
+44,SynKit,unknown,unknown,No experiment-bound recorded version established
+44,SynRFP,unknown,unknown,No experiment-bound recorded version established
+44,DRFP,unknown,unknown,No experiment-bound recorded version established
+45,Python,unknown,unknown,No experiment-bound recorded version established
+45,NumPy,unknown,unknown,No experiment-bound recorded version established
+45,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+45,PyTorch,unknown,unknown,No experiment-bound recorded version established
+45,CUDA,unknown,unknown,No experiment-bound recorded version established
+45,RDKit,unknown,unknown,No experiment-bound recorded version established
+45,SynKit,unknown,unknown,No experiment-bound recorded version established
+45,SynRFP,unknown,unknown,No experiment-bound recorded version established
+45,DRFP,unknown,unknown,No experiment-bound recorded version established
+49,Python,unknown,unknown,No experiment-bound recorded version established
+49,NumPy,unknown,unknown,No experiment-bound recorded version established
+49,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+49,PyTorch,unknown,unknown,No experiment-bound recorded version established
+49,CUDA,unknown,unknown,No experiment-bound recorded version established
+49,RDKit,unknown,unknown,No experiment-bound recorded version established
+49,SynKit,unknown,unknown,No experiment-bound recorded version established
+49,SynRFP,unknown,unknown,No experiment-bound recorded version established
+49,DRFP,unknown,unknown,No experiment-bound recorded version established
+50,Python,unknown,unknown,No experiment-bound recorded version established
+50,NumPy,unknown,unknown,No experiment-bound recorded version established
+50,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+50,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/yield_fullrow_v1/models/ncs_bh__i0_f0__crxnfp/attempt_cpu1-1792573447931976040/training.json; ../../../../.local/share/synrfp-runs/yield_fullrow_v1/models/ncs_bh__i0_f0__drfp/attempt_cpu1-1792573447931976040/training.json; ../../../../.local/share/synrfp-runs/yield_fullrow_v1/models/ncs_bh__i0_f0__rdkit_diff/attempt_cpu1-1792573447931976040/training.json
+50,CUDA,unknown,unknown,No experiment-bound recorded version established
+50,RDKit,unknown,unknown,No experiment-bound recorded version established
+50,SynKit,unknown,unknown,No experiment-bound recorded version established
+50,SynRFP,unknown,unknown,No experiment-bound recorded version established
+50,DRFP,unknown,unknown,No experiment-bound recorded version established
+52,Python,unknown,unknown,No experiment-bound recorded version established
+52,NumPy,unknown,unknown,No experiment-bound recorded version established
+52,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+52,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/coverage_refits_v1/models/factorial__classification22__tpl_b__synrfp-morgan-r2-b2048-cw-delta__mlp__0/attempt-001/training.json; ../../../../.local/share/synrfp-runs/coverage_refits_v1/models/factorial__classification22__tpl_b__synrfp-morgan-r2-b2048-cw-delta__mlp__1/attempt-001/training.json; ../../../../.local/share/synrfp-runs/coverage_refits_v1/models/factorial__classification22__tpl_b__synrfp-morgan-r2-b2048-cw-delta__mlp__2/attempt-001/training.json
+52,CUDA,unknown,unknown,No experiment-bound recorded version established
+52,RDKit,unknown,unknown,No experiment-bound recorded version established
+52,SynKit,unknown,unknown,No experiment-bound recorded version established
+52,SynRFP,unknown,unknown,No experiment-bound recorded version established
+52,DRFP,unknown,unknown,No experiment-bound recorded version established
+53,Python,unknown,unknown,No experiment-bound recorded version established
+53,NumPy,unknown,unknown,No experiment-bound recorded version established
+53,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+53,PyTorch,unknown,unknown,No experiment-bound recorded version established
+53,CUDA,unknown,unknown,No experiment-bound recorded version established
+53,RDKit,unknown,unknown,No experiment-bound recorded version established
+53,SynKit,unknown,unknown,No experiment-bound recorded version established
+53,SynRFP,unknown,unknown,No experiment-bound recorded version established
+53,DRFP,unknown,unknown,No experiment-bound recorded version established
+55,Python,unknown,unknown,No experiment-bound recorded version established
+55,NumPy,unknown,unknown,No experiment-bound recorded version established
+55,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+55,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/matched_classification_fps_v1/models/crxnfp__ecreact_1__f0/attempt-001/training.json; ../../../../.local/share/synrfp-runs/matched_classification_fps_v1/models/crxnfp__ecreact_1__f1/attempt-001/training.json; ../../../../.local/share/synrfp-runs/matched_classification_fps_v1/models/crxnfp__ecreact_1__f2/attempt-001/training.json
+55,CUDA,unknown,unknown,No experiment-bound recorded version established
+55,RDKit,unknown,unknown,No experiment-bound recorded version established
+55,SynKit,unknown,unknown,No experiment-bound recorded version established
+55,SynRFP,unknown,unknown,No experiment-bound recorded version established
+55,DRFP,unknown,unknown,No experiment-bound recorded version established
+58,Python,unknown,unknown,No experiment-bound recorded version established
+58,NumPy,unknown,unknown,No experiment-bound recorded version established
+58,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+58,PyTorch,unknown,unknown,No experiment-bound recorded version established
+58,CUDA,unknown,unknown,No experiment-bound recorded version established
+58,RDKit,unknown,unknown,No experiment-bound recorded version established
+58,SynKit,unknown,unknown,No experiment-bound recorded version established
+58,SynRFP,unknown,unknown,No experiment-bound recorded version established
+58,DRFP,unknown,unknown,No experiment-bound recorded version established
+59,Python,unknown,unknown,No experiment-bound recorded version established
+59,NumPy,unknown,unknown,No experiment-bound recorded version established
+59,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+59,PyTorch,unknown,unknown,No experiment-bound recorded version established
+59,CUDA,unknown,unknown,No experiment-bound recorded version established
+59,RDKit,unknown,unknown,No experiment-bound recorded version established
+59,SynKit,unknown,unknown,No experiment-bound recorded version established
+59,SynRFP,unknown,unknown,No experiment-bound recorded version established
+59,DRFP,unknown,unknown,No experiment-bound recorded version established
+60,Python,unknown,unknown,No experiment-bound recorded version established
+60,NumPy,unknown,unknown,No experiment-bound recorded version established
+60,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+60,PyTorch,unknown,unknown,No experiment-bound recorded version established
+60,CUDA,unknown,unknown,No experiment-bound recorded version established
+60,RDKit,unknown,unknown,No experiment-bound recorded version established
+60,SynKit,unknown,unknown,No experiment-bound recorded version established
+60,SynRFP,unknown,unknown,No experiment-bound recorded version established
+60,DRFP,unknown,unknown,No experiment-bound recorded version established
+61,Python,unknown,unknown,No experiment-bound recorded version established
+61,NumPy,unknown,unknown,No experiment-bound recorded version established
+61,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+61,PyTorch,unknown,unknown,No experiment-bound recorded version established
+61,CUDA,unknown,unknown,No experiment-bound recorded version established
+61,RDKit,unknown,unknown,No experiment-bound recorded version established
+61,SynKit,unknown,unknown,No experiment-bound recorded version established
+61,SynRFP,unknown,unknown,No experiment-bound recorded version established
+61,DRFP,unknown,unknown,No experiment-bound recorded version established
+63,Python,unknown,unknown,No experiment-bound recorded version established
+63,NumPy,unknown,unknown,No experiment-bound recorded version established
+63,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+63,PyTorch,unknown,unknown,No experiment-bound recorded version established
+63,CUDA,unknown,unknown,No experiment-bound recorded version established
+63,RDKit,unknown,unknown,No experiment-bound recorded version established
+63,SynKit,unknown,unknown,No experiment-bound recorded version established
+63,SynRFP,unknown,unknown,No experiment-bound recorded version established
+63,DRFP,unknown,unknown,No experiment-bound recorded version established
+66,Python,unknown,unknown,No experiment-bound recorded version established
+66,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f1/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f2/attempt_000/native_attempt_000/environment.json
+66,scikit-learn,1.9.0,run record,../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f1/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f2/attempt_000/native_attempt_000/environment.json
+66,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f1/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f2/attempt_000/native_attempt_000/environment.json
+66,CUDA,unknown,unknown,No experiment-bound recorded version established
+66,RDKit,2026.3.4,run record,../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f1/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f2/attempt_000/native_attempt_000/environment.json
+66,SynKit,unknown,unknown,No experiment-bound recorded version established
+66,SynRFP,unknown,unknown,No experiment-bound recorded version established
+66,DRFP,unknown,unknown,No experiment-bound recorded version established
+66,pandas,3.0.5,run record,../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f1/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f2/attempt_000/native_attempt_000/environment.json
+66,Chemprop,2.3.0,run record,../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/environment.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/native_attempt_000/job.json; ../../../../.local/share/synrfp-runs/rgd1_dmpnn_fullrow_v1/models/rgd1__ea__cv_r0_f0/attempt_000/result.json
+67,Python,unknown,unknown,No experiment-bound recorded version established
+67,NumPy,unknown,unknown,No experiment-bound recorded version established
+67,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+67,PyTorch,unknown,unknown,No experiment-bound recorded version established
+67,CUDA,unknown,unknown,No experiment-bound recorded version established
+67,RDKit,unknown,unknown,No experiment-bound recorded version established
+67,SynKit,unknown,unknown,No experiment-bound recorded version established
+67,SynRFP,unknown,unknown,No experiment-bound recorded version established
+67,DRFP,unknown,unknown,No experiment-bound recorded version established
+68,Python,unknown,unknown,No experiment-bound recorded version established
+68,NumPy,unknown,unknown,No experiment-bound recorded version established
+68,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+68,PyTorch,unknown,unknown,No experiment-bound recorded version established
+68,CUDA,unknown,unknown,No experiment-bound recorded version established
+68,RDKit,unknown,unknown,No experiment-bound recorded version established
+68,SynKit,unknown,unknown,No experiment-bound recorded version established
+68,SynRFP,unknown,unknown,No experiment-bound recorded version established
+68,DRFP,unknown,unknown,No experiment-bound recorded version established
+69,Python,unknown,unknown,No experiment-bound recorded version established
+69,NumPy,unknown,unknown,No experiment-bound recorded version established
+69,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+69,PyTorch,unknown,unknown,No experiment-bound recorded version established
+69,CUDA,unknown,unknown,No experiment-bound recorded version established
+69,RDKit,unknown,unknown,No experiment-bound recorded version established
+69,SynKit,unknown,unknown,No experiment-bound recorded version established
+69,SynRFP,unknown,unknown,No experiment-bound recorded version established
+69,DRFP,unknown,unknown,No experiment-bound recorded version established
+71,Python,unknown,unknown,No experiment-bound recorded version established
+71,NumPy,unknown,unknown,No experiment-bound recorded version established
+71,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+71,PyTorch,unknown,unknown,No experiment-bound recorded version established
+71,CUDA,unknown,unknown,No experiment-bound recorded version established
+71,RDKit,unknown,unknown,No experiment-bound recorded version established
+71,SynKit,unknown,unknown,No experiment-bound recorded version established
+71,SynRFP,unknown,unknown,No experiment-bound recorded version established
+71,DRFP,unknown,unknown,No experiment-bound recorded version established
+E3,Python,3.12.7,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+E3,NumPy,2.4.4,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+E3,scikit-learn,1.7.2,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+E3,PyTorch,unknown,unknown,No experiment-bound recorded version established
+E3,CUDA,unknown,unknown,No experiment-bound recorded version established
+E3,RDKit,2026.3.1,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+E3,SynKit,1.7.0,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+E3,SynRFP,unknown,unknown,No experiment-bound recorded version established
+E3,DRFP,unknown,unknown,No experiment-bound recorded version established
+E3,pandas,2.3.3,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+E3,joblib,1.5.3,run record,../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e1-e2712ad3/manifest.json; ../SynRFP-exact-delta-e3/Experiments/73_context_attribution/publication_metadata/e3-5f949724/manifest.json; ../SynRFP-exact-delta-e3/Experiments/work/context_attribution/E3-20261124T080523Z/manifest.json
+76,Python,unknown,unknown,No experiment-bound recorded version established
+76,NumPy,unknown,unknown,No experiment-bound recorded version established
+76,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+76,PyTorch,unknown,unknown,No experiment-bound recorded version established
+76,CUDA,unknown,unknown,No experiment-bound recorded version established
+76,RDKit,unknown,unknown,No experiment-bound recorded version established
+76,SynKit,unknown,unknown,No experiment-bound recorded version established
+76,SynRFP,unknown,unknown,No experiment-bound recorded version established
+76,DRFP,unknown,unknown,No experiment-bound recorded version established
+77,Python,unknown,unknown,No experiment-bound recorded version established
+77,NumPy,unknown,unknown,No experiment-bound recorded version established
+77,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+77,PyTorch,unknown,unknown,No experiment-bound recorded version established
+77,CUDA,unknown,unknown,No experiment-bound recorded version established
+77,RDKit,unknown,unknown,No experiment-bound recorded version established
+77,SynKit,unknown,unknown,No experiment-bound recorded version established
+77,SynRFP,unknown,unknown,No experiment-bound recorded version established
+77,DRFP,unknown,unknown,No experiment-bound recorded version established
+79,Python,unknown,unknown,No experiment-bound recorded version established
+79,NumPy,2.4.6,run record,../SynRFP-clustering-channels/Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json; Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json @ exp/79-clustering-channels
+79,scikit-learn,1.9.1,run record,../SynRFP-clustering-channels/Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json; Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json @ exp/79-clustering-channels
+79,PyTorch,unknown,unknown,No experiment-bound recorded version established
+79,CUDA,unknown,unknown,No experiment-bound recorded version established
+79,RDKit,2026.3.6,run record,../SynRFP-clustering-channels/Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json; Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json @ exp/79-clustering-channels
+79,SynKit,1.6.2,run record,../SynRFP-clustering-channels/Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json; Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json @ exp/79-clustering-channels
+79,SynRFP,unknown,unknown,No experiment-bound recorded version established
+79,DRFP,unknown,unknown,No experiment-bound recorded version established
+79,pandas,3.0.5,run record,../SynRFP-clustering-channels/Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json; Experiments/79_clustering_channels/publication_metadata/clustering_channels_v1/COMPLETE.json @ exp/79-clustering-channels
+80,Python,unknown,unknown,No experiment-bound recorded version established
+80,NumPy,2.4.6,run record,../SynRFP-lost-case-neighbours/Experiments/80_lost_case_neighbours/publication_metadata/lost_neighbours_v1/COMPLETE.json; Experiments/80_lost_case_neighbours/publication_metadata/lost_neighbours_v1/COMPLETE.json @ exp/80-lost-case-neighbours
+80,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+80,PyTorch,unknown,unknown,No experiment-bound recorded version established
+80,CUDA,unknown,unknown,No experiment-bound recorded version established
+80,RDKit,2026.3.6,run record,../SynRFP-lost-case-neighbours/Experiments/80_lost_case_neighbours/publication_metadata/lost_neighbours_v1/COMPLETE.json; Experiments/80_lost_case_neighbours/publication_metadata/lost_neighbours_v1/COMPLETE.json @ exp/80-lost-case-neighbours
+80,SynKit,unknown,unknown,No experiment-bound recorded version established
+80,SynRFP,unknown,unknown,No experiment-bound recorded version established
+80,DRFP,unknown,unknown,No experiment-bound recorded version established
+80,pandas,3.0.5,run record,../SynRFP-lost-case-neighbours/Experiments/80_lost_case_neighbours/publication_metadata/lost_neighbours_v1/COMPLETE.json; Experiments/80_lost_case_neighbours/publication_metadata/lost_neighbours_v1/COMPLETE.json @ exp/80-lost-case-neighbours
+81,Python,unknown,unknown,No experiment-bound recorded version established
+81,NumPy,unknown,unknown,No experiment-bound recorded version established
+81,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+81,PyTorch,unknown,unknown,No experiment-bound recorded version established
+81,CUDA,unknown,unknown,No experiment-bound recorded version established
+81,RDKit,unknown,unknown,No experiment-bound recorded version established
+81,SynKit,unknown,unknown,No experiment-bound recorded version established
+81,SynRFP,unknown,unknown,No experiment-bound recorded version established
+81,DRFP,unknown,unknown,No experiment-bound recorded version established
+82,Python,unknown,unknown,No experiment-bound recorded version established
+82,NumPy,2.4.6,run record,../SynRFP-barrier-target-pairs/Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json; Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json @ exp/82-barrier-target-pairs
+82,scikit-learn,1.9.1,run record,../SynRFP-barrier-target-pairs/Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json; Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json @ exp/82-barrier-target-pairs
+82,PyTorch,2.13.0,run record,../SynRFP-barrier-target-pairs/Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json; Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json @ exp/82-barrier-target-pairs
+82,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/request82_barrier_target_pairs_v1/fits/b97xd3__group_cv_f0__D/attempt-1795702098799151062/training.json; ../../../../.local/share/synrfp-runs/request82_barrier_target_pairs_v1/fits/b97xd3__group_cv_f0__DU/attempt-1795702098799259584/training.json; ../../../../.local/share/synrfp-runs/request82_barrier_target_pairs_v1/fits/b97xd3__group_cv_f1__D/attempt-1795702098799177852/training.json
+82,CUDA,unknown,unknown,No experiment-bound recorded version established
+82,RDKit,2026.3.6,run record,../SynRFP-barrier-target-pairs/Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json; Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json @ exp/82-barrier-target-pairs
+82,SynKit,1.6.2,run record,../SynRFP-barrier-target-pairs/Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json; Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json @ exp/82-barrier-target-pairs
+82,SynRFP,unknown,unknown,No experiment-bound recorded version established
+82,DRFP,unknown,unknown,No experiment-bound recorded version established
+82,pandas,3.0.5,run record,../SynRFP-barrier-target-pairs/Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json; Experiments/82_barrier_target_pairs/publication_metadata/barrier_target_pairs_v1/COMPLETE.json @ exp/82-barrier-target-pairs
+83,Python,unknown,unknown,No experiment-bound recorded version established
+83,NumPy,2.4.6,run record,../SynRFP-ecreact-target-pairs/Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json; Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json @ exp/83-ecreact-target-pairs
+83,scikit-learn,1.9.1,run record,../SynRFP-ecreact-target-pairs/Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json; Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json @ exp/83-ecreact-target-pairs
+83,PyTorch,2.13.0+cu130,run record,../../../../.local/share/synrfp-runs/request83_ecreact_target_pairs_v1/A/jobs/L1-s00/delta/COMPLETE.json; ../../../../.local/share/synrfp-runs/request83_ecreact_target_pairs_v1/A/jobs/L1-s00/delta_union/COMPLETE.json; ../../../../.local/share/synrfp-runs/request83_ecreact_target_pairs_v1/A/jobs/L1-s01/delta/COMPLETE.json
+83,CUDA,unknown,unknown,No experiment-bound recorded version established
+83,RDKit,2026.3.6,run record,../SynRFP-ecreact-target-pairs/Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json; Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json @ exp/83-ecreact-target-pairs
+83,SynKit,unknown,unknown,No experiment-bound recorded version established
+83,SynRFP,unknown,unknown,No experiment-bound recorded version established
+83,DRFP,unknown,unknown,No experiment-bound recorded version established
+83,pandas,3.0.5,run record,../SynRFP-ecreact-target-pairs/Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json; Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json @ exp/83-ecreact-target-pairs
+83,SciPy,1.17.1,run record,../SynRFP-ecreact-target-pairs/Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json; Experiments/83_ecreact_target_pairs/publication_metadata/ecreact_target_pairs_v1/COMPLETE.json @ exp/83-ecreact-target-pairs
+84,Python,unknown,unknown,No experiment-bound recorded version established
+84,NumPy,unknown,unknown,No experiment-bound recorded version established
+84,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+84,PyTorch,unknown,unknown,No experiment-bound recorded version established
+84,CUDA,unknown,unknown,No experiment-bound recorded version established
+84,RDKit,unknown,unknown,No experiment-bound recorded version established
+84,SynKit,unknown,unknown,No experiment-bound recorded version established
+84,SynRFP,unknown,unknown,No experiment-bound recorded version established
+84,DRFP,unknown,unknown,No experiment-bound recorded version established
+85,Python,unknown,unknown,No experiment-bound recorded version established
+85,NumPy,2.4.6,run record,../SynRFP-neural-reagent-condition/Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json; Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+85,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+85,PyTorch,2.4.0.post301,run record,../SynRFP-neural-reagent-condition/Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json; Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+85,CUDA,unknown,unknown,No experiment-bound recorded version established
+85,RDKit,2026.3.6,run record,../SynRFP-neural-reagent-condition/Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json; Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+85,SynKit,unknown,unknown,No experiment-bound recorded version established
+85,SynRFP,unknown,unknown,No experiment-bound recorded version established
+85,DRFP,unknown,unknown,No experiment-bound recorded version established
+85,pandas,2.0.3,run record,../SynRFP-neural-reagent-condition/Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json; Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+85,pandas,3.0.5,run record,../SynRFP-neural-reagent-condition/Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json; Experiments/85_neural_reagent_condition/publication_metadata/native_audit_v1/COMPLETE.json @ exp/85-neural-reagent-condition
+87,Python,unknown,unknown,No experiment-bound recorded version established
+87,NumPy,1.23.5,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/rxnfp_mlm_COMPLETE.json
+87,NumPy,2.4.6,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/classical_COMPLETE.json
+87,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+87,PyTorch,2.4.0.post301,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/rxnfp_mlm_COMPLETE.json
+87,CUDA,unknown,unknown,No experiment-bound recorded version established
+87,RDKit,2024.3.5,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/rxnfp_mlm_COMPLETE.json
+87,RDKit,2026.3.6,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/classical_COMPLETE.json
+87,SynKit,1.6.2,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/classical_COMPLETE.json
+87,SynRFP,unknown,unknown,No experiment-bound recorded version established
+87,DRFP,0.3.7,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/classical_COMPLETE.json
+87,transformers,4.46.3,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/rxnfp_mlm_COMPLETE.json
+87,rxnfp,0.1.0,run record,../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/crxnfp_COMPLETE.json; ../../../../.local/share/synrfp-runs/request87_invariance_tpl_ub_v1/rxnfp_mlm_COMPLETE.json
+94,Python,3.11.15,run record,Experiments/94_rule_validation/COMPLETE.json @ exp/94-rule-validation
+94,NumPy,unknown,unknown,No experiment-bound recorded version established
+94,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+94,PyTorch,unknown,unknown,No experiment-bound recorded version established
+94,CUDA,unknown,unknown,No experiment-bound recorded version established
+94,RDKit,unknown,unknown,No experiment-bound recorded version established
+94,SynKit,unknown,unknown,No experiment-bound recorded version established
+94,SynRFP,unknown,unknown,No experiment-bound recorded version established
+94,DRFP,unknown,unknown,No experiment-bound recorded version established
+95,Python,3.11.15,run record,Experiments/95_rule_validation_random/COMPLETE.json @ exp/95-rule-validation-random
+95,NumPy,unknown,unknown,No experiment-bound recorded version established
+95,scikit-learn,unknown,unknown,No experiment-bound recorded version established
+95,PyTorch,unknown,unknown,No experiment-bound recorded version established
+95,CUDA,unknown,unknown,No experiment-bound recorded version established
+95,RDKit,unknown,unknown,No experiment-bound recorded version established
+95,SynKit,unknown,unknown,No experiment-bound recorded version established
+95,SynRFP,unknown,unknown,No experiment-bound recorded version established
+95,DRFP,unknown,unknown,No experiment-bound recorded version established
+workstation,Workstation CPU,AMD Ryzen Threadripper 7970X 32-Cores,environment today,Host hardware inventory; individual fit placement is not inferred
+workstation,Workstation GPU,2 × NVIDIA RTX A6000,environment today,Host hardware inventory; individual fit placement is not inferred
+workstation,Python (inventory interpreter),3.12.7,environment today,Inventory only; no fit attribution
+PAPER-3bbcf24,NumPy,2.4.4,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,RDKit,2026.3.1,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,SciPy,1.18.1,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,SynKit,1.7.0,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,joblib,1.5.3,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,openpyxl,3.1.5,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,pandas,2.3.3,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+PAPER-3bbcf24,scikit-learn,1.7.2,run record,../SynRFP-paper-attribution/code/attribution/results/3bbcf24/pip-freeze.txt
+workstation,Python,3.11.16,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,NumPy,2.4.6,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,scikit-learn,1.9.1,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,RDKit,2026.3.6,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,SynKit,1.6.2,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,SynRFP,0.0.3,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,DRFP,0.3.7,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,pandas,3.0.5,environment today,"Named profile synrfp, analysis and scoring. Current snapshot only"
+workstation,Python,3.11.11,environment today,"Named profile syncat, SynCat runtime family. Current snapshot only"
+workstation,NumPy,1.26.4,environment today,"Named profile syncat, SynCat runtime family. Current snapshot only"
+workstation,scikit-learn,1.6.0,environment today,"Named profile syncat, SynCat runtime family. Current snapshot only"
+workstation,PyTorch,2.4.0,environment today,"Named profile syncat, SynCat runtime family. Current snapshot only"
+workstation,RDKit,2024.3.3,environment today,"Named profile syncat, SynCat runtime family. Current snapshot only"
+workstation,pandas,2.2.3,environment today,"Named profile syncat, SynCat runtime family. Current snapshot only"
+workstation,Python,3.11.15,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,NumPy,2.4.6,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,scikit-learn,1.9.0,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,PyTorch,2.13.0,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,RDKit,2026.3.4,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,SynKit,1.6.0,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,pandas,3.0.5,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"
+workstation,chemprop,2.3.0,environment today,"Named profile synprop, Parrot replay device runtime. Current snapshot only"

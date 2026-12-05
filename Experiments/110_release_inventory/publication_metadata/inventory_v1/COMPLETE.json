@@ -1,0 +1,53 @@
+{
+  "artifact_counts": {
+    "predictions": {
+      "bytes": 47360797265,
+      "files": 71030
+    },
+    "weights": {
+      "bytes": 202111560510,
+      "files": 51541
+    }
+  },
+  "checked_utc": "2026-12-05T14:48:17.775863+00:00",
+  "environment_rows": 933,
+  "inventory_rows": 86,
+  "operations": {
+    "deletion": 0,
+    "deposits": 0,
+    "inference": 0,
+    "tags": 0,
+    "training": 0
+  },
+  "origin_heads": 29,
+  "origin_main": "f3878df64433cdfa4bab7de9dfadbf306bbb1c89",
+  "outputs_sha256": {
+    "commits.csv": "e07c62f1f5fca0c91af304416939477af483eb4c75b4c4db7289a60b6757a87e",
+    "environments.csv": "f344486f8e1e2da7b676158c1c94dc715e07c435fbbd13c50647458b863b997b",
+    "experiments.csv": "7b755c7b1d124bbde5df6dcb4b3109b8f9cf05ea2ffdb922f95f9ae37c79c226",
+    "inventory_note.md": "37db3f54dfaae4d3b305d21f9877a788e3fc5b3458ef6915cc2e4252ce35040c",
+    "licences.csv": "ef6800229f4f37e9b306b31d976448d8c2e65666a06294da14669daa0fdca3e4"
+  },
+  "paper_source_head": "e01792d85dca3d51eb9b7eea3dfd1a267580797c",
+  "pinned_commits": 11,
+  "pinned_commits_on_main": 0,
+  "prediction_compression_estimate": {
+    "bytes": 38464015698,
+    "compression": "gzip level 5 for sampled plain files; compressed formats kept at current byte size",
+    "sample_bytes": 20594040,
+    "sample_files": 86,
+    "strata": 22,
+    "unreadable_samples": 0
+  },
+  "remote_branch_snapshot_sha256": "95e7379d5a03762a28ebd13713c83be90021a565fd84b30373a56746bae207ed",
+  "request_commit": "b221212f7ceb20bebdeb57b2068c96cb1433b3ba",
+  "requested_scope_rows": 46,
+  "schema": "synrfp-release-inventory-v1",
+  "scope": "metadata and file inventory; no cell-wide recomputation",
+  "source_terms_rows": 63,
+  "status": "complete",
+  "status_counts": {
+    "complete": 47,
+    "partial": 39
+  }
+}
