@@ -12,9 +12,9 @@ import pandas as pd
 
 CODE = Path(__file__).resolve().parents[2]
 ROOT = CODE.parent
-sys.path[:0] = [str(CODE), str(CODE / "schematics")]
-from common import MMAxes, draw_mol, mol_coords
-from style import schwaller_style as style
+sys.path[:0] = [str(CODE)]
+from molecule_plot import MMAxes, draw_mol, mol_coords
+import style
 
 
 def ranked_conditions(panel, method):

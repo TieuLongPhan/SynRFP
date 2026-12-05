@@ -8,7 +8,7 @@ data/yield_default), error bars the SD over splits. Writes figures/si/benchmark/
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-from style import schwaller_style as style  # noqa: E402
+import style  # noqa: E402
 from refresh_figures import bar_color  # noqa: E402
 
 ROOT = HERE.parents[1]

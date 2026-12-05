@@ -11,7 +11,7 @@ Usage: python3 code/analysis/neural_significance.py --synrfp <SynRFP checkout>
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 import argparse
 import io
 import subprocess

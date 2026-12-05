@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "code"), str(ROOT / "code/schematics"), str(ROOT / "code/studies/condition_ranking")]
+sys.path[:0] = [str(ROOT / "code"), str(ROOT / "code/studies/condition_ranking")]
 
 import matplotlib
 matplotlib.use("Agg")
@@ -18,8 +18,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from style import schwaller_style as style  # noqa: E402
-from common import MMAxes, draw_mol, mol_coords  # noqa: E402
+import style  # noqa: E402
+from molecule_plot import MMAxes, draw_mol, mol_coords  # noqa: E402
 from condition_ranking_plot import (  # noqa: E402
     BASES, CHANGED_NAMES, FLUORIDES, FLUORIDE_ORDER, ranked_conditions,
 )

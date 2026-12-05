@@ -1,0 +1,16 @@
+a,b,p_holm
+synrfp_default,synrfp_optimal,0.232421875
+synrfp_default,drfp,0.029296875
+synrfp_default,rdkit_diff,0.029296875
+synrfp_default,rdkit_struct,0.029296875
+synrfp_default,rxnfp_mlm,0.029296875
+synrfp_optimal,drfp,0.029296875
+synrfp_optimal,rdkit_diff,0.029296875
+synrfp_optimal,rdkit_struct,0.029296875
+synrfp_optimal,rxnfp_mlm,0.029296875
+drfp,rdkit_diff,0.029296875
+drfp,rdkit_struct,0.029296875
+drfp,rxnfp_mlm,0.029296875
+rdkit_diff,rdkit_struct,0.029296875
+rdkit_diff,rxnfp_mlm,0.029296875
+rdkit_struct,rxnfp_mlm,0.029296875

@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 from argparse import ArgumentParser
 import csv
@@ -23,8 +23,8 @@ import numpy as np
 import pandas as pd
 from rdkit import Chem
 
-from style import schwaller_style as style
-from common import MMAxes, draw_mol  # noqa: E402
+import style
+from molecule_plot import MMAxes, draw_mol  # noqa: E402
 style.apply_style(7)
 
 
@@ -38,7 +38,7 @@ GAP_ARMS = ("d_pooled", "d_rehash", "d2048")
 GAP_FIELDS = ("gap_mse", "gap_mse_zero", "gap_mse_reduction_from_zero")
 DATASETS = {"bh": "Buchwald--Hartwig", "suzuki": "Suzuki--Miyaura"}
 PUBLIC_FILES = ("results.csv", "paired.csv", "grouped_oof.csv", "manifest.json")
-SENSITIVITY = ROOT / "code" / "studies" / "attribution" / "results" / "3bbcf24"
+SENSITIVITY = ROOT / "data/context_attribution/sensitivity"
 
 
 def git_blob(repo, revision, path):
@@ -105,25 +105,14 @@ def sensitivity_results():
     return selected
 
 
-def write_sensitivity_table(directory, selected):
-    lines = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule",
-             r"Screen & Comparator & Mean fold change [95\% interval] & Folds improved & Pooled change \\",
-             r"\midrule"]
+def write_sensitivity_values(directory, selected):
     values = []
     for row, control, pooled_effect in selected:
-        label = "Two delta sketches" if control == "d_rehash" else "2,048-bit delta"
-        if row["dataset"] == "bh" and control == "d_rehash":
-            label += r"\(^{\ast}\)"
-        estimate, lo, hi = (float(row[name]) for name in ("mean", "lo", "hi"))
-        lines.append(f'{DATASETS[row["dataset"]]} & {label} & '
-                     rf'\({estimate:+.3f}\;[{lo:+.3f},\,{hi:+.3f}]\) & '
-                     rf'{row["n_positive"]}/{row["n_splits"]} & \({pooled_effect:+.3f}\) \\')
+        estimate = float(row["mean"])
         if control == "d_rehash":
             prefix = "RepeatBh" if row["dataset"] == "bh" else "RepeatSuzuki"
             values.extend(rf"\newcommand{{\{prefix}{label}}}{{{value:+.3f}}}"
                           for label, value in (("Fold", estimate), ("Pooled", pooled_effect)))
-    lines.extend((r"\bottomrule", r"\end{tabular}"))
-    (directory / "sensitivity_table.tex").write_text("\n".join(lines) + "\n")
     (directory / "sensitivity_values.tex").write_text("\n".join(values) + "\n")
 
 
@@ -232,20 +221,8 @@ def gap_reduction(row):
     return float(row["gap_mse_reduction_from_zero"])
 
 
-def write_gap_tables(directory, pairs, averages):
-    identifiers = [row["delta_class"] for row in averages[:-1]]
-    labels = [f"Class {i}" for i in range(1, len(identifiers) + 1)] + ["Equal-class mean"]
+def write_gap_values(directory, pairs, averages):
     total_gaps = sum(int(row["matched_recipes"]) for row in pairs)
-    lines = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
-             r"Signed-count class & Matched gaps & Zero-gap MSE & Pooled MSE & MSE reduction \\",
-             r"\midrule"]
-    for label, row in zip(labels, averages):
-        count = (total_gaps if row["delta_class"] == "macro" else
-                 sum(int(pair["matched_recipes"]) for pair in pairs if pair["delta_class"] == row["delta_class"]))
-        lines.append(f'{label} & {count:,} & {float(row["gap_mse_zero"]):.2f} & '
-                     rf'{float(row["gap_mse"]):.2f} & \({gap_reduction(row):+.2f}\) \\')
-    lines.extend((r"\bottomrule", r"\end{tabular}"))
-    (directory / "gap_table.tex").write_text("\n".join(lines) + "\n")
     overall = averages[-1]
     baseline = float(overall["gap_mse_zero"])
     values = {"Zero": f"{baseline:.2f}", "Pooled": f'{float(overall["gap_mse"]):.2f}',
@@ -265,24 +242,8 @@ def effect(row):
                  ("delta_r2", "delta_r2_ci95_low", "delta_r2_ci95_high"))
 
 
-def write_tables(directory, grouped):
-    lines = [r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
-             r" & & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{label}}}" for label in DATASETS.values()) + r" \\",
-             r"\cmidrule(lr){3-5}\cmidrule(l){6-8}",
-             r"Placement & Indicators" + r" & \(U\) & Two \(D\) & Change [95\% interval]" * 2 + r" \\",
-             r"\midrule"]
+def write_values(directory, grouped):
     values = []
-    for placement in ("R", "A", "S"):
-        for indicators, flag in (("No", "False"), ("Yes", "True")):
-            cells, marker = [], ""
-            for dataset in DATASETS:
-                row = contrast(grouped, dataset, "d_rehash", placement, flag)
-                delta, low, high = effect(row)
-                if row["primary"] == "True":
-                    marker = r"\(^{\ast}\)"
-                cells += [f'{float(row["left_r2"]):.3f}', f'{float(row["right_r2"]):.3f}',
-                          rf"\({delta:+.3f}\;[{low:+.3f},\,{high:+.3f}]\)"]
-            lines.append(f"{placement} & {indicators}{marker} & " + " & ".join(cells) + r" \\")
     for dataset in DATASETS:
         for comparator, kind in (("d_rehash", "Rehash"), ("d2048", "Delta")):
             prefix = f"Eone{'Bh' if dataset == 'bh' else 'Suzuki'}{kind}"
@@ -290,8 +251,6 @@ def write_tables(directory, grouped):
             delta, low, high = effect(row)
             for suffix, value in (("Gain", delta), ("Low", low), ("High", high)):
                 values.append(rf"\newcommand{{\{prefix}{suffix}}}{{{value:+.3f}}}")
-    lines.extend((r"\bottomrule", r"\end{tabular}"))
-    (directory / "key_contrasts.tex").write_text("\n".join(lines) + "\n")
     (directory / "values.tex").write_text("\n".join(values) + "\n")
 
 
@@ -435,13 +394,13 @@ def main():
     source.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (source / name).write_bytes(content)
-    write_tables(directory, grouped)
-    write_sensitivity_table(directory, sensitivity)
+    write_values(directory, grouped)
+    write_sensitivity_values(directory, sensitivity)
     gap_directory = directory / "e3"
     gap_directory.mkdir(exist_ok=True)
     for name, content in gap_files.items():
         (gap_directory / name).write_bytes(content)
-    write_gap_tables(gap_directory, pairs, averages)
+    write_gap_values(gap_directory, pairs, averages)
     plot(grouped, pairs, averages)
 
 

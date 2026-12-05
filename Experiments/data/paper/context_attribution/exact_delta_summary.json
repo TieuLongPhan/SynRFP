@@ -1,0 +1,277 @@
+{
+  "worktree_revision": "654968ec04990a238c115095641ddefbf9f7957a",
+  "source_revision": "e2712ad3d3c63b6df29831d516e68bfc5fd09db4",
+  "e1_release_revision": "654968ec04990a238c115095641ddefbf9f7957a",
+  "environment": {
+    "python": "3.12.12",
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "rdkit": "2026.3.1",
+    "synkit": "1.7.0",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.3"
+  },
+  "e1_environment": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "python": "3.12.7",
+    "rdkit": "2026.3.1",
+    "scikit-learn": "1.7.2",
+    "synkit": "1.7.0"
+  },
+  "input_sha256": {
+    "bh_classic.csv.gz": "ab5cea6673bb6c1e0dd13f200b25fabcecf8f13ad5471d09f3004f3712fea2f7",
+    "suzuki_native_reference.csv.gz": "c5a3354079455ad37462253861a76d04e724911b9fc23929f3b10f51ad3a29ce"
+  },
+  "datasets": {
+    "bh": {
+      "rows": 3955,
+      "precursor_forms": 15,
+      "intended_products": 5,
+      "canonical_structural_recipe_configurations": 3955,
+      "repeated_configurations": {
+        "classes": 0,
+        "rows": 0
+      },
+      "within_repeated_configuration_yield": {
+        "degrees_of_freedom": 0,
+        "yield_sd": null
+      },
+      "placements": {
+        "R": {
+          "delta_classes": 2375,
+          "largest_delta_class": 3,
+          "repeated_delta": {
+            "classes": 792,
+            "rows": 2372
+          },
+          "multiple_precursor_forms": {
+            "classes": 792,
+            "rows": 2372
+          },
+          "multiple_intended_products": {
+            "classes": 792,
+            "rows": 2372
+          },
+          "multiple_recipe_component_multisets": {
+            "classes": 0,
+            "rows": 0
+          },
+          "varying_shared_counts": {
+            "classes": 792,
+            "rows": 2372
+          },
+          "varying_pooled_counts": {
+            "classes": 792,
+            "rows": 2372
+          },
+          "varying_shared_counts_and_multiple_precursor_forms": {
+            "classes": 792,
+            "rows": 2372
+          },
+          "within_delta_class_yield": {
+            "degrees_of_freedom": 1580,
+            "yield_sd": 12.433898356999974
+          }
+        },
+        "A": {
+          "delta_classes": 9,
+          "largest_delta_class": 791,
+          "repeated_delta": {
+            "classes": 9,
+            "rows": 3955
+          },
+          "multiple_precursor_forms": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "multiple_intended_products": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "multiple_recipe_component_multisets": {
+            "classes": 9,
+            "rows": 3955
+          },
+          "varying_shared_counts": {
+            "classes": 9,
+            "rows": 3955
+          },
+          "varying_pooled_counts": {
+            "classes": 9,
+            "rows": 3955
+          },
+          "varying_shared_counts_and_multiple_precursor_forms": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "within_delta_class_yield": {
+            "degrees_of_freedom": 3946,
+            "yield_sd": 21.510131266352396
+          }
+        },
+        "S": {
+          "delta_classes": 9,
+          "largest_delta_class": 791,
+          "repeated_delta": {
+            "classes": 9,
+            "rows": 3955
+          },
+          "multiple_precursor_forms": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "multiple_intended_products": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "multiple_recipe_component_multisets": {
+            "classes": 9,
+            "rows": 3955
+          },
+          "varying_shared_counts": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "varying_pooled_counts": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "varying_shared_counts_and_multiple_precursor_forms": {
+            "classes": 3,
+            "rows": 2372
+          },
+          "within_delta_class_yield": {
+            "degrees_of_freedom": 3946,
+            "yield_sd": 21.510131266352396
+          }
+        }
+      }
+    },
+    "suzuki": {
+      "rows": 5760,
+      "precursor_forms": 15,
+      "intended_products": 1,
+      "canonical_structural_recipe_configurations": 5760,
+      "repeated_configurations": {
+        "classes": 0,
+        "rows": 0
+      },
+      "within_repeated_configuration_yield": {
+        "degrees_of_freedom": 0,
+        "yield_sd": null
+      },
+      "placements": {
+        "R": {
+          "delta_classes": 5760,
+          "largest_delta_class": 1,
+          "repeated_delta": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_precursor_forms": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_intended_products": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_recipe_component_multisets": {
+            "classes": 0,
+            "rows": 0
+          },
+          "varying_shared_counts": {
+            "classes": 0,
+            "rows": 0
+          },
+          "varying_pooled_counts": {
+            "classes": 0,
+            "rows": 0
+          },
+          "varying_shared_counts_and_multiple_precursor_forms": {
+            "classes": 0,
+            "rows": 0
+          },
+          "within_delta_class_yield": {
+            "degrees_of_freedom": 0,
+            "yield_sd": null
+          }
+        },
+        "A": {
+          "delta_classes": 15,
+          "largest_delta_class": 384,
+          "repeated_delta": {
+            "classes": 15,
+            "rows": 5760
+          },
+          "multiple_precursor_forms": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_intended_products": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_recipe_component_multisets": {
+            "classes": 15,
+            "rows": 5760
+          },
+          "varying_shared_counts": {
+            "classes": 15,
+            "rows": 5760
+          },
+          "varying_pooled_counts": {
+            "classes": 15,
+            "rows": 5760
+          },
+          "varying_shared_counts_and_multiple_precursor_forms": {
+            "classes": 0,
+            "rows": 0
+          },
+          "within_delta_class_yield": {
+            "degrees_of_freedom": 5745,
+            "yield_sd": 22.058068759347307
+          }
+        },
+        "S": {
+          "delta_classes": 15,
+          "largest_delta_class": 384,
+          "repeated_delta": {
+            "classes": 15,
+            "rows": 5760
+          },
+          "multiple_precursor_forms": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_intended_products": {
+            "classes": 0,
+            "rows": 0
+          },
+          "multiple_recipe_component_multisets": {
+            "classes": 15,
+            "rows": 5760
+          },
+          "varying_shared_counts": {
+            "classes": 0,
+            "rows": 0
+          },
+          "varying_pooled_counts": {
+            "classes": 0,
+            "rows": 0
+          },
+          "varying_shared_counts_and_multiple_precursor_forms": {
+            "classes": 0,
+            "rows": 0
+          },
+          "within_delta_class_yield": {
+            "degrees_of_freedom": 5745,
+            "yield_sd": 22.058068759347307
+          }
+        }
+      }
+    }
+  }
+}

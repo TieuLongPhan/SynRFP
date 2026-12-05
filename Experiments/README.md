@@ -1,9 +1,9 @@
 # SynRFP experiments
 
-- [Figures](figures/README.md) holds the Python analysis, plotting scripts and rendered PDFs. The [manuscript repository](https://github.com/tieulongphan8995/synrfp_paper) holds the LaTeX and TikZ sources.
+- [Figures](figures/README.md) holds the Python analysis, plotting scripts and rendered PDFs. The [manuscript repository](https://github.com/tieulongphan8995/synrfp_paper) holds the LaTeX and schematic sources.
 - [Studies](studies/) groups scientific evidence by task, with one representation folder for analyses that cross tasks.
 - [Releases](releases/) holds the corrected factorial, seven-task benchmark, specialist references and release inventory.
-- [Support](support/) holds shared input preparation and workstation pipelines. [Data](data/) contains the published Mech31k input.
+- [Support](support/) holds shared input preparation and workstation pipelines. [Data](data/README.md) contains Mech31k, saved paper inputs and their provenance.
 
 ## Benchmark by task
 

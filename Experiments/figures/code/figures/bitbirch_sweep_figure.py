@@ -11,7 +11,7 @@ mean over ten blocks with the three ECReact levels averaged (data/bitbirch_coher
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import matplotlib
 matplotlib.use("Agg")
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.lines import Line2D
 
-from style import schwaller_style as style  # noqa: E402
+import style  # noqa: E402
 from refresh_figures import bar_color, panel_heading  # noqa: E402
 from cd_diagram import MONO  # noqa: E402
 

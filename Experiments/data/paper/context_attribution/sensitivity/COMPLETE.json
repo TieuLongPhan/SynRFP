@@ -1,0 +1,46 @@
+{
+  "phase": "complete",
+  "fits": 720,
+  "primary": [
+    {
+      "dataset": "bh",
+      "place": "S",
+      "cond_multihot": 1,
+      "family": "group",
+      "contrast": "d_pooled-d_rehash",
+      "label": "context vs independent delta rehash",
+      "mean": 0.2881304085,
+      "lo": -0.1567322283,
+      "hi": 0.7329930453,
+      "n_splits": 5,
+      "n_positive": 4
+    },
+    {
+      "dataset": "suzuki",
+      "place": "S",
+      "cond_multihot": 1,
+      "family": "group",
+      "contrast": "d_pooled-d_rehash",
+      "label": "context vs independent delta rehash",
+      "mean": 0.2662306515,
+      "lo": -0.0714305947,
+      "hi": 0.8483051119,
+      "n_splits": 5,
+      "n_positive": 3
+    }
+  ],
+  "bh_meets_runbook_positive_context_rule": false,
+  "outputs_sha256": {
+    "ablation.csv": "a537bdfbee504c3d27acc074c8729741f9d96e7069d888e9a43daa09e778a1b6",
+    "analysis/paired.csv": "fb1ec46d6d2d38192c7f50f4f09776f0a8e71017bb3a9aa498e9f1d23c8df06b",
+    "analysis/arm_means.csv": "0c079de4f0e03bd0964a12a76aaedb616f9ab93973156483076b614d6bb3d85b",
+    "exact_delta_classes.csv": "ce0ebeb6b7c0ad6fe96ee86c62c82244dcc3f31f6325ab85d6bf7bb6e19c04f4",
+    "splits_bh.npz": "5fe5a7f9c46a64003fbeb6da6f7f879281036282db9da92319fb1ff897076ab1",
+    "splits_suzuki.npz": "d27ce06eec42c465b84b73f4e5e476b77151f5e70df6728c5af36e181f089006",
+    "paper-commit.txt": "90d7a8efd045b1e7625660f0a01412cca1f0ab32b79ee16569f097c52d6e686b",
+    "synrfp-commit.txt": "72c821ab61b7eadd909edbb982e055b61a73a201f6c8ef6d4689fa65c5074d23",
+    "pip-freeze.txt": "a6d9a7e96123dc26b2a23fa85e9f6a4e1c26a3daf5ce15573a1762084e507493",
+    "input-SHA256SUMS": "bc5cf511c90bc2e64d9bd89ee8d8e5271b53a5416813b32e4f21d5ecff3a0a22",
+    "runner-SHA256SUMS": "085023a9c2069cbf8cce47e48aa55087febd2b03f125c1c84a5727e28a09b9af"
+  }
+}

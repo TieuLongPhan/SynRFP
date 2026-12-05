@@ -1,0 +1,3 @@
+# Preserve the archived input bytes for checksum verification.
+* -text
+*.csv whitespace=cr-at-eol

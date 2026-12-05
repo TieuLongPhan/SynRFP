@@ -9,7 +9,7 @@ Tasks are rows in panels a and b so that each task reads across.
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import matplotlib
 matplotlib.use("Agg")
@@ -20,7 +20,7 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from scipy.ndimage import zoom  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-from style import schwaller_style as style  # noqa: E402
+import style  # noqa: E402
 
 ROOT = HERE.parents[1]
 SRC = ROOT / "data/benchmark_refresh/source_data"

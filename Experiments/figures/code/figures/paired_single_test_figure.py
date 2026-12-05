@@ -11,14 +11,14 @@ request 93 part D otherwise). On grouped folds (b,c) it is the Conover test afte
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from style import schwaller_style as style  # noqa: E402
+import style  # noqa: E402
 from refresh_figures import SELECTED_BLUE, bar_color, panel_heading  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]

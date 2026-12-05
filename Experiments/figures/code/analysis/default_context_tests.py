@@ -18,7 +18,7 @@ Writes data/default_context/{yield,forest_yield,classification,ranking}_tests.cs
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import numpy as np
 import pandas as pd

@@ -10,7 +10,7 @@ Writes data/method_comparison/{pairs,summary}.csv and data/method_comparison/sum
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 from itertools import combinations
 
 import numpy as np

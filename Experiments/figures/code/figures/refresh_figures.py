@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 
 from rdkit import Chem
@@ -15,7 +15,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
 import pandas as pd
 
-from style import schwaller_style as style
+import style
 
 
 COLORS = {
@@ -90,8 +90,7 @@ EXAMPLES = {
 
 def inset_reaction(fig, ax, rect, key, bond=2.7):
     """Draw an example reaction in the empty part of `ax`; rect is (x, y, w, h) in axes fractions."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "schematics"))
-    from common import MMAxes, draw_mol
+    from molecule_plot import MMAxes, draw_mol
     box = ax.get_position()
     cv = MMAxes(fig.add_axes([box.x0 + rect[0] * box.width, box.y0 + rect[1] * box.height,
                               rect[2] * box.width, rect[3] * box.height]))

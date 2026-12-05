@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import argparse
 import csv
@@ -20,8 +20,8 @@ import numpy as np
 import pandas as pd
 from rdkit import Chem
 
-from style import schwaller_style as style
-from common import MMAxes, draw_mol, mol_coords  # noqa: E402
+import style
+from molecule_plot import MMAxes, draw_mol, mol_coords  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -160,29 +160,8 @@ def formatted_effect(estimate, interval, decimals=4):
     return rf"{estimate:+.{decimals}f}\;[{lower:+.{decimals}f},\,{upper:+.{decimals}f}]"
 
 
-def write_table(path, columns, rows):
-    lines = [rf"\begin{{tabular}}{{@{{}}l{'r' * (len(columns) - 1)}@{{}}}}", r"\toprule",
-             " & ".join(columns) + r" \\", r"\midrule"]
-    lines.extend(" & ".join(row) + r" \\" for row in rows)
-    lines.extend((r"\bottomrule", r"\end{tabular}"))
-    path.write_text("\n".join(lines) + "\n")
-
-
-def write_results(directory, scores, prediction, native, gains):
+def write_target_values(directory, scores, prediction, gains):
     interaction = scores["interaction"]
-    contrast_rows = [[label, *(rf"\({formatted_effect(gains[t, arm]['gain'], gains[t, arm]['interval'])}\)"
-                               for t in TARGETS)] for arm, label in ARMS.items() if arm != "d_pooled"]
-    write_table(directory / "contrasts.tex", ["Comparator", *TARGETS.values()], contrast_rows)
-    error_rows = []
-    for arm, label in ARMS.items():
-        values = []
-        for target in TARGETS:
-            for metric in ("rmse", "mae"):
-                per_seed = [row[metric] for (t, a, _), row in native.items() if (t, a) == (target, arm)]
-                values.append(rf"\({np.mean(per_seed):.3f}\pm{np.std(per_seed, ddof=1):.3f}\)")
-        error_rows.append([label, *values])
-    write_table(directory / "native_errors.tex",
-                ["Encoding", "Barrier RMSE", "Barrier MAE", "Enthalpy RMSE", "Enthalpy MAE"], error_rows)
     macros = {
         "QPTestRows": f"{scores['n_rows']:,}".replace(",", "{,}"),
         "QPTestGroups": f"{scores['n_groups']:,}".replace(",", "{,}"),
@@ -216,31 +195,7 @@ def write_enzymemap_figure_values(path, prediction, fits):
                                  100 * (1 - float(row["group_accuracy"]))))
 
 
-def write_enzymemap_results(directory, scores, prediction, fits, gains, coverage):
-    contrasts = [[label, *(rf"\({percentage_point_effect(gains[target, arm])}\)"
-                           for target in EM_TARGETS)]
-                 for arm, label in ARMS.items() if arm != "d_pooled"]
-    write_table(directory / "enzymemap_contrasts.tex", ["Comparator", *EM_TARGETS.values()], contrasts)
-
-    errors = []
-    for arm, label in ARMS.items():
-        values = []
-        for target in EM_TARGETS:
-            rows = [row for row in fits if row["arm"] == arm and row["target"] == target]
-            for metric in ("group_accuracy", "accuracy"):
-                per_seed = [100 * (1 - float(row[metric])) for row in rows]
-                values.append(rf"\({np.mean(per_seed):.2f}\pm{np.std(per_seed, ddof=1):.2f}\)")
-        errors.append([label, *values])
-    write_table(directory / "enzymemap_errors.tex",
-                ["Encoding", "EC group error", "EC row error", "Bond-edit group error", "Bond-edit row error"], errors)
-
-    columns = ["Partition", "Source rows", "Retained rows", "Source groups", "Retained groups", "Unequal composition"]
-    keys = ("source_rows", "admitted_rows", "source_group_count", "retained_group_count")
-    rows = [[name.capitalize(), *(f"{coverage[name][key]:,}" for key in keys),
-             f"{coverage[name]['refused_composition_counts']['unbalanced']:,}"]
-            for name in ("train", "validation", "test")]
-    write_table(directory / "enzymemap_coverage.tex", columns, rows)
-
+def write_enzymemap_values(directory, scores, prediction, gains, coverage):
     interaction = scores["interaction"]
     counts = {
         "EMTestRows": scores["rows"], "EMTestGroups": scores["groups"],
@@ -563,8 +518,8 @@ def main():
     em_scores, em_prediction, em_fits, em_gains, em_coverage = read_enzymemap(args.synrfp)
     directory = ROOT / "data" / "target_dependence"
     directory.mkdir(parents=True, exist_ok=True)
-    write_results(directory, scores, prediction, native, gains)
-    write_enzymemap_results(directory, em_scores, em_prediction, em_fits, em_gains, em_coverage)
+    write_target_values(directory, scores, prediction, gains)
+    write_enzymemap_values(directory, em_scores, em_prediction, em_gains, em_coverage)
     write_enzymemap_figure_values(directory / "source_data" / "enzymemap_figure.csv", em_prediction, em_fits)
     write_micro_errors(directory / "enzymemap_micro.tex", em_fits)
     grids, levels, controlled_gains = synthetic_gains(synthetic)

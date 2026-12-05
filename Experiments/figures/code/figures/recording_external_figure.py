@@ -15,7 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 import json
 
 import matplotlib
@@ -24,8 +24,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from style import schwaller_style as style  # noqa: E402
-from common import MMAxes, draw_mol, mix  # noqa: E402
+import style  # noqa: E402
+from molecule_plot import MMAxes, draw_mol, mix  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BAL = ROOT / "data/balance_effect"

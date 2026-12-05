@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import json
 from hashlib import sha256
@@ -15,7 +15,7 @@ from matplotlib.ticker import PercentFormatter
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
-from style import schwaller_style as style
+import style
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/locality"

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "code" / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(ROOT / "code" / d) for d in ("", "figures", "analysis")]
 
 import matplotlib
 

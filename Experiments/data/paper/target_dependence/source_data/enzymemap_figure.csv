@@ -1,0 +1,15 @@
+quantity,target,seed,percent
+training_error_cut,bond_edit_multiset,,0.6501966838512838
+training_error_cut,ec_level_2,,2.132802071473503
+test_error_d2048,ec_level_2,17,5.828593464826792
+test_error_d2048,ec_level_2,29,6.811075494820928
+test_error_d2048,ec_level_2,43,6.455141183518531
+test_error_d_pooled,ec_level_2,17,4.32500368370391
+test_error_d_pooled,ec_level_2,29,4.205754081255375
+test_error_d_pooled,ec_level_2,43,4.2367050556052614
+test_error_d2048,bond_edit_multiset,17,16.013713019690922
+test_error_d2048,bond_edit_multiset,29,14.963288522608774
+test_error_d2048,bond_edit_multiset,43,16.395838598346547
+test_error_d_pooled,bond_edit_multiset,17,16.89412674630828
+test_error_d_pooled,bond_edit_multiset,29,16.890312496275328
+test_error_d_pooled,bond_edit_multiset,43,15.404022465993828

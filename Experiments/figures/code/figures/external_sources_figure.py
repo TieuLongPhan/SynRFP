@@ -4,38 +4,33 @@ a, b  D+U minus D on each of the 25 outer scaffold folds, for regression (percen
       classification (MCC in points). Where a source has a middle field, the placement of the primary
       analysis (reactant side) and the sensitivity placement (both sides) are shown side by side.
 
-Reads data/external_sources/. Writes figures/si/external_sources.pdf, data/external_sources/table.tex and
-data/external_sources/summary.csv, and checks the released policy cells against the fit cells.
+Reads data/external_sources/. Writes figures/si/external_sources.pdf, data/external_sources/summary.csv, and checks the released policy cells against the fit cells.
 """
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-from style import schwaller_style as style  # noqa: E402
+import style  # noqa: E402
 
 D = ROOT / "data/external_sources"
 cells = {k: pd.read_csv(D / f"{k}_fit_cells.csv").query("repeat < 5") for k in ("primary", "sensitivity")}
 policy = pd.read_csv(D / "primary_outer_policy_cells.csv")
-SOURCES = (  # id, label, task, citation key
-    ("chemlex_amide_conversion", "ChemLex\namide coupling", "regression", "zhong2025chemlex"),
-    ("general_scope_aryl_yield", "Imidazole\narylation", "regression", "wang2024bandit"),
-    ("hte_os_suzuki_lc_area", "HTE OS\nSuzuki", "regression", "tarricone2026surf"),
-    ("mannich_enantiomeric_excess", "Mannich\nee", "regression", "mannich2026dataset"),
-    ("slap_lcms_ratio", "SLAP\nLCMS ratio", "regression", "gotz2023slap"),
-    ("marts_db_mechanism", "MARTS\nterpene steps", "classification", "engst2025marts"),
-    ("metxbiodb_human_phase_ii", "MetXBioDB\nphase II", "classification", "djoumbou2026metxbiodb"),
-    ("nicolit_mechanism", "NiCOlit\nmechanism", "classification", "schleinitz2022nicolit"),
+SOURCES = (  # id, label, task
+    ("chemlex_amide_conversion", "ChemLex\namide coupling", "regression"),
+    ("general_scope_aryl_yield", "Imidazole\narylation", "regression"),
+    ("hte_os_suzuki_lc_area", "HTE OS\nSuzuki", "regression"),
+    ("mannich_enantiomeric_excess", "Mannich\nee", "regression"),
+    ("slap_lcms_ratio", "SLAP\nLCMS ratio", "regression"),
+    ("marts_db_mechanism", "MARTS\nterpene steps", "classification"),
+    ("metxbiodb_human_phase_ii", "MetXBioDB\nphase II", "classification"),
+    ("nicolit_mechanism", "NiCOlit\nmechanism", "classification"),
 )
-TARGET = {"chemlex_amide_conversion": "conversion", "general_scope_aryl_yield": "yield",
-          "hte_os_suzuki_lc_area": "product LC area", "mannich_enantiomeric_excess": "enantiomeric excess",
-          "slap_lcms_ratio": "product ratio", "marts_db_mechanism": "reaction type",
-          "metxbiodb_human_phase_ii": "reaction type", "nicolit_mechanism": "mechanism"}
 
 
 def difference(kind, source, task):
@@ -49,8 +44,8 @@ def difference(kind, source, task):
     return (100 * (w.delta - w.delta_union) / w.delta).to_numpy()
 
 
-rows, shortfall, table = [], [], []
-for source, label, task, key in SOURCES:
+rows, shortfall = [], []
+for source, _, task in SOURCES:
     diff = difference("primary", source, task)
     p = policy[policy.source_id == source].sort_values(["repeat", "fold"])
     scale = 100 if task == "classification" else 1
@@ -62,19 +57,10 @@ for source, label, task, key in SOURCES:
     column, stat = ("mcc", "mean") if task == "classification" else ("r2", "median")
     score = g.groupby("mode")[column].agg(stat)
     n = int(g[g.repeat == 0].drop_duplicates("fold").n_test.sum())       # the five folds cover every row once
-    metric = "MCC" if task == "classification" else r"\(R^2\)"
-    fmt = lambda v: f"\\({v:.3f}\\)"
-    count = f"{n:,}".replace(",", "{,}")
-    table.append(f"{label.replace(chr(10), ' ')}~\\cite{{{key}}} & {TARGET[source]} & {count} & {100 * share:.1f} & "
-                 f"{metric} & {fmt(score.delta)} & {fmt(score.delta_union)}" + r" \\")
     rows.append({"source": source, "task": task, "rows": n, "share_percent": 100 * share, "du_minus_d": diff.mean(),
                  "metric": column, "d_score": score.delta, "du_score": score.delta_union, **means})
 summary = pd.DataFrame(rows)
 summary.to_csv(D / "summary.csv", index=False)
-head = [r"\begin{tabular}{@{}llrrlrr@{}}", r"\toprule",
-        r"Source & Target & Reactions & Share (\%) & Score & \(D\) & \(D+U\) \\", r"\midrule"]
-(D / "table.tex").write_text("\n".join([*head, *table,
-                                        r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 s = pd.DataFrame(shortfall)
 rng = np.random.default_rng(0)
@@ -95,7 +81,7 @@ for ax, task, ylabel, title, letter in (
         (fig.add_subplot(grid[0, 0]), "regression", "RMSE reduction with D+U (%)", "Regression sources", "a"),
         (fig.add_subplot(grid[0, 1]), "classification", "MCC gain with D+U (points)", "Classification sources", "b")):
     chosen = [x for x in SOURCES if x[2] == task]
-    for k, (source, label, _, _) in enumerate(chosen):
+    for k, (source, _, _) in enumerate(chosen):
         first, second = difference("primary", source, task), difference("sensitivity", source, task)
         if second is None:
             style.violin_box(ax, [k], [first], [PRIMARY], width=.38, box_width=.13, dot_size=5)

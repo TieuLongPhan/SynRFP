@@ -7,7 +7,7 @@ endpoint; each row one fingerprint, drawn as a box over the evaluation units wit
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import matplotlib
 matplotlib.use("Agg")
@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-from style import schwaller_style as style  # noqa: E402
+import style  # noqa: E402
 from refresh_figures import COLORS, bar_color, panel_heading  # noqa: E402
 from cd_diagram import PANEL, cd_panel  # noqa: E402
 from nonparametric import merge_ecreact  # noqa: E402

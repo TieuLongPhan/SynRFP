@@ -5,7 +5,7 @@ fingerprints that are not significantly different. Writes data/method_comparison
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 from itertools import combinations
 
 import numpy as np
@@ -13,7 +13,7 @@ import pandas as pd
 from matplotlib.font_manager import FontProperties
 from scipy import stats
 
-from style import schwaller_style as style
+import style
 from refresh_figures import bar_color
 
 OUT = Path(__file__).resolve().parents[2] / "data/method_comparison"

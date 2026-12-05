@@ -7,7 +7,7 @@ of the reactions with atom maps removed, on at most 5,000 reactions per dataset 
 Inputs are the pooled benchmark datasets in SynProp (Data/cv5x5_all_v1, Data/regression for GDB7 and
 B97XD3). The RMSE ratio is barrier configuration / D-MPNN on grouped folds
 (data/benchmark_refresh/source_data). Writes data/barrier_diversity/diversity.csv, drawn by
-code/tables/barrier_dmpnn_table.py.
+the manuscript barrier comparison.
 Run:  PYTHONPATH=~/Documents/TACsy/SynEco/SynRFP ~/.conda/envs/synrfp/bin/python code/analysis/barrier_diversity.py
 """
 from pathlib import Path

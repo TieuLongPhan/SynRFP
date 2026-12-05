@@ -1,0 +1,8 @@
+task,metric_units,source_families,mean_difference,ci_low,ci_high,bootstrap_draws
+classification,mcc,2,0.01479223244053307,,,0
+clustering,ami,2,0.009397645468010363,,,0
+yield,r2,3,0.014889527863278832,,,0
+barrier,percentage points of default RMSE,6,1.225325679964558,-1.8792031596410201,5.464551119762135,10000
+feasibility,auroc,1,0.03492239467849212,,,0
+reagent,micro_f1,1,0.054678542289274046,,,0
+condition,micro_f1,1,0.017573921986525798,,,0

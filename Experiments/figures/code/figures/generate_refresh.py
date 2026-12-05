@@ -1,15 +1,14 @@
-"""Build the paper tables and figures from the published SynRFP result ledgers."""
+"""Build the benchmark figures from the published SynRFP result ledgers."""
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "tables", "analysis", "schematics")]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("", "figures", "analysis")]
 
 import argparse
 from functools import cache
 from hashlib import sha256
 from io import BytesIO
 import json
-import re
 import subprocess
 
 import matplotlib
@@ -18,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from barrier_comparison import load_barrier_comparison, summarize_effects
-from benchmark_overview import build_scorecard, ranked_score_cells, write_scorecard
+from benchmark_scores import build_scorecard
 from refresh_figures import make_figures
 
 
@@ -30,9 +29,7 @@ GROUPED_PATH = "72_completed_references/publication_metadata/20261123/dmpnn/grou
 EXPERIMENTS = "Experiments"
 YIELD_CONTEXT_COMMIT = "d7039111"                              # request 98: D+U at the default design on yield
 YIELD_CONTEXT = "98_continuous_default"
-DEFAULT_CONFIG = "synrfp-wl-r2-b2048-parity-delta"
 CONTEXT_CONFIG = "synrfp-wl-r2-b2048-parity-delta_union"
-CONTINUOUS_TASKS = ("yield", "barrier")                        # default side combination is D+U, otherwise D
 MAIN = "65_default_optimal/publication_metadata/default_optimal_v1"
 FACTORIAL = "56_factorial_refresh/publication_metadata/corrected_full_cohort_v1"
 REFERENCES = "72_completed_references/publication_metadata/20261123"
@@ -45,11 +42,6 @@ LABELS = dict(zip(METHODS, ("SynRFP default", "SynRFP selected", "DRFP", "cRXNFP
                             "RDKit-d", "RDKit-s", "RXNFP-MLM")))
 LABELS.update(syncat="SynCat", rxnfp_ft="RXNFP-FT", yieldbert="YieldBERT",
               yieldbert_da="YieldBERT-DA", gnan="G-NAN", dmpnn="D-MPNN")
-SHORT = ("Default", "Selected", "DRFP", "cRXNFP", "RDKit-d", "RDKit-s", "RXNFP-MLM")
-PRESET_HEADERS = (r"\shortstack[r]{SynRFP\\default}", r"\shortstack[r]{SynRFP\\selected}")
-FINGERPRINT_LABEL = re.compile(
-    r"\b(?:SynRFP|SynCat|SynTemp|cRXNFP|DRFP|RXNFP-(?:MLM|FT)|YieldBERT-DA|YieldBERT|G-NAN|D-MPNN|RDKit(?:-[ds]| difference| structural| diff\.| struct\.))(?!\w)"
-)
 ENDPOINTS = {
     "ecreact_1": "ECReact L1", "ecreact_2": "ECReact L2", "ecreact_3": "ECReact L3",
     "mech_1": "Mech L1", "mech_2": "Mech L2", "schneider_b": "Schneider B",
@@ -63,7 +55,6 @@ YIELD_PANELS = {
     "bh_random": "BH random", "bh_published_ood": "BH OOD", "suzuki_random": "Suzuki",
     "ncs_cluster_ood": "BH cluster OOD", "uspto_patent_publication_duplicate_connected": "USPTO grouped",
 }
-MODES = {"delta": "Delta", "union": "Pooled", "delta_union": "Delta + pooled", "roles": "Delta + shared"}
 
 # These are the identities of an evaluation in each published cell ledger.
 CELL_KEYS = {
@@ -74,15 +65,6 @@ CELL_KEYS = {
     "feasibility": ["dataset", "protocol", "seed"],
     "reagent": ["dataset", "protocol", "split"],
     "condition": ["dataset", "protocol", "split"],
-}
-TASK_LABELS = {
-    "classification": "Reaction classification",
-    "clustering": "Reaction clustering",
-    "yield": "Reaction yield",
-    "barrier": "Activation barriers",
-    "feasibility": "Reaction feasibility",
-    "reagent": "Reagent-set prediction",
-    "condition": "Condition-set prediction",
 }
 MODE_CONTRASTS = (
     ("delta", "union", "U vs D"),
@@ -121,10 +103,6 @@ class Release:
             path = f"{directory}/{name}"
             require(sha256(self.read(path)).hexdigest() == expected, f"Checksum mismatch for {path}")
 
-
-def default_config(task):
-    """One design for all tasks, with the side combination set by the target type."""
-    return CONTEXT_CONFIG if task in CONTINUOUS_TASKS else DEFAULT_CONFIG
 
 
 def copy_selected_as_default(frame):
@@ -428,198 +406,11 @@ def prepare(release, context):
 
     for task, frame in cell_exports.items():
         extras[f"{task}_eval_cells"] = frame
-    return summaries, blind, yields, syn, feasibility, barriers, wins, explained, decisions, extras
+    return summaries, blind, yields, syn, feasibility, barriers, wins, explained, extras
 
 
-SD_CELL = re.compile(r"\\\((.+?)\\pm(.+?)\\\)")
-
-
-MIDRULE = ["\\midrule"]
-
-
-def mean_row(label, table, methods, higher_is_better=True, digits=3):
-    """Mean and SD across the rows of one metric, ranked like the rows above it."""
-    cells = [(table[m].mean(), table[m].std(ddof=1)) for m in methods]
-    return [MIDRULE, [label, *ranked_score_cells(cells, higher_is_better=higher_is_better, digits=digits)]]
-
-
-def latex_table(path, headers, rows):
-    """Booktabs table. Two SynRFP columns followed by other encodings get a grouped header,
-    and standard deviations are set small and grey so the means stand out."""
-    def format_cell(value):
-        text = FINGERPRINT_LABEL.sub(lambda match: rf"\texttt{{{match[0]}}}", str(value))
-        return SD_CELL.sub(lambda m: rf"\({m[1]}\)\,{{\color{{gray}}\scriptsize\(\pm{m[2]}\)}}", text)
-
-    headers = list(headers)
-    group = None
-    for i in range(len(headers) - 1):
-        if headers[i] in (PRESET_HEADERS[0], "Default") and headers[i + 1] in (PRESET_HEADERS[1], "Selected"):
-            headers[i], headers[i + 1] = "Default", "Selected"
-            rest = 0
-            while i + 2 + rest < len(headers) and FINGERPRINT_LABEL.fullmatch(str(headers[i + 2 + rest])):
-                rest += 1
-            names = headers[i + 2:i + 2 + rest]
-            if any(re.match(r"YieldBERT|G-NAN|D-MPNN|RXNFP-FT", n) for n in names):
-                title = "Task-trained models"
-            elif names == ["SynCat"]:
-                title = "Reference"
-            else:
-                title = "Other encodings"
-            group = (i, rest, title)
-            break
-    with path.open("w") as out:
-        out.write(r"\begin{tabular}{@{}l" + "r" * (len(headers) - 1) + "@{}}\n")
-        out.write("\\toprule\n")
-        if group:
-            i, rest, title = group
-            cells = [""] * i + [r"\multicolumn{2}{c}{\texttt{SynRFP}}"]
-            rules = rf"\cmidrule(lr){{{i + 1}-{i + 2}}}"
-            if rest:
-                cells.append(rf"\multicolumn{{{rest}}}{{c}}{{{title}}}")
-                rules += rf"\cmidrule(lr){{{i + 3}-{i + 2 + rest}}}"
-            out.write(" & ".join(cells) + " \\\\\n" + rules + "\n")
-        out.write(" & ".join(map(format_cell, headers)) + " \\\\\n\\midrule\n")
-        for row in rows:
-            if row == MIDRULE:
-                out.write("\\midrule\n")
-                continue
-            out.write(" & ".join(map(format_cell, row)) + " \\\\\n")
-        out.write("\\bottomrule\n\\end{tabular}\n")
-
-
-def with_sd(mean, sd, digits=3):
-    if np.isnan(sd):
-        return f"{mean:.{digits}f}"
-    return rf"\({mean:.{digits}f}\pm{sd:.{digits}f}\)"
-
-
-def metric_table(path, scores, index, labels, methods, metric, average=False, unit="Benchmark"):
-    scores = scores.set_index([index, "method"], verify_integrity=True)
-    columns = [f"{metric}_mean", f"{metric}_sd"]
-    higher = metric not in {"rmse", "mae"}
-    rows = []
-    for name in scores.index.get_level_values(0).unique():
-        values = [scores.loc[(name, method), columns] if (name, method) in scores.index else None
-                  for method in methods]
-        rows.append([labels[name], *ranked_score_cells(values, higher_is_better=higher)])
-    if average:                            # one metric and unit across endpoints: add mean and SD over endpoints
-        table = scores[f"{metric}_mean"].unstack("method")
-        rows += mean_row(f"Mean of {len(table)}", table, methods, higher)
-    latex_table(path, [unit, *SHORT, *(LABELS[m] for m in methods[len(SHORT):])], rows)
-    return rows
-
-
-def barrier_panel(summary, reference, protocol):
-    scores = summary[summary.protocol.str.endswith(protocol)].copy()
-    ref = reference.reset_index()
-    ref = ref[ref.protocol.str.endswith(protocol)].copy()
-    ref["method"] = "dmpnn"
-    return pd.concat([scores, ref], ignore_index=True)
-
-
-def write_barrier_tables(out, grouped, extras):
-    endpoint_order = grouped.dataset.drop_duplicates()
-    methods = METHODS                      # fingerprints only; D-MPNN is compared in neural_barrier.tex
-    repeat_scores = extras["barrier_random_per_repeat"]
-    random_rmse = repeat_scores.groupby(["dataset", "method"]).rmse.agg(
-        rmse_mean="mean", rmse_sd="std"
-    )
-    random_rmse = random_rmse.loc[list(endpoint_order)].reset_index()
-    blocks = []
-    random_mae = repeat_scores.groupby(["dataset", "method"]).mae.agg(mae_mean="mean", mae_sd="std")
-    random_mae = random_mae.loc[list(endpoint_order)].reset_index()
-    for name, frame, metric, heading in (
-        ("barrier_group_kfold", grouped, "rmse", r"RMSE, reactant-grouped folds \(\downarrow\)"),
-        ("barrier_random_kfold", random_rmse, "rmse", r"RMSE, random CV \(\downarrow\)"),
-        ("barrier_group_mae", grouped, "mae", r"MAE, reactant-grouped folds \(\downarrow\)"),
-        ("barrier_random_mae", random_mae, "mae", r"MAE, random CV \(\downarrow\)"),
-    ):
-        rows = metric_table(out / f"{name}.tex", frame, "dataset", ENDPOINTS, methods, metric, unit="Dataset")
-        blocks += ([] if not blocks else [MIDRULE]) + [
-            [rf"\multicolumn{{{len(SHORT) + 1}}}{{@{{}}l}}{{\textit{{{heading}}}}}"], *rows]
-    latex_table(out / "barrier_all.tex", ["Dataset", *SHORT], blocks)
-
-    effects = extras["barrier_random_paired_summary"].set_index(["dataset", "contrast"])
-    contrasts = ("default_vs_drfp",)
-    rows = []
-    for dataset in endpoint_order:
-        row = [ENDPOINTS[dataset]]
-        for contrast in contrasts:
-            result = effects.loc[(dataset, contrast)]
-            mean = result.mean_rmse_reduction_pct
-            low, high = result.min_rmse_reduction_pct, result.max_rmse_reduction_pct
-            row.append(rf"\({mean:+.2f}\;[{low:+.2f},\,{high:+.2f}]\)")
-        rows.append(row)
-    latex_table(out / "barrier_random_paired.tex",
-                ["Dataset", "Default vs DRFP"], rows)
-
-
-def write_neural_comparison(out, yields, grouped, extras):
-    """Compare the two presets with task-trained yield and barrier references."""
-    presets = METHODS[:2]
-    models = ("rxnfp_ft", "yieldbert", "yieldbert_da", "gnan")
-    yield_scores = yields.set_index(["panel", "method"], verify_integrity=True)
-    # significance of the default against each model, from code/analysis/neural_significance.py
-    tests = pd.read_csv(ROOT / "data/neural_comparison/yield_conover.csv").replace({"other": {"rxnfp": "rxnfp_ft"}})
-    tests = tests[tests.synrfp.eq(presets[0])].set_index(["protocol", "other"], verify_integrity=True).verdict
-    marks = {"better": r"\,\textcolor[HTML]{2FA37A}{\(\blacktriangle\)}",
-             "worse": r"\,\textcolor[HTML]{E0525E}{\(\blacktriangledown\)}",
-             "equivalent": r"\,\phantom{\(\blacktriangle\)}"}
-    rows = []
-    for panel, label in YIELD_PANELS.items():
-        scores = yield_scores.loc[panel]
-        values = scores.loc[list((*presets, *models)), ["r2_mean", "r2_sd"]]
-        cells = ranked_score_cells(values.itertuples(index=False, name=None))
-        rows.append([label, *cells[:2], *(cell + marks[tests[panel, m]] for cell, m in zip(cells[2:], models))])
-    latex_table(out / "neural_yield.tex", ["Evaluation", *PRESET_HEADERS,
-                *(LABELS[m] for m in models)], rows)
-
-    random = extras["barrier_random_per_repeat"].groupby(["dataset", "method"]).rmse.agg(
-        rmse_mean="mean", rmse_sd="std"
-    )
-    grouped = grouped.set_index(["dataset", "method"], verify_integrity=True)
-    rows = []
-    for protocol, scores in (("Random CV", random), ("Grouped CV", grouped)):
-        if rows:
-            rows.append(MIDRULE)
-        for dataset in scores.index.get_level_values("dataset").unique():
-            sub = scores.loc[dataset]
-            if "dmpnn" not in sub.index:
-                continue
-            values = sub.loc[list((*presets, "dmpnn")), ["rmse_mean", "rmse_sd"]]
-            rows.append([ENDPOINTS[dataset], protocol,
-                         *ranked_score_cells(values.itertuples(index=False, name=None), higher_is_better=False)])
-    latex_table(out / "neural_barrier.tex", ["Dataset", "Protocol", *PRESET_HEADERS, "D-MPNN"], rows)
-
-
-def write_factorial_summary(path, explained, wins):
-    """Two tables. factorial_summary.tex: variance share per factor, largest in bold.
-    mode_contrasts.tex: panels in which the first-named side combination has the better mean score."""
-    terms = ("mode", "tokenizer", "sketch", "radius", "interactions")
-    with path.open("w") as out:
-        out.write(r"\begin{tabular}{@{}lrrrrr@{}}" + "\n\\toprule\n")
-        out.write(r"Task & Sides & Tokenizer & Sketch & Radius & Interactions \\" + "\n\\midrule\n")
-        for task in TASKS:
-            values = [100 * explained.loc[task, term] for term in terms[:4]]
-            top = max(values)
-            cells = [rf"\textbf{{{v:.0f}}}" if v == top else f"{v:.0f}" for v in values]
-            cells.append(f"{100 * explained.loc[task, 'interactions']:.0f}")
-            out.write(" & ".join([task.capitalize(), *cells]) + r" \\" + "\n")
-        out.write("\\bottomrule\n\\end{tabular}\n")
-    beats = [r"U $>$ D", r"D+U $>$ D", r"D+S $>$ D", r"D+S $>$ D+U"]
-    with (path.parent / "mode_contrasts.tex").open("w") as out:
-        out.write(r"\begin{tabular}{@{}lrrrrr@{}}" + "\n\\toprule\n")
-        out.write(" & ".join(["Task", "Panels", *beats]) + r" \\" + "\n\\midrule\n")
-        for task in TASKS:
-            n = {int(wins.loc[(task, a, b), "evaluated"]) for a, b, _ in MODE_CONTRASTS}
-            require(len(n) == 1, f"Unequal panel counts for {task}")
-            counts = [str(int(wins.loc[(task, a, b), "improved"])) for a, b, _ in MODE_CONTRASTS]
-            out.write(" & ".join([task.capitalize(), str(n.pop()), *counts]) + r" \\" + "\n")
-        out.write("\\bottomrule\n\\end{tabular}\n")
-
-
-def write_factorial_tables(out, release, extras):
-    """Write factor-level ranks and ranks of individual constructions."""
+def add_factorial_ranks(release, extras):
+    """Compute the rank summaries used in the benchmark plots."""
     configs = release.json(f"{FACTORIAL}/configurations.json")
     summary = release.csv(f"{FACTORIAL}/configuration_summary.csv")
     summary = summary[summary.protocol != "native"].copy()
@@ -635,9 +426,6 @@ def write_factorial_tables(out, release, extras):
         task_rank[key] = task_rank.config.map(lambda c, key=key: configs[c][key])
     names = {"wl": "WL", "morgan": "Morgan", "path": "Path", "parity": "Parity", "minhash": "MinHash", "cw": "CWS",
              "delta": "D", "union": "U", "delta_union": "D+U", "roles": "D+S"}
-    label = lambda c: " ".join((names[configs[c]["tokenizer"]], f"r{configs[c]['radius']}",
-                                 names[configs[c]["sketch"]], names[configs[c]["mode"]]))
-    heads = [task.capitalize() for task in TASKS]
     # Mean rank of each factor level
     rows = []
     for key, group in (("tokenizer", ("wl", "morgan", "path")), ("radius", (2, 3)), ("sketch", ("parity", "minhash", "cw")),
@@ -645,9 +433,8 @@ def write_factorial_tables(out, release, extras):
         for level in group:
             sub = task_rank[task_rank[key] == level].groupby("task")["rank"].mean()
             text = f"r{level}" if key == "radius" else names[level]
-            rows.append((text, *(f"{sub[task]:.1f}" for task in TASKS)))
-    latex_table(out / "factorial_levels.tex", ["Mean rank of 72 (1 is best)", *heads], rows)
-    extras["factorial_levels"] = pd.DataFrame([[r[0], *map(float, r[1:])] for r in rows], columns=["level", *TASKS])
+            rows.append((text, *(float(f"{sub[task]:.1f}") for task in TASKS)))
+    extras["factorial_levels"] = pd.DataFrame(rows, columns=["level", *TASKS])
     joint_ranks = task_rank.groupby(["task", "tokenizer", "mode"])["rank"]
     require(joint_ranks.size().eq(6).all(), "Expected two radii and three sketches per tokenizer and mode")
     extras["factorial_tokenizer_mode"] = joint_ranks.mean().reset_index(name="mean_rank")
@@ -655,179 +442,6 @@ def write_factorial_tables(out, release, extras):
     extras["factorial_best_config"] = pd.DataFrame(
         [{"task": task, **{k: configs[task_rank[task_rank.task == task].sort_values("rank").iloc[0].config][k]
                            for k in ("tokenizer", "radius", "sketch", "mode")}} for task in TASKS])
-    # Best constructions and the standard preset
-    rows = []
-    places = []
-    for task in TASKS:
-        sub = task_rank[task_rank.task == task].sort_values("rank")
-        top = [f"{label(r.config)} ({r.rank:.1f})" for r in sub.head(3).itertuples()]
-        default = default_config(task)
-        std = sub[sub.config == default].iloc[0]
-        place = int(sub.reset_index(drop=True).index[sub.reset_index(drop=True).config == default][0]) + 1
-        places.append((task, place, std["rank"]))
-        rows.append((task.capitalize(), *top, f"{place} ({std['rank']:.1f})"))
-    # Every construction, ranked by its average over the seven tasks
-    wide = task_rank.pivot(index="config", columns="task", values="rank")[list(TASKS)]
-    wide = wide.assign(average=wide.mean(axis=1)).sort_values("average")
-    with (out / "factorial_all_rows.tex").open("w") as handle:
-        best = {t: wide[t].nsmallest(3).max() for t in [*TASKS, "average"]}
-        for config, row in wide.iterrows():
-            c = configs[config]
-            factors = [names[c["tokenizer"]], str(c["radius"]), names[c["sketch"]], names[c["mode"]]]
-            ranks = [rf"\textbf{{{row[t]:.1f}}}" if row[t] <= best[t] else f"{row[t]:.1f}"
-                     for t in [*TASKS, "average"]]
-            cells = factors + ranks
-            if config in (DEFAULT_CONFIG, CONTEXT_CONFIG):
-                cells = [rf"\textit{{{x}}}" for x in factors] + ranks
-            handle.write(" & ".join(cells) + " \\\\\n")
-    extras["factorial_standard_place"] = pd.DataFrame(places, columns=["task", "place", "mean_rank"])
-    latex_table(out / "factorial_best.tex", ["Task", "Best", "Second", "Third", "Default configuration: place (mean rank)"], rows)
-
-
-def write_tables(out, summaries, blind, yields, syn, feasibility, barrier, decisions, extras):
-    blocks = []
-    for learner, heading in (("mlp", "MLP"), ("knn", "5-nearest neighbors")):
-        classification = summaries["classification"]
-        rows = metric_table(out / f"classification_{learner}.tex", classification[classification.model == learner],
-                            "dataset", ENDPOINTS, METHODS, "mcc", average=True)
-        blocks += ([] if not blocks else [MIDRULE]) + [
-            [rf"\multicolumn{{{len(SHORT) + 1}}}{{@{{}}l}}{{\textit{{{heading}}}}}"], *rows]
-    latex_table(out / "classification_both.tex", ["Benchmark", *SHORT], blocks)
-    classification = summaries["classification"]
-    mlp = classification[classification.model == "mlp"].set_index(["dataset", "method"], verify_integrity=True)
-    stats = ["mcc_mean", "mcc_sd"]
-    rows = []
-    for dataset, reference in syn.iterrows():
-        values = [*(mlp.loc[(dataset, method), stats] for method in METHODS[:2]), reference[stats]]
-        rows.append([ENDPOINTS[dataset], f"{reference.source_rows:,.0f}", *ranked_score_cells(values)])
-    table = pd.DataFrame({"std": mlp.loc[(list(syn.index), METHODS[0]), "mcc_mean"].to_numpy(),
-                          "sel": mlp.loc[(list(syn.index), METHODS[1]), "mcc_mean"].to_numpy(),
-                          "syncat": syn.mcc_mean.to_numpy()})
-    mean = mean_row(f"Mean of {len(table)}", table, ["std", "sel", "syncat"])
-    rows += [mean[0], [mean[1][0], "", *mean[1][1:]]]
-    latex_table(out / "syncat_classification.tex", ["Benchmark", "Source records", *PRESET_HEADERS, "SynCat"], rows)
-    known = summaries["clustering"]
-    for population in ("all_rows", "shared_valid_all_six"):
-        metric_table(out / f"clustering_{population}.tex", known[known.population == population],
-                     "dataset", ENDPOINTS, METHODS, "ami", average=True)
-    blocks = []
-    for name, frame, heading in (("clustering_all_rows", known[known.population == "all_rows"], "With the reference class count"),
-                                 ("clustering_blind", blind, "Without the class count")):
-        rows = metric_table(out / f"{name}.tex", frame, "dataset", ENDPOINTS, METHODS, "ami", average=True)
-        blocks += ([] if not blocks else [MIDRULE]) + [
-            [rf"\multicolumn{{{len(SHORT) + 1}}}{{@{{}}l}}{{\textit{{{heading}}}}}"], *rows]
-    latex_table(out / "clustering_both.tex", ["Benchmark", *SHORT], blocks)
-
-    yield_methods = METHODS                # fingerprints only; neural yield models are in neural_yield.tex
-    table = yields.set_index(["panel", "method"], verify_integrity=True)
-    yield_rows = []
-    for metric, digits in (("r2", 3), ("mae", 2)):
-        panels = []
-        for panel in YIELD_PANELS:
-            values = table.loc[panel].loc[list(yield_methods), [f"{metric}_mean", f"{metric}_sd"]]
-            panels.append(ranked_score_cells(
-                values.itertuples(index=False, name=None), higher_is_better=metric == "r2", digits=digits,
-            ))
-        means = table[f"{metric}_mean"].unstack("method").loc[list(YIELD_PANELS), list(yield_methods)]
-        panels.append(ranked_score_cells([(means[m].mean(), means[m].std(ddof=1)) for m in yield_methods],
-                                         higher_is_better=metric == "r2", digits=digits))
-        block = [[LABELS[method], *values] for method, values in zip(yield_methods, zip(*panels), strict=True)]
-        latex_table(out / f"yield_{metric}.tex", ["Method", *YIELD_PANELS.values(), f"Mean of {len(YIELD_PANELS)}"],
-                    block)
-        heading = {"r2": r"\(R^2\uparrow\)", "mae": r"MAE, percentage points \(\downarrow\)"}[metric]
-        yield_rows += ([] if not yield_rows else [MIDRULE]) + [
-            [rf"\multicolumn{{{len(YIELD_PANELS) + 2}}}{{@{{}}l}}{{\textit{{{heading}}}}}"], *block]
-    latex_table(out / "yield_metrics.tex", ["Method", *YIELD_PANELS.values(), f"Mean of {len(YIELD_PANELS)}"],
-                yield_rows)
-    grouped = barrier_panel(summaries["barrier"], barrier, "group_kfold")
-    write_barrier_tables(out, grouped, extras)
-
-    metric_headings = {
-        "auroc": "AUROC", "mcc": "MCC", "average_precision": "Avg. precision",
-        "micro_f1": "Micro-F1", "exact_set_accuracy": "Exact set", "top5_component_recall": "Top-5 recall",
-    }
-    other_blocks = []
-    for task in ("feasibility", "reagent", "condition"):
-        metrics = ("auroc", "mcc", "average_precision") if task == "feasibility" else (
-            "micro_f1", "exact_set_accuracy", "top5_component_recall"
-        )
-        scores = summaries[task]
-        methods = METHODS
-        if task == "feasibility":          # SynCat is compared in neural_feasibility.tex
-            ref = pd.DataFrame([{"method": "syncat", "protocol": "external_expert_fixed_test", **feasibility}])
-            both = pd.concat([scores, ref], ignore_index=True).set_index("method")
-            latex_table(out / "neural_feasibility.tex", ["Metric", *PRESET_HEADERS, "SynCat"],
-                        ([metric_headings[m], *ranked_score_cells(
-                            both.loc[[*METHODS[:2], "syncat"], [f"{m}_mean", f"{m}_sd"]].itertuples(index=False, name=None))]
-                         for m in metrics))
-        rows = []
-        for protocol, evaluation in (("external_expert_fixed_test", "Expert test"), ("group_disjoint", "Grouped"),
-                                     ("native", "Native")):
-            group = scores[scores.protocol.eq(protocol)].set_index("method", verify_integrity=True)
-            if group.empty:
-                continue
-            group = group.loc[list(methods)]
-            for i, metric in enumerate(metrics):
-                values = group[[f"{metric}_mean", f"{metric}_sd"]].itertuples(index=False, name=None)
-                rows.append([evaluation if i == 0 else "", metric_headings[metric], *ranked_score_cells(values)])
-        latex_table(out / f"{task}.tex", ["Evaluation", "Metric", *PRESET_HEADERS, *SHORT[2:],
-                    *(LABELS[method] for method in methods[len(METHODS):])], rows)
-        heading = {"feasibility": r"Feasibility \(\uparrow\)", "reagent": r"Reagent prediction \(\uparrow\)",
-                   "condition": r"Condition prediction \(\uparrow\)"}[task]
-        other_blocks += ([] if not other_blocks else [MIDRULE]) + [
-            [rf"\multicolumn{{{len(SHORT) + 2}}}{{@{{}}l}}{{\textit{{{heading}}}}}"], *rows]
-    latex_table(out / "other_tasks.tex", ["Evaluation", "Metric", *PRESET_HEADERS, *SHORT[2:]], other_blocks)
-
-    write_preset_overview(out / "presets.tex", summaries, decisions, extras["factorial_construction_rank"])
-    write_scorecard(out / "benchmark_overview.tex", extras["benchmark_overview"], METHODS)
-    write_neural_comparison(out, yields, grouped, extras)
-    utility = extras["utility"]
-    selected = utility[utility.selector == decisions["default_config"]]
-    values = selected.set_index(["dataset", "budget", "evaluator"])
-    latex_table(out / "utility.tex", ["Benchmark", "Budget", "DRFP learner", "RXNFP-MLM learner"],
-                ([ENDPOINTS[d], n, *(with_sd(*values.loc[(d, n, m), [
-                    "paired_mcc_delta_vs_uniform_mean", "paired_mcc_delta_vs_uniform_std"
-                ]]) for m in ("drfp", "rxnfp_mlm"))]
-                 for d, n in values.index.droplevel("evaluator").unique()))
-
-
-def write_preset_overview(path, summaries, decisions, ranks):
-    """Selected preset per task as four factor columns and the mean rank of the selected and
-    standard presets among the 72 constructions."""
-    names = {"tokenizer": {"wl": "WL", "path": "Path", "morgan": "Morgan"},
-             "radius": {2: "2", 3: "3"},
-             "sketch": {"parity": "Parity", "cw": "CWS", "minhash": "MinHash"},
-             "mode": {"delta": "D", "union": "U", "delta_union": "D+U", "roles": "D+S"}}
-    default = {"tokenizer": "wl", "radius": 2, "sketch": "parity", "mode": "delta"}
-    keys = ("tokenizer", "radius", "sketch", "mode")
-
-    def cell(key, value):
-        return names[key][value]
-
-    def rank_of(task, config):
-        sub = ranks[ranks.task.eq(task)]
-        hit = sub[np.logical_and.reduce([sub[k].eq(config[k]) for k in keys])]
-        require(len(hit) == 1, f"Missing factorial rank for {task}")
-        return hit["rank"].iloc[0]
-
-    lines = [r"\begin{tabular}{@{}lllllrr@{}}",
-        r"\toprule",
-        r" & \multicolumn{4}{c}{Selected design} & \multicolumn{2}{c}{Mean rank of 72} \\",
-        r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}",
-        r"Task & Tokenizer & Radius & Sketch & Sides & Selected & Default \\",
-        r"\midrule",
-        r"\textit{Default design} & \textit{WL} & \textit{2} & \textit{Parity} & \textit{D}, or \textit{D+U} for yield and barriers & & \\",
-        r"\midrule",
-    ]
-    for task in TASKS:
-        config = decisions["optimal"][task]["configuration"]
-        cells = summaries[task].groupby("method").n_cells.sum()
-        require(cells[METHODS[0]] == cells[METHODS[1]], f"Unequal SynRFP scope in {task}")
-        row = [TASK_LABELS[task], *(cell(k, config[k]) for k in keys),
-               f"{rank_of(task, config):.1f}",
-               f"{rank_of(task, {**default, 'mode': 'delta_union' if task in CONTINUOUS_TASKS else 'delta'}):.1f}"]
-        lines.append(" & ".join(row) + r" \\")
-    path.write_text("\n".join([*lines, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
 def write_values(out, summaries, blind, yields, syn, feasibility, barriers, wins, explained, extras):
@@ -893,7 +507,7 @@ def main():
     release = Release(args.synrfp)
     context = YieldContext(args.synrfp)
     prepared = prepare(release, context)
-    summaries, blind, yields, syn, feasibility, barriers, wins, explained, decisions, extras = prepared
+    summaries, blind, yields, syn, feasibility, barriers, wins, explained, extras = prepared
     barrier_release = Release(args.synrfp, BARRIER_COMMIT)
     grouped_release = Release(args.synrfp, GROUPED_COMMIT)
     release_check = grouped_release.json(f"{GROUPED_PATH}/AUDIT.json")
@@ -924,10 +538,8 @@ def main():
     figures = ROOT / "figures/si/benchmark"
     out.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
-    write_factorial_tables(out, release, extras)
-    write_tables(out, summaries, blind, yields, syn, feasibility, barriers, decisions, extras)
+    add_factorial_ranks(release, extras)
     write_values(out, summaries, blind, yields, syn, feasibility, barriers, wins, explained, extras)
-    write_factorial_summary(out / "factorial_summary.tex", explained, wins)
     source = out / "source_data"
     source.mkdir(exist_ok=True)
     for task, frame in summaries.items():
@@ -944,11 +556,11 @@ def main():
     )
     make_figures(figures, summaries, blind, yields, feasibility, random_barriers,
                  wins, explained, extras, METHODS, LABELS, ENDPOINTS, YIELD_PANELS)
-    outputs = [*out.glob("*.tex"), *source.glob("*.csv"), *figures.glob("*.pdf"), ROOT / "figures/main/construction.pdf"]
+    outputs = [out / "values.tex", *source.glob("*.csv"), *figures.glob("*.pdf"), ROOT / "figures/main/construction.pdf"]
     metadata = {
         "synrfp_commit": COMMIT,
         "barrier_statistical_inputs_commit": BARRIER_COMMIT,
-        "scope": "Scalar table and figure regeneration from Git-pinned published results",
+        "scope": "Benchmark figure regeneration from Git-pinned published results",
         "inputs_sha256": release.hashes,
         "yield_context_commit": YIELD_CONTEXT_COMMIT,
         "yield_context_inputs_sha256": context.hashes,
@@ -958,8 +570,14 @@ def main():
         "analysis_versions": {"pandas": pd.__version__, "numpy": np.__version__, "matplotlib": matplotlib.__version__},
         "analysis_sha256": {
             name: sha256((ROOT / name).read_bytes()).hexdigest()
-            for name in ("code/figures/generate_refresh.py", "code/analysis/barrier_comparison.py", "code/tables/benchmark_overview.py", "code/figures/refresh_figures.py", "code/style/schwaller_style.py",
-                         "data/visual_style/schwaller_drfp.json")
+            for name in (
+                "code/figures/generate_refresh.py",
+                "code/analysis/barrier_comparison.py",
+                "code/analysis/benchmark_scores.py",
+                "code/figures/refresh_figures.py",
+                "code/molecule_plot.py",
+                "code/style.py",
+            )
         },
     }
     (out / "metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")

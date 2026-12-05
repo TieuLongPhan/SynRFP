@@ -16,7 +16,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "code"))
-from style import schwaller_style as style
+import style
 
 SOURCES = (
     ("chemlex_amide_conversion", "ChemLex"),
