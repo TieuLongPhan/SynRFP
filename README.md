@@ -17,8 +17,7 @@ $$\mathbf{f}_{\Theta,\omega,\Xi}(G \to H) = \mathcal{S}_{\Xi}\Bigl(\operatorname
 
 ## Paper
 
-The manuscript *How chemical context shapes the performance of reaction fingerprints*
-and its figure scripts are maintained in the [SynRFP manuscript repository](https://github.com/tieulongphan8995/synrfp_paper). The [experiment index](Experiments/README.md) provides the published benchmark scores and protocols.
+The [experiment index](Experiments/README.md) provides the published benchmark scores and protocols. The [figure directory](Experiments/figures/README.md) contains the Python sources and PDFs for *How chemical context shapes the performance of reaction fingerprints*. The LaTeX manuscript and its TikZ sources are maintained in the [SynRFP manuscript repository](https://github.com/tieulongphan8995/synrfp_paper).
 
 ## Source guide
 
