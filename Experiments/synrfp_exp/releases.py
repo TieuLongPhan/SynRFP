@@ -3,24 +3,69 @@
 import argparse
 import json
 import subprocess
+import tarfile
 from hashlib import file_digest
+from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = "37cc5e64e6345696592d807a9c3cde5d13426a6e"
 REFERENCES_REVISION = "6cc8e7fb22ee858b28610ad02a2c1b503a1f25de"
-EXPERIMENTS = ROOT / "Experiments"
+RELEASES = ROOT / "Experiments/releases"
 FACTORIAL = (
-    EXPERIMENTS / "56_factorial_refresh/publication_metadata/corrected_full_cohort_v1"
+    RELEASES / "56_factorial_refresh/publication_metadata/corrected_full_cohort_v1"
 )
 RECEIPTS = {
     "factorial": FACTORIAL / "COMPLETE.json",
     "knn": FACTORIAL / "knn_aux/COMPLETE.json",
-    "main": EXPERIMENTS
+    "main": RELEASES
     / "65_default_optimal/publication_metadata/default_optimal_v1/COMPLETE.json",
-    "references": EXPERIMENTS
+    "references": RELEASES
     / "72_completed_references/publication_metadata/20261123/MANIFEST.json",
 }
+# Git pins refer to the layout at publication time. Verify current checkout
+# bytes against those trees independently of the directory names.
+PUBLISHED = {
+    "factorial": (
+        REVISION,
+        "Experiments/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1",
+    ),
+    "knn": (
+        REVISION,
+        "Experiments/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/knn_aux",
+    ),
+    "main": (
+        REVISION,
+        "Experiments/65_default_optimal/publication_metadata/default_optimal_v1",
+    ),
+    "references": (
+        REFERENCES_REVISION,
+        "Experiments/72_completed_references/publication_metadata/20261123",
+    ),
+}
+
+
+def verify_tree(revision: str, original: str, current: Path) -> None:
+    """Compare a relocated release directory to its immutable Git snapshot."""
+    archive = subprocess.check_output(["git", "archive", revision, original], cwd=ROOT)
+    with TemporaryDirectory() as temp:
+        with tarfile.open(fileobj=BytesIO(archive)) as source:
+            source.extractall(temp, filter="data")
+        subprocess.run(
+            [
+                "git",
+                "diff",
+                "--no-index",
+                "--no-ext-diff",
+                "--name-status",
+                "--",
+                str(Path(temp) / original),
+                str(current),
+            ],
+            cwd=ROOT,
+            check=True,
+        )
 
 
 def verify_receipt(receipt: Path, base: Path | None = None) -> int:
@@ -58,23 +103,10 @@ def main() -> None:
         print(f"{name}\t{path}")
     if args.verify:
         try:
-            for name, path in zip(names, paths):
-                revision = REFERENCES_REVISION if name == "references" else REVISION
-                subprocess.run(
-                    [
-                        "git",
-                        "diff",
-                        "--exit-code",
-                        "--no-ext-diff",
-                        "--name-status",
-                        revision,
-                        "--",
-                        path,
-                    ],
-                    cwd=ROOT,
-                    check=True,
-                )
+            for name in names:
+                revision, original = PUBLISHED[name]
                 receipt = RECEIPTS[name]
+                verify_tree(revision, original, receipt.parent)
                 verified = verify_receipt(receipt)
                 if name == "references":
                     base = receipt.parent
@@ -91,7 +123,7 @@ def main() -> None:
             parser.exit(
                 error.returncode, f"Could not verify {name} against {revision}.\n"
             )
-        except (OSError, KeyError, ValueError) as error:
+        except (OSError, KeyError, ValueError, tarfile.TarError) as error:
             parser.exit(1, f"Verification failed: {error}\n")
 
 

@@ -6,25 +6,25 @@ contains **8,238 cells** across the same seven application tasks.
 
 | Task | Factorial cells | Main benchmark cells | Main comparison summary |
 | --- | ---: | ---: | --- |
-| Classification | 5,040 | 4,200 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/classification_summary.csv) |
-| Clustering | 4,320 | 1,440 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/clustering_summary.csv) |
-| Yield prediction | 4,608 | 384 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/yield_summary.csv) |
-| Barrier prediction | 3,240 | 1,944 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/barrier_summary.csv) |
-| Feasibility | 360 | 30 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/feasibility_summary.csv) |
-| Reagent prediction | 720 | 60 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/reagent_summary.csv) |
-| Condition prediction | 2,160 | 180 | [Results](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/condition_summary.csv) |
+| Classification | 5,040 | 4,200 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/classification_summary.csv) |
+| Clustering | 4,320 | 1,440 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/clustering_summary.csv) |
+| Yield prediction | 4,608 | 384 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/yield_summary.csv) |
+| Barrier prediction | 3,240 | 1,944 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/barrier_summary.csv) |
+| Feasibility | 360 | 30 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/feasibility_summary.csv) |
+| Reagent prediction | 720 | 60 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/reagent_summary.csv) |
+| Condition prediction | 2,160 | 180 | [Results](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/condition_summary.csv) |
 | **Total** | **20,448** | **8,238** | |
 
 ## Factorial tables and analyses
 
-- [Classification: cells, configuration summaries and interaction effects](../Experiments/22_all_endpoint_factorial/publication_metadata/all_endpoint_factorial_full_v1/classification/).
-- [Clustering: cells, interaction effects and initialization stability](../Experiments/22_all_endpoint_factorial/publication_metadata/all_endpoint_factorial_full_v1/clustering/).
-- [Yield: cells, configuration summaries and interaction effects](../Experiments/22_all_endpoint_factorial/publication_metadata/all_endpoint_factorial_full_v1/yield/).
-- [Barrier, feasibility, reagent and condition: combined four-task tables](../Experiments/30_cross_task_factorial/publication_metadata/cross_task_factorial_v1/). Filter the `task` column for an individual task. These four tasks contribute 6,480 cells.
-- [Seven-task candidate analysis, endpoint summaries and family-balanced rankings](../Experiments/30_cross_task_factorial/publication_metadata/cross_task_factorial_v1/common_representative_analysis/report.md).
-- [Matched combination-mode effects and bounded token analysis](../Experiments/31_ncs_evidence/publication_metadata/ncs_evidence_v1/report.md).
-- [All 72 configurations and the exploratory three-candidate shortlist](../Experiments/32_shared_preset_review/publication_metadata/shared_preset_review_v1/report.md).
-- [Frozen shared preset and decision provenance](../Experiments/33_shared_preset_decision/publication_metadata/shared_preset_decision_v1/report.md).
+- [Classification: cells, configuration summaries and interaction effects](../Experiments/support/workstation/22_all_endpoint_factorial/publication_metadata/all_endpoint_factorial_full_v1/classification/).
+- [Clustering: cells, interaction effects and initialization stability](../Experiments/support/workstation/22_all_endpoint_factorial/publication_metadata/all_endpoint_factorial_full_v1/clustering/).
+- [Yield: cells, configuration summaries and interaction effects](../Experiments/support/workstation/22_all_endpoint_factorial/publication_metadata/all_endpoint_factorial_full_v1/yield/).
+- [Barrier, feasibility, reagent and condition: combined four-task tables](../Experiments/support/workstation/30_cross_task_factorial/publication_metadata/cross_task_factorial_v1/). Filter the `task` column for an individual task. These four tasks contribute 6,480 cells.
+- [Seven-task candidate analysis, endpoint summaries and family-balanced rankings](../Experiments/support/workstation/30_cross_task_factorial/publication_metadata/cross_task_factorial_v1/common_representative_analysis/report.md).
+- [Matched combination-mode effects and bounded token analysis](../Experiments/support/workstation/31_ncs_evidence/publication_metadata/ncs_evidence_v1/report.md).
+- [All 72 configurations and the exploratory three-candidate shortlist](../Experiments/support/workstation/32_shared_preset_review/publication_metadata/shared_preset_review_v1/report.md).
+- [Frozen shared preset and decision provenance](../Experiments/support/workstation/33_shared_preset_decision/publication_metadata/shared_preset_decision_v1/report.md).
 
 Classification, clustering and yield include interaction orders 1–4. The four
 study30 tasks include the complete 72-configuration grid and paired effects
@@ -37,19 +37,19 @@ three sketches (parity, b-bit MinHash and controlled CW), and four combination
 modes (delta, union, delta_union and original roles), at 2,048 total bits and
 fingerprint seed 1. The original roles representation allocates 1,024 bits to
 signed change and 1,024 to shared token context. The retired joint-role variant
-is excluded. [Construction and evaluation protocol](../Experiments/30_cross_task_factorial/PROTOCOL.md).
+is excluded. [Construction and evaluation protocol](../Experiments/support/workstation/30_cross_task_factorial/PROTOCOL.md).
 
 ## Main fingerprint comparison
 
-[Main report](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/report.md)
-and [all per-cell and summary tables](../Experiments/34_final_comparison/publication_metadata/final_comparison_v1/).
+[Main report](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/report.md)
+and [all per-cell and summary tables](../Experiments/support/workstation/34_final_comparison/publication_metadata/final_comparison_v1/).
 Each task compares six fingerprints: SynRFP, DRFP, RDKit structural, RDKit
 difference, RXNFP-MLM and cRXNFP. Seven denotes the number of tasks.
 
 The shared SynRFP preset is WL / radius 2 / parity / signed delta / 2,048 bits /
 fingerprint seed 1. Its completed benchmark uses the native task populations,
 partitions and learner settings documented in the
-[main protocol](../Experiments/34_final_comparison/PROTOCOL.md).
+[main protocol](../Experiments/support/workstation/34_final_comparison/PROTOCOL.md).
 
 ## Interpretation and artifact scope
 

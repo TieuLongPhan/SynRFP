@@ -1,5 +1,12 @@
 # Workspace cleanup
 
+## Task-based directory layout
+
+Study folders moved under `studies/`, the scalar publication packages moved under
+`releases/` and input and workstation support moved under `support/`. Their
+contents preserve the numbered study identities and release receipts. Use the
+original paths at commit `55eeb178` for historical workstation commands.
+
 ## Production study cleanup
 
 The task index in [README.md](README.md) follows the manuscript's seven

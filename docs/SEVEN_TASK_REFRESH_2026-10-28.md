@@ -7,9 +7,9 @@ required fits are complete; its main tables contain 9,691 cells. The full-row
 class-count-blind clustering comparison contains another 840 endpoint scores
 and is reported separately from known-K clustering.
 
-- [Main scalar tables, decisions and completion metadata](../Experiments/65_default_optimal/publication_metadata/default_optimal_v1/README.md).
-- [Corrected full-cohort factorial: 20,448 cells, 72 configurations](../Experiments/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md).
-- [Separate corrected kNN factorial summaries: 5,040 cells, all 360 TPL replacements complete](../Experiments/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/knn_aux/).
+- [Main scalar tables, decisions and completion metadata](../Experiments/releases/65_default_optimal/publication_metadata/default_optimal_v1/README.md).
+- [Corrected full-cohort factorial: 20,448 cells, 72 configurations](../Experiments/releases/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md).
+- [Separate corrected kNN factorial summaries: 5,040 cells, all 360 TPL replacements complete](../Experiments/releases/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/knn_aux/).
 
 Earlier publications retain their historical populations and counts. This
 release supersedes only the corresponding refreshed scopes; it does not claim

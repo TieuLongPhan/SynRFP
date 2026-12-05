@@ -89,7 +89,7 @@ Compresses sparse token summaries into fixed-length vectors:
 
 ## Published benchmark
 
-The [seven-task comparison](Experiments/65_default_optimal/publication_metadata/default_optimal_v1/README.md) evaluates classification, clustering, yield, activation barriers, feasibility, reagent prediction and condition prediction. The [factorial](Experiments/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md) compares 72 constructions at a fixed 2,048-bit budget. The [specialist reference release](Experiments/72_completed_references/README.md) adds the completed yield, D-MPNN and SynCat comparisons.
+The [seven-task comparison](Experiments/releases/65_default_optimal/publication_metadata/default_optimal_v1/README.md) evaluates classification, clustering, yield, activation barriers, feasibility, reagent prediction and condition prediction. The [factorial](Experiments/releases/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md) compares 72 constructions at a fixed 2,048-bit budget. The [specialist reference release](Experiments/releases/72_completed_references/README.md) adds the completed yield, D-MPNN and SynCat comparisons.
 
 The shared study preset uses WL, radius 2, parity folding, signed delta, 2,048 bits and seed 1. The Python API defaults to 1,024 bits. The factorial also evaluates two-channel fingerprints and uses unit weights for CWS after count combination. Its corrected Morgan rows use the [graph-native count implementation at revision 54cebc43](https://github.com/TieuLongPhan/SynRFP/blob/54cebc43c5814370c1be26220df76bbb1454f1fc/synrfp/tokenizers/morgan.py).
 
