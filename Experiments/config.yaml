@@ -11,7 +11,7 @@ synrxn:
 
 paths:
   synrxn_cache: work/synrxn_cache                     # downloaded SynRXN files
-  mech_raw: data/mech31k.csv.gz                         # public SynCat Mech31k export
+  mech_raw: data/raw/mech31k.csv.gz                     # public SynCat Mech31k export
   work: work                                           # shared caches: tables, splits, features
 # Each experiment writes to its own folder: Experiments/<NN_name>/results/
 

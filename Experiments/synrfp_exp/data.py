@@ -111,7 +111,6 @@ def _load_mech(cfg: Dict[str, Any]) -> pd.DataFrame:
         df["level1"] = df["level2"].map(lut)
     elif "labels_lv1" in raw and raw["labels_lv1"].notna().all():
         # SynCat's public Mech31k export supplies its nine-class grouping.
-        # Do not substitute the repository's deliberately unused draft map.
         df["level1"] = raw["labels_lv1"].astype(str).values
     else:
         df["level1"] = np.nan
@@ -151,10 +150,13 @@ def dataset_table(cfg: Dict[str, Any], dataset: str) -> pd.DataFrame:
     rt = reaction_table(cfg, rxn_key(cfg, dataset))
     label = spec["label"]
     if rt[label].isna().all():
-        raise FileNotFoundError(
-            f"{dataset}: labels '{label}' unavailable; provide "
-            f"{cfg['paths']['mech_level1_map']} (see data/*.DRAFT.csv)"
-        )
+        message = f"{dataset}: labels '{label}' unavailable"
+        if spec.get("source") == "mech" and label == "level1":
+            message += (
+                ". Use the Mech31k export with 'labels_lv1' "
+                "or set paths.mech_level1_map to a complete mapping."
+            )
+        raise FileNotFoundError(message)
     df = pd.DataFrame({"row": np.arange(len(rt)), "r_id": rt["r_id"], "rxn": rt["rxn"]})
     df["label"] = rt[label].astype(str).values
     for h in spec.get("hierarchy", []):

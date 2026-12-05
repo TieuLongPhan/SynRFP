@@ -16,7 +16,7 @@ from synrfp.tokenizers.wl import WLTokenizer
 ROOT = Path(__file__).resolve().parents[2]
 ECO = Path.home() / "Documents/TACsy/SynEco"
 RAW = ECO / "SynCat/Data/raw"
-MECH = ECO / "SynRFP/Experiments/data/mech31k.csv.gz"
+MECH = ROOT.parent / "data/raw/mech31k.csv.gz"
 SOURCES = {
     "mech_1": (MECH, "unmapped_reactions"),
     "mech_2": (MECH, "unmapped_reactions"),

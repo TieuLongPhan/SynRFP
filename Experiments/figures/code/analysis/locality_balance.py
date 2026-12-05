@@ -7,7 +7,7 @@ import pandas as pd
 from rdkit import Chem, RDLogger
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parents[1] / "SynEco/SynRFP/Experiments/data/mech31k.csv.gz"
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "data/raw/mech31k.csv.gz"
 RDLogger.DisableLog("rdApp.*")
 
 
