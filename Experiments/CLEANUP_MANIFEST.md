@@ -1,5 +1,27 @@
 # Workspace cleanup
 
+## Production study cleanup
+
+The task index in [README.md](README.md) follows the manuscript's seven
+benchmark tasks and lists shared sources and follow-up studies. The pre-cleanup
+[production snapshot](https://github.com/TieuLongPhan/SynRFP/tree/fa8de94859372f9c21453131d053c8a418bfb946/Experiments)
+preserves every removed tracked file at its original path.
+
+| Removed from the production tree | Reason |
+| --- | --- |
+| `04_factorial`, `03_classification/results/factorial`, `09_report` and `11_interpretation` | Historical 162-design comparison and its standalone reports. The paper uses the corrected 72-design release and the analysis under `paper/`. |
+| `06_retrieval` | Standalone legacy retrieval benchmark for scores outside the final paper. Study 12 still supplies its validation tools. |
+| Classification pilot and tuning outputs and runners under `03_classification` | Exploratory cost, architecture and SynTemp R2 searches outside the released learner recipe. The benchmark cells and shared classifier and GPU worker remain available. |
+| Early clustering follow-ups under `05_clustering` | Exploratory subsampling, order, width and resolution studies. The retained clustering runner and the Git-pinned fixed-threshold reference cover the original clustering protocol. |
+| `95_rule_validation_random` | Post hoc shuffled-fold pilot. The recording figure uses the frozen scaffold-grouped comparison and its training-fold replay. Study 94 supplies the shared fitter for study 96. |
+| `run_all.sh`, `RUN_LOG.md` and `exp.md` | Historical aggregate training launcher, run log and protocol notes for the retired pipeline. |
+
+Ignored caches, local datasets and workstation run stores were outside this
+cleanup. The study 21 and 31 artifacts remain alongside their historical
+release manifests.
+
+## October 2026 workspace cleanup
+
 The generated experiment outputs were cleaned on 2026-10-01 after the
 benchmark and factorial runs completed.
 

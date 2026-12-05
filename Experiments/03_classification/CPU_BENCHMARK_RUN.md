@@ -58,5 +58,4 @@ OPENBLAS_NUM_THREADS=16 OMP_NUM_THREADS=16 MKL_NUM_THREADS=16 \
   --threads 16 --knn-workers 2 --control Experiments/03_classification/results/cpu_benchmark_queue
 ```
 
-The full XGBoost stage includes TPL, whose CPU cost can be substantial; see
-`XGB_COST.md`. This sequence does not reduce folds, rounds, or dataset sizes.
+The full XGBoost stage includes TPL. The [archived timing pilot](https://github.com/TieuLongPhan/SynRFP/blob/fa8de94859372f9c21453131d053c8a418bfb946/Experiments/03_classification/XGB_COST.md) records its CPU cost with the same folds, rounds, and dataset sizes.

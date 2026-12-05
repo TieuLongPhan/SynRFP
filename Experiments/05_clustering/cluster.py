@@ -13,8 +13,8 @@ Methods
   hdbscan   min_cluster_size sweep on PCA features; all fingerprints
 
 Outputs: 05_clustering/results/<dataset>/<fingerprint>/<method>_<param>.json
-Threshold selection is done in 09_report/report.py (calibrated on one dataset and
-frozen for all others), not here.
+The legacy report calibrated the threshold on one dataset and froze it for
+all others. This runner writes the full threshold sweep.
 """
 import sys
 from pathlib import Path
