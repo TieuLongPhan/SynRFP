@@ -1,0 +1,21 @@
+{
+  "fitted_models": 0,
+  "inference_runs": 1,
+  "matched_rows": 65946,
+  "new_inference_runs": 0,
+  "outputs_sha256": {
+    "condition_scores.csv": "60bb651d3f6b60afdd9cadbf43471aee64b27995d6566d9bc45b61f1d9491cc7",
+    "paired_exact_set.csv": "fd312d03550f9da8f9fda59e30435778deb8ed54452e2fe7aee1d3fa58c2b36c",
+    "parrot_published_note.md": "deff623eed3bccd3333553dc4deb1740b2e79fff117a4f803dcb7b83df7fab97",
+    "provenance.json": "20cf1bf7b0bbaa1816ed02615087e98c34378d254cfff0fa7b421fe0f8707bd9"
+  },
+  "parrot_original_rows": 68075,
+  "published_top1": 0.2691,
+  "replay_passed": true,
+  "replayed_fingerprint_models": 10,
+  "replayed_top1": 0.2692765332354021,
+  "request_commit": "c7226063f94267a3de3f79f577da68122305de1e",
+  "runner_sha256": "9a672fd300a103d5dca8a9669283423af0cdff638751668a4e3f52ed15671baf",
+  "seed42_holm_tests": 2,
+  "status": "complete"
+}
