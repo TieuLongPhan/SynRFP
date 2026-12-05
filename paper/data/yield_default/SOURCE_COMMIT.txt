@@ -1,1 +1,0 @@
-4bd94a0e exp/105-yield-default-completion Experiments/105_yield_default_completion/publication_metadata

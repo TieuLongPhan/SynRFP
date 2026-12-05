@@ -1,6 +1,0 @@
-panel,split,representation,learner,n_train,n_test,runtime_seconds,released_r2,replayed_r2,delta_r2,tolerance,trigger_refit
-bh_random,FullCV_01,synrfp_default,rf_regressor,2490,1188,25.411277818959206,0.7681682631462634,0.7681682631462634,0.0,0.003,False
-bh_published_ood,Test1,synrfp_default,rf_regressor,2751,898,29.150386322056875,0.7719675634668743,0.7719675634668743,0.0,0.003,False
-suzuki_random,random_0,synrfp_default,rf_regressor,3628,1728,28.736657347064465,0.7594539315072827,0.7594539315072827,0.0,0.003,False
-ncs_cluster_ood,i0_f0,synrfp_default,rf_regressor,14940,10896,165.78496756893583,0.11593223164073896,0.11593223164073896,0.0,0.003,False
-uspto_grouped,pubdup_f0,synrfp_default,rf_regressor,103353,28707,2048.4959082530113,0.0926297101645347,0.0926297101645347,0.0,0.003,False

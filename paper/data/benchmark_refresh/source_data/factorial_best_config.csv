@@ -1,8 +1,0 @@
-task,tokenizer,radius,sketch,mode
-classification,wl,2,parity,delta_union
-clustering,path,2,parity,delta
-yield,wl,3,parity,roles
-barrier,wl,2,parity,delta_union
-feasibility,path,2,parity,delta
-reagent,path,2,cw,roles
-condition,path,2,parity,delta

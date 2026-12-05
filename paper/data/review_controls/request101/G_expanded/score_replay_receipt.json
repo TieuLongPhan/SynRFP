@@ -1,9 +1,0 @@
-{
-  "status": "scores_replayed",
-  "backend": "cpu",
-  "model_or_archive_cells": 120,
-  "n_source": 27497,
-  "source_plan_sha256": "b2d6b4d450d6b759fb0188fe67a290b2f64ddc21153dfdb69c264894a532f4cf",
-  "scalar_table_sha256": "e2a6bf5bad2fc5583232068be0ec18cb3f82e780a105deb5e8151c7d9483eb90",
-  "local_weights_hash_manifest_sha256": "04db576d81bdb111298633c72d96bc1722d77bd85e61716bed7ae1b2c37c0f71"
-}

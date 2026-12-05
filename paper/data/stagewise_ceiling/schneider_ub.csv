@@ -1,8 +1,0 @@
-endpoint,stage,ceiling,n_groups,n_reactions,refused,rows_with_multi_count_change,delta_keys_with_multi_count_change
-schneider_ub,D exact counts,0.99996,38862,50000,0,0.93924,0.24486450952228092
-schneider_ub,D sign-only keys,0.99996,38804,50000,0,0.93924,0.24486450952228092
-schneider_ub,"D 2,048 bits",0.99996,38804,50000,0,0.93924,0.24486450952228092
-schneider_ub,"D 1,024 bits",0.99996,38804,50000,0,0.93924,0.24486450952228092
-schneider_ub,D+U exact counts,1.0,43416,50000,0,0.93924,0.24486450952228092
-schneider_ub,D+U sign-only keys,1.0,43387,50000,0,0.93924,0.24486450952228092
-schneider_ub,"D+U 1,024 + 1,024 bits",1.0,43387,50000,0,0.93924,0.24486450952228092

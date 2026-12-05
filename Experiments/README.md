@@ -1,6 +1,6 @@
 # SynRFP experiments
 
-Use the [paper reproduction guide](../paper/README.md) to regenerate figures and tables from released scores.
+For the manuscript figures and tables, use the [separate manuscript repository](https://github.com/tieulongphan8995/synrfp_paper).
 
 - [Studies](studies/) groups scientific evidence by task, with one representation folder for analyses that cross tasks.
 - [Releases](releases/) holds the corrected factorial, seven-task benchmark, specialist references and release inventory.
@@ -16,7 +16,7 @@ Use the [paper reproduction guide](../paper/README.md) to regenerate figures and
 | Activation-barrier prediction | [Barriers](studies/barriers/) | [RMSE and per-fit scores](releases/65_default_optimal/publication_metadata/default_optimal_v1/barrier/) |
 | Reaction feasibility | [Feasibility](studies/feasibility/) | [AUROC and seed scores](releases/65_default_optimal/publication_metadata/default_optimal_v1/feasibility/) |
 | Reagent prediction | [Reagents and conditions](studies/reagents_conditions/) | [Micro-F1](releases/65_default_optimal/publication_metadata/default_optimal_v1/reagent/) |
-| Condition prediction | [Reagents and conditions](studies/reagents_conditions/) and [held-out alcohol ranking](../paper/code/studies/condition_ranking/) | [Micro-F1](releases/65_default_optimal/publication_metadata/default_optimal_v1/condition/) |
+| Condition prediction | [Reagents and conditions](studies/reagents_conditions/) and [held-out alcohol ranking](https://github.com/tieulongphan8995/synrfp_paper) | [Micro-F1](releases/65_default_optimal/publication_metadata/default_optimal_v1/condition/) |
 
 The [benchmark release](releases/65_default_optimal/publication_metadata/default_optimal_v1/README.md) has 9,691 comparison cells. The [corrected factorial](releases/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/README.md) contains 20,448 primary cells and a [separate kNN analysis](releases/56_factorial_refresh/publication_metadata/corrected_full_cohort_v1/knn_aux/). The [specialist reference release](releases/72_completed_references/README.md) covers neural yield, D-MPNN and SynCat comparisons.
 
@@ -34,11 +34,10 @@ The [release inventory](releases/110_release_inventory/publication_metadata/inve
 
 ## Verify the releases
 
-From the repository root, run the scalar checksum check or regenerate the paper in a new directory. Both commands use released data and require the Git history.
+From the SynRFP repository root, check the released scalar data against the pinned Git revisions.
 
 ```bash
 python -m Experiments.synrfp_exp.releases --verify
-python paper/reproduce.py all --output /tmp/synrfp-paper
 ```
 
 The checksum verifier checks the factorial and main releases against `37cc5e64`, and the specialist reference exports and barrier corrections against `6cc8e7fb`. The [cleanup manifest](CLEANUP_MANIFEST.md) identifies exploratory runs removed from the production tree and the Git snapshot that preserves them.

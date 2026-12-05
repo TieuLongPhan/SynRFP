@@ -1,2 +1,0 @@
-dataset,comparator,units,iterations,r2_du,r2_comparator,difference,p_value
-ncs_bh,mirji_morgan,r2,10,0.3701521985822479,0.3291262781440896,0.0410259204381583,0.001953125

@@ -1,6 +1,0 @@
-panel,contrast,n_splits,mean_delta_r2,wins,p_value,p_holm
-bh_published_ood,D+U minus D+S,4,-0.004618489166677453,1,0.375,0.375
-bh_random,D+U minus D+S,10,0.017071545488536788,10,0.001953125,0.0078125
-ncs_cluster_ood,D+U minus D+S,40,-0.04380845899083262,1,9.094947017729282e-12,4.547473508864641e-11
-suzuki_random,D+U minus D+S,10,0.01945825350227177,10,0.001953125,0.0078125
-uspto_grouped,D+U minus D+S,5,-0.012615757331135135,0,0.0625,0.125

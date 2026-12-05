@@ -1,6 +1,0 @@
-seed,fingerprint,released_tn,released_fp,released_fn,released_tp,replayed_tn,replayed_fp,replayed_fn,replayed_tp,released_mcc,replayed_mcc,absolute_mcc_error,released_cutoff,replayed_cutoff,confusion_match,mcc_match,cutoff_match,released_confusion_matches_default,released_cutoff_matches_default
-0,synrfp_optimal,305,105,96,245,304,106,66,275,0.5456560563317706,0.5456560563317706,0.0,0.5360533595085144,0.43068644404411316,False,True,False,True,True
-1,synrfp_optimal,320,90,110,231,297,113,76,265,0.499406157307629,0.499406157307629,0.0,0.5405260920524597,0.5049086809158325,False,True,False,True,True
-2,synrfp_optimal,305,105,101,240,317,93,78,263,0.5428614450894104,0.5428614450894104,0.0,0.5099450945854187,0.5374389290809631,False,True,False,True,True
-3,synrfp_optimal,321,89,95,246,312,98,73,268,0.5447605231453349,0.5447605231453349,0.0,0.535727858543396,0.5331389307975769,False,True,False,True,True
-4,synrfp_optimal,297,113,90,251,311,99,76,265,0.5336473258170917,0.5336473258170917,0.0,0.47431713342666626,0.5072346329689026,False,True,False,True,True

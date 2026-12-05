@@ -17,9 +17,8 @@ $$\mathbf{f}_{\Theta,\omega,\Xi}(G \to H) = \mathcal{S}_{\Xi}\Bigl(\operatorname
 
 ## Paper
 
-This branch accompanies "How chemical context shapes the performance of reaction fingerprints".
-Source data, plotting scripts and a map from each figure and table to its inputs are in
-[`paper/`](paper/README.md).
+The manuscript *How chemical context shapes the performance of reaction fingerprints*
+and its figure scripts are maintained in the [SynRFP manuscript repository](https://github.com/tieulongphan8995/synrfp_paper). The [experiment index](Experiments/README.md) provides the published benchmark scores and protocols.
 
 ## Source guide
 
@@ -28,7 +27,7 @@ Source data, plotting scripts and a map from each figure and table to its inputs
 | Encode a reaction or reuse its token counts | [Python entry points](synrfp/encode/core.py), [batch encoding](synrfp/encode/batch.py) |
 | Follow a fingerprint through the code | [Reaction parser](synrfp/graph/reaction.py) → [tokenizers](synrfp/tokenizers/) → [count combination](synrfp/encode/engine.py) → [sketchers](synrfp/sketchers/) |
 | Inspect tokenizer and sketch construction | [Encoder components](synrfp/encode/components.py) |
-| Reproduce the paper's figures and analyses | [Paper reproduction guide](paper/README.md) |
+| Find benchmark scores and protocols | [Experiment index](Experiments/README.md) |
 | Test a change or build the API documentation | [Maintainer scripts](scripts/README.md), [unit tests](tests/), [Sphinx sources](doc/) |
 
 ## 🔬 Framework Architecture
