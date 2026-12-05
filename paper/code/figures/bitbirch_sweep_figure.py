@@ -53,7 +53,7 @@ PANELS = (("a", "ami_mean", "mean", "Agreement with reference classes", "AMI"),
           ("e", "coverage", "mean", "Reactions in coherent clusters", "Coverage (%)"),
           ("f", "recovery_all", "mean", "Classes with a coherent cluster", "Class recovery (%)"))
 style.apply_style(7)
-H = 96
+H = 86
 fig, axes = plt.subplots(2, 3, figsize=(176 / 25.4, H / 25.4))
 fig.subplots_adjust(left=.062, right=.995, bottom=9 / H, top=1 - 13 / H, wspace=.32, hspace=.55)
 for ax, (letter, column, how, title, ylabel) in zip(axes.flat, PANELS):

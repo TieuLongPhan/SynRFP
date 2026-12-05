@@ -10,8 +10,7 @@ manuscript review. The partitions and encoder below define a new experiment.
 Start from a SynRFP clone. Use a separate worktree for this study.
 
 ```bash
-git fetch origin exp/context-attribution-e1
-git worktree add --detach ../SynRFP-context-e1 origin/exp/context-attribution-e1
+git worktree add --detach ../SynRFP-context-e1 e2712ad3d3c63b6df29831d516e68bfc5fd09db4
 cd ../SynRFP-context-e1
 python -m pip install -e . -r Experiments/73_context_attribution/requirements.txt
 ```

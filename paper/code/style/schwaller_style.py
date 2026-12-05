@@ -19,6 +19,12 @@ _s, _e = NMI['sampled_colors'], NMI['extension_colors']
 PALETTE = [_s['purple'], _s['grey'], _s['coral'], _e['magenta'], _e['ember'], _s['orange'], _e['teal']]
 PRIMARY, SUPERVISED, TERTIARY, MAGENTA, CORAL, SECONDARY, HIGHLIGHT = PALETTE
 PURPLE, GREY, ORANGE, TEAL = PRIMARY, SUPERVISED, SECONDARY, HIGHLIGHT
+# Colour key of the paper. Grey is D, purple U and D+U, orange S (Fig. 1). Design factors and
+# non-channel contrasts use blues, and every baseline keeps one colour in all figures.
+FACTOR_COLORS = ('#08306b', '#2f6fb5', '#7fb3d5', '#c6dbef', '#cfcfcf')
+DARK_BLUE, LIGHT_BLUE = FACTOR_COLORS[0], FACTOR_COLORS[2]
+BASELINE_COLORS = {'drfp': '#3a8f5c', 'crxnfp': '#8c6d46', 'rdkit_diff': '#db5b68', 'rdkit_struct': '#9a9a2e',
+                   'rxnfp_mlm': '#d9739f', 'rxnfp_ft': '#d9739f', 'rxnfp_ft_da': '#8b3a62', 'graph': '#1a1a1a'}
 MODEL_COLORS = {'knn': PRIMARY, 'mlp': TERTIARY, 'xgb': SECONDARY}
 TEXT = '#1a1a1a'
 MUTED = '#777777'
@@ -42,7 +48,7 @@ def style_params(base_size=9):
         'font.family': 'sans-serif',
         'font.sans-serif': REFERENCE['adaptation']['font_preferences'],
         'font.size': base_size, 'mathtext.fontset': 'dejavusans',
-        'axes.titlesize': base_size, 'axes.titleweight': 'normal',
+        'axes.titlesize': base_size, 'axes.titleweight': 'bold',
         'axes.labelsize': base_size, 'axes.titlepad': 7,
         'xtick.labelsize': base_size - 1, 'ytick.labelsize': base_size - 1,
         'legend.fontsize': base_size - 1, 'legend.frameon': False,

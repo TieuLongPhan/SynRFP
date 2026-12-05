@@ -1,5 +1,6 @@
 """Draw the two mapped Mech31k examples in Supplementary Fig. S1."""
 
+import argparse
 from itertools import count
 from pathlib import Path
 
@@ -10,13 +11,12 @@ from common import FIG, Canvas, Ellipse, INK, MUTED, atom_text, draw_mol, mol_co
 from tikz_canvas import TikzCanvas
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT.parent / "Experiments" / "data" / "mech31k.csv.gz"
 EXAMPLES = (
     ("a", r"S$_\mathrm{N}$2 substitution", "BrCc1ccsn1.NCCN>>NCCNCc1ccsn1"),
     ("b", "Boc removal", "Cn1nnnc1CCNC(=O)OC(C)(C)C>>Cn1nnnc1CCN"),
 )
 HALO = {0: "#db5b68", 1: "#f08c1a", 2: "#fbe3a0"}   # Fig. 1e hues, wider contrast
-DELTA, POOLED, LABEL = "#5402a4", "#825300", "#6b7280"
+DELTA, POOLED, LABEL = "#4b5563", "#5402a4", "#6b7280"     # D grey, U purple, as in Fig. 1
 
 
 def reference_center(reactants, products):
@@ -93,7 +93,10 @@ def draw_example(canvas, label, title, mapped, result, y):
 
 
 def main():
-    source = pd.read_csv(DATA)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mech31k", type=Path, default=ROOT.parent / "Experiments/data/mech31k.csv.gz")
+    args = parser.parse_args()
+    source = pd.read_csv(args.mech31k)
     saved = pd.read_csv(ROOT / "data" / "locality" / "per_reaction.csv")
     canvas = TikzCanvas(176, 49)
     for (label, title, target), y in zip(EXAMPLES, (36, 16), strict=True):

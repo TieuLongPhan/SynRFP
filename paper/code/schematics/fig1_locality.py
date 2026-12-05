@@ -1,4 +1,5 @@
 """Fig. 1 panel e: where the surviving tokens sit (writes figures/main/fig1_locality.pdf)."""
+import argparse
 import sys
 from pathlib import Path
 
@@ -12,12 +13,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from style import schwaller_style as style  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT.parent / "Experiments" / "data" / "mech31k.csv.gz"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--mech31k", type=Path, default=ROOT.parent / "Experiments/data/mech31k.csv.gz")
+args = parser.parse_args()
 TARGET = "CC(=O)Cl.Nc1ccccc1C(=O)O>>CC(=O)Nc1ccccc1C(=O)O"
 HALO = {0: "#db5b68", 1: "#faaa35", 2: "#f6d27a"}
 POOL_C, DELTA_C = "#5402a4", "#6b7280"
 
-table = pd.read_csv(DATA)
+table = pd.read_csv(args.mech31k)
 local = pd.read_csv(ROOT / "data" / "locality" / "per_reaction.csv")
 found = table.query("unmapped_reactions == @TARGET")
 row, stats = found.iloc[0], local.iloc[found.index[0]]
@@ -71,10 +74,10 @@ cv.text(23.0, 30.0, "+", size=8, color=MUTED)
 cv.arrow((50.0, 30.0), (58.0, 30.0), color=MUTED, lw=.8)
 place(right, [74.0], 30.0, bond=5.6)
 span = f"{stats.lower:.2f}" if abs(stats.upper - stats.lower) < 5e-3 else f"{stats.lower:.2f}\u2013{stats.upper:.2f}"
-cv.text(16.0, 14.0, "Local in D", size=6.6, color=DELTA_C, ha="left")
-cv.text(44.0, 14.0, span, size=6.6, color=DELTA_C, weight="bold", ha="right")
-cv.text(52.0, 14.0, "Local in U", size=6.6, color=DELTA_C, ha="left")
-cv.text(80.0, 14.0, f"{stats.union_fraction:.2f}", size=6.6, color=POOL_C, weight="bold", ha="right")
+# both fractions as two compact label and value pairs, centred under the reaction
+for x, label, value, color in ((27.0, "Local in D", span, DELTA_C), (61.0, "Local in U", f"{stats.union_fraction:.2f}", POOL_C)):
+    cv.text(x, 13.0, label, size=6.6, color=MUTED, ha="right")
+    cv.text(x + 1.6, 13.0, value, size=7.8, color=color, weight="bold", ha="left")
 for k, (label, color) in enumerate((("reaction center", HALO[0]), ("one bond away", HALO[1]),
                                     ("two bonds away", HALO[2]), ("farther", "#aab2bb"))):
     x = 2.0 + 22.5 * k

@@ -55,7 +55,7 @@ def strip_mean(ax, positions, samples, colors, seed=0, jitter=.22):
         ax.plot([p, p], [m - sd, m + sd], color=c, lw=.9, zorder=4)
 
 
-def grid_figure(frame, panel_col, order, value, ylabel, path, ncols=3, units="", row_mm=44, ranks=(), single=False):
+def grid_figure(frame, panel_col, order, value, ylabel, path, ncols=3, units="", row_mm=40, ranks=(), single=False):
     """`single`: the selected configuration is the default design, so only one SynRFP violin is drawn."""
     methods = [m for m in METHODS if not (single and m[0] == "synrfp_optimal")]
     labels = ["SynRFP", *SHORT[2:]] if single else SHORT
@@ -91,7 +91,7 @@ def grid_figure(frame, panel_col, order, value, ylabel, path, ncols=3, units="",
         cd = fig.add_axes([first.x0 - .02, first.y0 - drop, last.x1 - first.x0 + .02, first.height + drop])
         cd_panel(cd, means_, True, task, g=PANEL)
         panel_heading(axes.flat[start], "abcdefghijklmnop"[len(panels) + k], "")
-        fig.text((first.x0 + last.x1) / 2, first.y1 + 1.2 / height, title, ha="center", va="bottom", fontsize=7)
+        fig.text((first.x0 + last.x1) / 2, first.y1 + 1.2 / height, title, ha="center", va="bottom", fontsize=7, weight="bold")
     fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     print("wrote", path.name)
@@ -116,7 +116,7 @@ PANELS = ((known, "clustering_known", "k-means with the class count", None),
           (birch[0], "bitbirch_fixed", "BitBIRCH at threshold 0.35", list(REPR.values())),
           (birch[1], "bitbirch_count", "BitBIRCH at the count-based threshold", list(REPR.values())))
 style.apply_style(7)
-H = 80
+H = 72
 fig, axes = plt.subplots(2, 2, figsize=(176 / 25.4, H / 25.4))
 fig.subplots_adjust(left=.02, right=.98, bottom=.01, top=1 - 6 / H, wspace=.08, hspace=.22)
 for ax, letter, (table, task, title, methods) in zip(axes.flat, "abcd", PANELS):
@@ -125,7 +125,7 @@ for ax, letter, (table, task, title, methods) in zip(axes.flat, "abcd", PANELS):
     cd_panel(ax, table, True, task, g=PANEL, **({"methods": methods} if methods else {}))
     box = ax.get_position()
     fig.text(box.x0, box.y1 + 1 / H, letter, fontsize=9, fontweight="bold", ha="left", va="bottom")
-    fig.text((box.x0 + box.x1) / 2, box.y1 + 1 / H, f"{title} (average rank, 1 best)", fontsize=7, ha="center", va="bottom")
+    fig.text((box.x0 + box.x1) / 2, box.y1 + 1 / H, f"{title} (average rank, 1 best)", fontsize=7, ha="center", va="bottom", weight="bold")
 fig.savefig(OUT / "clustering_ranks.pdf", metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 print("wrote clustering_ranks.pdf")

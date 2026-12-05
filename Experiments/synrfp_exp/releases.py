@@ -1,13 +1,14 @@
 """Locate and verify the scalar exports used in the SynRFP manuscript."""
 
 import argparse
-from hashlib import file_digest
 import json
-from pathlib import Path
 import subprocess
+from hashlib import file_digest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = "37cc5e64e6345696592d807a9c3cde5d13426a6e"
+REFERENCES_REVISION = "6cc8e7fb22ee858b28610ad02a2c1b503a1f25de"
 EXPERIMENTS = ROOT / "Experiments"
 FACTORIAL = (
     EXPERIMENTS / "56_factorial_refresh/publication_metadata/corrected_full_cohort_v1"
@@ -22,15 +23,17 @@ RECEIPTS = {
 }
 
 
-def verify_receipt(receipt: Path) -> int:
+def verify_receipt(receipt: Path, base: Path | None = None) -> int:
     """Check each exported file digest listed by the study's own receipt."""
     record = json.loads(receipt.read_text(encoding="utf-8"))
     if receipt.name == "MANIFEST.json":
         hashes = {name: item["sha256"] for name, item in record["source_files"].items()}
+    elif receipt.name == "AUDIT.json":
+        hashes = record["outputs_sha256"]
     else:
         hashes = record["exported_outputs_sha256"]
     for name, expected in hashes.items():
-        path = receipt.parent / name
+        path = (base or receipt.parent) / name
         with path.open("rb") as stream:
             actual = file_digest(stream, "sha256").hexdigest()
         if actual != expected:
@@ -54,34 +57,42 @@ def main() -> None:
     for name, path in zip(names, paths):
         print(f"{name}\t{path}")
     if args.verify:
-        # The references tree also contains two aggregate tables derived during
-        # publication, outside MANIFEST.json's list of copied files.
         try:
-            subprocess.run(
-                [
-                    "git",
-                    "diff",
-                    "--exit-code",
-                    "--no-ext-diff",
-                    "--name-status",
-                    REVISION,
-                    "--",
-                    *paths,
-                ],
-                cwd=ROOT,
-                check=True,
-            )
-            verified = sum(verify_receipt(RECEIPTS[name]) for name in names)
+            for name, path in zip(names, paths):
+                revision = REFERENCES_REVISION if name == "references" else REVISION
+                subprocess.run(
+                    [
+                        "git",
+                        "diff",
+                        "--exit-code",
+                        "--no-ext-diff",
+                        "--name-status",
+                        revision,
+                        "--",
+                        path,
+                    ],
+                    cwd=ROOT,
+                    check=True,
+                )
+                receipt = RECEIPTS[name]
+                verified = verify_receipt(receipt)
+                if name == "references":
+                    base = receipt.parent
+                    verified += verify_receipt(
+                        base / "barrier_statistical_inputs/AUDIT.json", base
+                    )
+                    verified += verify_receipt(
+                        base / "dmpnn/grouped_cyclo_gdb7/AUDIT.json"
+                    )
+                print(
+                    f"{name} matches {revision[:8]}. Verified {verified} SHA-256 digests."
+                )
         except subprocess.CalledProcessError as error:
             parser.exit(
-                error.returncode,
-                f"Could not verify the selected tracked exports against {REVISION}.\n",
+                error.returncode, f"Could not verify {name} against {revision}.\n"
             )
         except (OSError, KeyError, ValueError) as error:
             parser.exit(1, f"Verification failed: {error}\n")
-        print(
-            f"Tracked exports match {REVISION[:8]}. Verified {verified} published SHA-256 digests."
-        )
 
 
 if __name__ == "__main__":

@@ -7,3 +7,4 @@ PyYAML==6.0.3
 patsy==1.0.2
 pytz==2025.2
 tzdata==2025.3
+rdkit==2026.3.1

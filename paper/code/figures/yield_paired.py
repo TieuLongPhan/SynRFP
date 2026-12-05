@@ -44,10 +44,10 @@ for key, label in PANELS:
 tab = pd.DataFrame(rows)
 
 style.apply_style(7)
-H = 100
+H = 90
 fig = plt.figure(figsize=(176 / 25.4, H / 25.4))
-ax = fig.add_axes([.065, 58 / H, .93, 32 / H])
-low = [fig.add_axes([x, 10 / H, .43, 33 / H]) for x in (.065, .565)]
+ax = fig.add_axes([.065, 55.5 / H, .93, 24.5 / H])
+low = [fig.add_axes([x, 10 / H, .43, 31 / H]) for x in (.065, .565)]
 pos, samples, colors, ticks, wins = [], [], [], [], []
 for k, (key, _) in enumerate(PANELS):
     g = r2.loc[key]
@@ -63,15 +63,15 @@ ax.set_xticks(range(len(PANELS))); ax.set_xticklabels([p[1].replace("\n", " ") f
 ax.tick_params(axis="x", length=0)
 ax.set_ylabel("ΔR² vs best other", fontsize=6.5)
 for (x, w, n), c, m in zip(wins, colors, [style.METHOD_MARKER[k] for k in ("synrfp_default", "synrfp_optimal") * len(PANELS)]):
-    ax.scatter([x - .09], [.3], marker=m, s=22 if m == "*" else 12, color=c, zorder=5, clip_on=False)
-    ax.text(x - .03, .3, f"{w}/{n}", ha="left", va="center", fontsize=6, color=style.TEXT)
-ax.set_ylim(-.4, .4)
+    ax.scatter([x - .09], [.39], marker=m, s=22 if m == "*" else 12, color=c, zorder=5, clip_on=False)
+    ax.text(x - .03, .39, f"{w}/{n}", ha="left", va="center", fontsize=6, color=style.TEXT)
+ax.set_ylim(-.4, .46); ax.set_yticks([-.4, -.2, 0, .2, .4])
 ax.set_xlim(-.6, len(PANELS) - .4)
 ax.yaxis.grid(True, color="#e5e7eb", lw=.5); ax.set_axisbelow(True)
 ax.spines[["top", "right"]].set_visible(False)
-ax.text(.5, .42, "Random splits (wins / splits)", ha="center", va="bottom", clip_on=False, fontsize=6.3, color=style.TEXT)
-ax.text(3.0, .42, "Dissimilar test reactions (wins / splits)", ha="center", va="bottom", clip_on=False, fontsize=6.3, color=style.TEXT)
-fig.text(.004, 91 / H, "a", fontsize=9, fontweight="bold", va="bottom")
+ax.text(.5, .48, "Random splits (wins / splits)", ha="center", va="bottom", clip_on=False, fontsize=6.3, color=style.TEXT, weight="bold")
+ax.text(3.0, .48, "Dissimilar test reactions (wins / splits)", ha="center", va="bottom", clip_on=False, fontsize=6.3, color=style.TEXT, weight="bold")
+fig.text(.004, 80.5 / H, "a", fontsize=9, fontweight="bold", va="bottom")
 d = pd.read_csv(ROOT / "data/yield_ood/distance_bins.csv")
 d = d[d.space.eq("common") & d.method.ne("synrfp_default")]      # request 92 "default" is D alone
 du = pd.read_csv(ROOT / "data/yield_default/distance_bins.csv")
@@ -98,7 +98,7 @@ for axis, (key, title, letter) in zip(low, (("ncs_bh", "Expanded BH, 40 cluster 
     axis.set_title(title, fontsize=7.2, pad=3)
     axis.yaxis.grid(True, color="#e5e7eb", lw=.5); axis.set_axisbelow(True)
     axis.spines[["top", "right"]].set_visible(False)
-    fig.text(.004 if letter == "b" else .525, 44 / H, letter, fontsize=9, fontweight="bold", va="bottom")
+    fig.text(.004 if letter == "b" else .525, 42 / H, letter, fontsize=9, fontweight="bold", va="bottom")
 low[0].set_ylabel("MAE (yield points)", fontsize=6.5)
 
 leg = fig.legend(handles=[plt.Line2D([], [], color=bar_color(m), lw=1.2, marker=style.METHOD_MARKER[m], ms=size(m),

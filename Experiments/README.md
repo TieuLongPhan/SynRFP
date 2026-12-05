@@ -2,7 +2,7 @@
 
 ## Manuscript releases
 
-The benchmark publishes scalar results, protocols and provenance for seven reaction tasks. The table identifies the releases used for the manuscript at revision `37cc5e64`.
+The [paper reproduction guide](../paper/README.md) has the figure and table commands for the current manuscript. The benchmark publishes scalar results, protocols and provenance for seven reaction tasks.
 
 | Scientific result | Where to look |
 | --- | --- |
@@ -22,7 +22,7 @@ python -m Experiments.synrfp_exp.releases
 python -m Experiments.synrfp_exp.releases references --verify
 ```
 
-Verification requires Python 3.11+ and a Git checkout containing revision `37cc5e64`. It compares the tracked export directories against that revision and checks the SHA-256 digests recorded by the individual releases. Omit the study name to verify all four. Each main task provides a per-cell CSV and a summary. The factorial also provides native scores, matched configuration contrasts and the variance decomposition. Model weights, feature matrices and row-level predictions are held at the training workstation.
+Verification requires Python 3.11+ and a Git checkout containing revisions `37cc5e64` and `6cc8e7fb`. It checks the factorial and main releases against the former and the reference exports, including the later barrier corrections, against the latter. It also checks the SHA-256 digests in their release receipts. Omit the study name to verify all four. Each main task provides a per-cell CSV and a summary. The factorial also provides native scores, matched configuration contrasts and the variance decomposition. Model weights, feature matrices and row-level predictions are held at the training workstation.
 
 ## Fixed-budget yield attribution
 

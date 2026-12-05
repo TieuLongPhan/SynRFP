@@ -304,19 +304,20 @@ CENTER = "#e5484d"                        # transferred group or inverted center
 
 def draw_reaction(cv, items):
     """items: (kind, content, x fraction, bond length in mm); kinds are mol, text and arrow."""
-    y = cv.h / 2 - 1.0
+    y = cv.h / 2 - .3
     for kind, content, fraction, bond in items:
         x = fraction * cv.w
         if kind == "arrow":
             cv.arrow((x - 3.6, y), (x + 3.6, y), color=style.TEXT, lw=.7, ms=6)
         elif kind == "text":
-            cv.text(x, y, content, size=6.4, color=style.TEXT)
+            cv.text(x, y, content, size=7.4, color=style.TEXT)
         else:
-            pos = draw_mol(cv, content, (x, y), bond=bond, lw=.75, fontsize=5, color=style.TEXT, label_scale=.42)
+            pos = draw_mol(cv, content, (x, y), bond=bond, lw=1.0, fontsize=7.4, color=style.TEXT, label_scale=.62,
+                           thesis_colors=True)
             for atom in Chem.MolFromSmiles(content).GetAtoms():
                 if atom.GetNumRadicalElectrons():
                     px, py = pos[atom.GetIdx()]
-                    cv.ax.plot([px + 1.9], [py + 1.7], "o", ms=1.7, color=style.TEXT, mew=0)
+                    cv.ax.plot([px + 1.9], [py + 1.7], "o", ms=2.2, color=style.TEXT, mew=0)
 
 
 def read_ec_composition():
@@ -450,7 +451,7 @@ def draw_example(cv, case, only):
     row = pd.read_csv(ROOT / "data" / "chemistry_cases" / "case_f.csv").set_index("case_id").loc[case]
     left, right = (side.split(".") for side in row.reaction.split(">>"))
     cv.text(5.5, cv.h - 2.2, f"Correct only with {only}", size=6.8, color=style.TEXT, ha="left", weight="bold")
-    y = cv.h * .50
+    y = cv.h * .52
     two = len(left) == 2
     slots = (((left[0], .09), ("+", .19), (left[1], .32), (">", .50), (right[0], .65), ("+", .755),
               (right[1], .88)) if two else ((left[0], .23), (">", .50), (right[0], .77)))
@@ -465,7 +466,7 @@ def draw_example(cv, case, only):
             draw_transfer(cv, item, (x, y), 5.6)
         else:
             draw_sugar(cv, item, (x, y), 4.8, inverted=6)
-    cv.text(cv.w / 2, 3.4, f"EC {row.true_ec_label}: D predicts {row.pred_D_ec}, D+U {row.pred_DU_ec}",
+    cv.text(cv.w / 2, 2.0, f"EC {row.true_ec_label}: D predicts {row.pred_D_ec}, D+U {row.pred_DU_ec}",
             size=6.6, color=style.TEXT)
 
 
@@ -484,16 +485,16 @@ def draw_main_figure(path, native, gains, em_fits, em_gains, interaction, em_int
     if interaction["higher_ranked_target"] != "deltaHrxn" or em_interaction["higher_ranked_target"] != "ec_level_2":
         raise ValueError("Targets are not in the order the rule ranked them")
 
-    W, H = 160.0, 153.0
+    W, H = 160.0, 140.5
     fig = plt.figure(figsize=(W / 25.4, H / 25.4))
 
     def mm(x, y, w, h):
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
-    strips = [MMAxes(mm(0, 139, W, 14)), MMAxes(mm(0, 81, W, 14))]
-    a, b = mm(14, 103.5, 104, 28), mm(133, 103.5, 25, 28)
-    c, d = mm(14, 45.5, 104, 28), mm(133, 45.5, 25, 28)
-    left_example, right_example = mm(0, 0, 87, 31), mm(86, 0, 74, 31)
+    strips = [MMAxes(mm(12, 123.5, 104, 12)), MMAxes(mm(12, 66, 104, 12))]
+    a, b = mm(15, 91, 101, 28), mm(130, 91, 29, 43.5)
+    c, d = mm(15, 33.5, 101, 28), mm(130, 33.5, 29, 43.5)
+    left_example, right_example = mm(0, 0, 87, 24), mm(86, 0, 74, 24)
     draw_gains(a, draws, em_gains, em, em_targets, 100, (-4.2, 6.8), "Error reduced by D+U\n(percentage points)",
                "{:.1f}")
     draw_contrast(b, draws, em_targets, 100, em_interaction, (-1.5, 9.0), 2)
@@ -504,21 +505,22 @@ def draw_main_figure(path, native, gains, em_fits, em_gains, interaction, em_int
         ax.text(-.02, -.215, unit, transform=ax.transAxes, ha="right", va="top", fontsize=5.8, color=style.MUTED)
     fig.canvas.draw()
     draw_reaction(strips[1], [
-        ("text", "HOO•", .34, 0), ("mol", "CC(CC=O)C1CC1", .46, 3.4), ("arrow", "", .59, 0),
-        ("mol", "C[C](CC=O)C1CC1", .72, 3.4), ("text", "H$_2$O$_2$", .84, 0)])
+        ("text", "HOO•", .07, 0), ("mol", "CC(CC=O)C1CC1", .28, 5.4), ("arrow", "", .51, 0),
+        ("mol", "C[C](CC=O)C1CC1", .72, 5.4), ("text", "H$_2$O$_2$", .94, 0)])
     draw_reaction(strips[0], [
-        ("mol", "CCO", .38, 4.6), ("text", "NAD$^+$", .49, 0), ("arrow", "", .59, 0),
-        ("mol", "CC=O", .70, 4.6), ("text", "NADH", .81, 0)])
-    for cv, name in zip(strips, ("EnzymeMap", "QuantumPioneer")):
-        cv.text(5.5, cv.h / 2, name, size=6.8, color=style.TEXT, weight="bold", ha="left")
+        ("mol", "CCO", .15, 7.4), ("text", "NAD$^+$", .33, 0), ("arrow", "", .51, 0),
+        ("mol", "CC=O", .71, 7.4), ("text", "NADH", .90, 0)])
     draw_example(MMAxes(left_example), "F_enzymemap_gain_01", "D+U")
     draw_example(MMAxes(right_example), "F_enzymemap_loss_05", "D")
-    for letter, x, y in (("a", 1, 146), ("b", 123, 138), ("c", 1, 88), ("d", 123, 80), ("e", 1, 28.8),
-                         ("f", 87, 28.8)):
+    fig.align_ylabels([a, c])
+    for letter, x, y in (("a", 1, 137.5), ("b", 119, 137.5), ("c", 1, 80), ("d", 119, 80), ("e", 1, 21.8),
+                         ("f", 87, 21.8)):
         fig.text(x / W, y / H, letter, fontweight="bold", fontsize=9, va="center", ha="left")
         if letter in "bd":
-            fig.text((x + 4.5) / W, y / H, "Difference between\nthe two targets", fontweight="bold", fontsize=6.8,
+            fig.text((x + 4.5) / W, y / H, "Difference of the targets", fontweight="bold", fontsize=6.8,
                      va="center", ha="left")
+    for y, name in ((137.5, "EnzymeMap"), (80, "QuantumPioneer")):
+        fig.text(5.5 / W, y / H, name, fontweight="bold", fontsize=6.8, va="center", ha="left")
     fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 

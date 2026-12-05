@@ -29,7 +29,7 @@ from style import schwaller_style as style  # noqa: E402
 ROOT = HERE.parents[1]
 FIG = ROOT / "figures/si"
 SCREENS = (("bh", "Buchwald–Hartwig"), ("suzuki", "Suzuki–Miyaura"))
-SPLIT_COLORS = {"random": style.GREY, "grouped": style.PRIMARY}
+SPLIT_COLORS = {"random": style.LIGHT_BLUE, "grouped": style.DARK_BLUE}
 META = {"CreationDate": None, "ModDate": None}
 
 
@@ -44,7 +44,7 @@ def splits_figure():
     paired = paired[(paired.left == "d_pooled") & (paired.right == "d_rehash")]
 
     style.apply_style(7)
-    fig = plt.figure(figsize=(180 / 25.4, 62 / 25.4))
+    fig = plt.figure(figsize=(180 / 25.4, 56 / 25.4))
     gs = fig.add_gridspec(1, 2, left=.07, right=.99, top=.82, bottom=.15, wspace=.1)
     conditions = [(p, c) for p in "SRA" for c in (True, False)]
     PLACE = {"S": "Outside", "R": "Reactants", "A": "Both sides"}
@@ -95,7 +95,7 @@ def panels_figure():
     unseen = unseen.groupby(["scope", "iteration", "design"]).roc_auc.mean()
     unseen_p = pd.read_csv(ROOT / "data/unseen_substrate/tests.csv").set_index(["scope", "metric"]).p_value
     style.apply_style(7)
-    fig, axes = plt.subplots(2, 2, figsize=(180 / 25.4, 122 / 25.4))
+    fig, axes = plt.subplots(2, 2, figsize=(180 / 25.4, 108 / 25.4))
     fig.subplots_adjust(left=.075, right=.99, top=.87, bottom=.075, wspace=.26, hspace=.52)
 
     def mark(ax, x, p):

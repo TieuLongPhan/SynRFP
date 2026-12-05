@@ -19,7 +19,7 @@ import matplotlib as mpl
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from style import schwaller_style as style
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "schematics"))
-from common import MMAxes, draw_mol  # noqa: E402
+from common import MMAxes, draw_mol, mol_coords  # noqa: E402
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -321,7 +321,7 @@ CHANGED_NAMES = {
 
 
 def yield_cmap():
-    return mpl.colors.LinearSegmentedColormap.from_list("yield", ["#f4f1f8", "#c3a8dd", style.PRIMARY, "#2d0157"])
+    return mpl.colors.LinearSegmentedColormap.from_list("yield", ["#f5faf9", "#b1ded7", "#4fa89d", "#0b4f4a"])
 
 
 def component_strip(cv):
@@ -333,7 +333,8 @@ def component_strip(cv):
     slot = cv.w / len(items)
     for k, (label, smiles) in enumerate(items):
         x = slot * (k + .5)
-        draw_mol(cv, smiles, (x, cv.h * .47), bond=2.35, lw=.6, fontsize=4.4, color=style.TEXT, label_scale=.34)
+        draw_mol(cv, smiles, (x, cv.h * .47), bond=2.35, lw=.6, fontsize=4.4, color=style.TEXT, label_scale=.34,
+                 thesis_colors=True)
         cv.text(x, 1.2, label, size=5.6, color=style.TEXT)
     for start, end, title in ((0, 4, "Bases"), (4, 9, "Sulfonyl fluorides")):
         cv.ax.plot([slot * start + 1.5, slot * end - 1.5], [cv.h - 3.4] * 2, color=style.GREY, lw=.6)
@@ -351,7 +352,7 @@ def yield_map(ax, predictions):
     y = np.repeat(rows, len(table))
     values = table.to_numpy().T.ravel()
     image = ax.scatter(x, y, s=24, c=values, cmap=yield_cmap(), vmin=0, vmax=100, linewidths=.35,
-                       edgecolors="#c9c2d6")
+                       edgecolors="#b9d4d0")
     ax.set(xlim=(-.8, len(table) - .2), ylim=(rows[-1] + .8, -.8), xticks=[], yticks=rows)
     ax.set_yticklabels([label for _ in BASE_ORDER for _, label in FLUORIDE_ORDER], fontsize=4.8)
     ax.tick_params(axis="y", length=0, pad=1)
@@ -365,7 +366,7 @@ def yield_map(ax, predictions):
 
 
 def example_plate(fig, place, predictions, colors):
-    """One held-out alcohol on its 4 by 5 plate, with the three conditions chosen by D and by D+U ringed."""
+    """One held-out alcohol: the three conditions chosen by D and by D+U, and the best measured one."""
     candidates = []
     for _, panel in predictions.groupby("substrate", sort=True):
         delta = ranked_conditions(panel, "delta2048").head(3)
@@ -378,86 +379,89 @@ def example_plate(fig, place, predictions, colors):
         raise ValueError("Expected a tie between different shortlists with positive regret")
     _, delta, pooled, example = max(candidates, key=lambda candidate: candidate[0])
 
-    cv = MMAxes(place(86, 78.5, 72, 14))
+    cv = MMAxes(place(86, 91, 72, 13.5))
     row = example.iloc[0]
-    draw_mol(cv, row.substrate, (cv.w * .22, cv.h * .52), bond=3.7, lw=.7, fontsize=5, color=style.TEXT,
-             label_scale=.4)
-    draw_mol(cv, row.intended_product, (cv.w * .78, cv.h * .52), bond=3.7, lw=.7, fontsize=5, color=style.TEXT,
-             label_scale=.4)
+    for smiles, x in ((row.substrate, .22), (row.intended_product, .78)):
+        draw_mol(cv, smiles, (cv.w * x, cv.h * .52), bond=4.3, lw=.85, fontsize=6.2, color=style.TEXT,
+                 label_scale=.5, thesis_colors=True)
     cv.arrow((cv.w * .44, cv.h * .52), (cv.w * .56, cv.h * .52), color=style.MUTED, lw=.7, ms=6)
 
-    ax = place(98, 56, 59, 21)
-    cmap = yield_cmap()
-    top = example["yield"].max()
-    for entry in example.itertuples():
-        x = [f for f, _ in FLUORIDE_ORDER].index(FLUORIDES[entry.fluoride])
-        y = BASE_ORDER.index(BASES[entry.base])
-        value = entry[example.columns.get_loc("yield") + 1]
-        ax.scatter([x], [y], s=72, color=cmap(value / 100), edgecolors="#c9c2d6", linewidths=.4, zorder=3)
-        ax.text(x, y, f"{value:g}", ha="center", va="center", fontsize=5, zorder=4,
-                color="white" if value > 45 else style.TEXT, fontweight="bold" if value == top else "normal")
-        if entry.source_index in set(delta.source_index):
-            ax.scatter([x], [y], s=122, facecolors="none", edgecolors=colors[0], linewidths=1.4, zorder=2)
-        if entry.source_index in set(pooled.source_index):
-            ax.scatter([x], [y], s=165, marker="s", facecolors="none", edgecolors=colors[1], linewidths=1.1,
-                       zorder=2)
-    ax.set(xlim=(-.55, 4.55), ylim=(3.6, -.6), xticks=range(5), yticks=range(4), yticklabels=BASE_ORDER)
-    ax.set_xticklabels([label for _, label in FLUORIDE_ORDER], fontsize=5.4)
-    ax.tick_params(length=0, pad=1.5, labelsize=5.6)
-    for spine in ax.spines.values():
-        spine.set_visible(False)
-    handles = [mpl.lines.Line2D([], [], ls="", marker="o", mfc="none", mec=colors[0], mew=1.3, ms=7,
-                                label="top three with D"),
-               mpl.lines.Line2D([], [], ls="", marker="s", mfc="none", mec=colors[1], mew=1.1, ms=7,
-                                label="top three with D+U")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(.42, -.14), ncol=2, fontsize=5.8, frameon=False,
-              handletextpad=.3, columnspacing=1.2)
+    ax = place(111, 63.5, 43, 27)
+    top = example.loc[example["yield"].idxmax()]
+    groups = (("Chosen with D", list(delta.to_dict("records")), colors[0]),
+              ("Chosen with D+U", list(pooled.to_dict("records")), colors[1]),
+              ("Best measured", [top.to_dict()], "#0b4f4a"))
+    names = dict(FLUORIDE_ORDER)
+    y = 0.0
+    for title, entries, color in groups:
+        ax.text(-.5, y, title, transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=6,
+                fontweight="bold", clip_on=False)
+        y += 1
+        for entry in entries:
+            value = entry["yield"]
+            ax.barh(y, value, height=.82, color=color, lw=0)
+            ax.text(-.03, y, f"{BASES[entry['base']]} + {names[FLUORIDES[entry['fluoride']]]}",
+                    transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=5.6, clip_on=False)
+            ax.text(value + 1.2, y, f"{value:g}%", va="center", fontsize=5.8,
+                    fontweight="bold" if value == top["yield"] else "normal")
+            y += 1
+    ax.axvline(top["yield"], color=style.TEXT, lw=.6, ls=(0, (2, 2)), zorder=0)
+    ax.set(xlim=(0, 80), ylim=(y - .4, -.6), xticks=[], yticks=[])
+    ax.spines[["top", "right", "bottom"]].set_visible(False)
 
 
-def changed_alcohols(ax, regrets, colors):
-    """Best-of-three yield with D and with D+U for the alcohols where it differs."""
+def changed_alcohols(fig, place, regrets, colors):
+    """The alcohols whose best-of-three yield differs between D and D+U: structure and the two yields."""
     wide = regrets.pivot(index="substrate", columns="method", values="top3_best")
     changed = wide[wide.delta2048 != wide.delta_pooled]
     if set(changed.index) != set(CHANGED_NAMES):
         raise ValueError("The set of changed alcohols differs from the named set")
     order = (changed.delta_pooled - changed.delta2048).sort_values(ascending=False).index
-    for y, key in enumerate(order):
+    cw, ch = 36.0, 25.0
+    for k, key in enumerate(order):
+        x0, y0 = 1.0 + cw * (k % 3), 27.0 - ch * (k // 3)
+        cv = MMAxes(place(x0, y0, cw - 1.0, ch - 1.0))
+        cv.text(cv.w / 2, cv.h - 1.3, CHANGED_NAMES[key].replace("\n", " "), size=5.8, color=style.TEXT, weight="bold")
+        # long axis horizontal, bond length as large as the space above the bars allows
+        mol, xy = mol_coords(key, None, False)
+        xy = xy - xy.mean(axis=0)
+        _, _, axes = np.linalg.svd(xy, full_matrices=False)
+        xy = xy @ axes.T
+        span = np.ptp(xy, axis=0) / 1.5
+        top, bottom = cv.h - 3.2, 5.2
+        bond = min(4.4, (cv.w - 5.0) / max(span[0], .1), (top - bottom - 2.2) / max(span[1], .1))
+        middle = (xy.max(axis=0) + xy.min(axis=0)) / 2
+        draw_mol(cv, key, (cv.w / 2, (top + bottom) / 2), bond=bond, lw=.7, fontsize=min(6.0, 1.6 + bond * 1.1),
+                 color=style.TEXT, label_scale=min(.5, bond * .12), coords=xy - middle, mol=mol, thesis_colors=True)
         d, du = changed.delta2048[key], changed.delta_pooled[key]
-        for value, color, name, shift in ((d, colors[0], "D (2,048)", -.19), (du, colors[1], "D+U", .19)):
-            ax.barh(y + shift, value, height=.37, color=color, zorder=2, label=name if y == 0 else None)
-            ax.text(value + 1.5, y + shift, f"{value:g}", va="center", ha="left", fontsize=5.6, color=style.TEXT)
-    ax.set(yticks=range(len(order)), yticklabels=[CHANGED_NAMES[k] for k in order],
-           ylim=(len(order) - .4, -1.2), xlim=(0, 115), xticks=[0, 25, 50, 75, 100],
-           xlabel="Best yield among three choices (%)")
-    ax.tick_params(axis="y", length=0, pad=3, labelsize=5.8)
-    ax.spines["left"].set_visible(False)
-    ax.legend(loc="upper center", ncol=2, fontsize=6, handletextpad=.2, columnspacing=1.2, borderaxespad=0,
-              frameon=False)
+        # best of three with D and with D+U, as plain text; the higher yield is bold
+        for x, name, value in ((cv.w / 2 - 8.0, "D", d), (cv.w / 2 + 8.0, "D+U", du)):
+            cv.text(x, 2.3, f"{name}: {value:g}% yield", size=6.0, color=style.TEXT,
+                    weight="bold" if value == max(d, du) else "normal")
 
 
 def plot(summary, regrets, predictions, out):
     style.apply_style(7)
-    W, H = 160.0, 182.0
+    W, H = 160.0, 194.0
     fig = plt.figure(figsize=(W / 25.4, H / 25.4))
 
     def place(x, y, w, h):
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
-    context, delta, drfp, baseline = style.PRIMARY, style.GREY, style.SECONDARY, style.TERTIARY
-    method_color = {"training_mean": style.TERTIARY, "substrate_morgan": style.TEAL, "drfp": style.SECONDARY,
-                    "delta1024": "#b9b9b9", "delta2048": style.GREY, "delta_repeat": style.MAGENTA,
+    context, delta, drfp, baseline = style.PRIMARY, style.GREY, style.BASELINE_COLORS["drfp"], "#8c2d2d"
+    method_color = {"training_mean": baseline, "substrate_morgan": "#9a9a2e", "drfp": drfp,
+                    "delta1024": "#d1d5db", "delta2048": style.GREY, "delta_repeat": "#b8bfc8",
                     "delta_pooled": style.PRIMARY}
-    component_strip(MMAxes(place(3, 160, 154, 18)))
-    axa = place(16, 106, 130, 50)
+    component_strip(MMAxes(place(3, 172, 154, 18)))
+    axa = place(16, 118, 130, 50)
     image = yield_map(axa, predictions)
-    bar = fig.colorbar(image, cax=place(149, 106, 2, 50), ticks=[0, 50, 100])
+    bar = fig.colorbar(image, cax=place(149, 118, 2, 50), ticks=[0, 50, 100])
     bar.outline.set_visible(False)
     bar.ax.tick_params(length=0, labelsize=5.6)
     bar.set_label("Yield (%)", fontsize=6, labelpad=1)
-    axb = place(23, 57, 47, 35)
-    axd = place(27, 9, 41, 27)
-    axe = place(82, 9, 31, 28)
-    axf = place(126, 9, 31, 28)
+    axb = place(23, 69, 47, 35)
+    axe = place(123, 32.5, 34, 17.5)
+    axf = place(123, 7.5, 34, 16)
     methods = summary.method.tolist()
     for i, row in enumerate(summary.itertuples()):
         values = regrets.loc[regrets.method.eq(row.method), "regret"].to_numpy()
@@ -471,7 +475,7 @@ def plot(summary, regrets, predictions, out):
     axb.spines["left"].set_visible(False)
 
     example_plate(fig, place, predictions, (delta, context))
-    changed_alcohols(axd, regrets, (delta, context))
+    changed_alcohols(fig, place, regrets, (delta, context))
 
     scores = budget_scores(predictions)
     shortlist = np.arange(1, 11)
@@ -487,19 +491,21 @@ def plot(summary, regrets, predictions, out):
         axe.plot(shortlist, mean, color=color, lw=1.5, marker="o", ms=2.6, label=FIG_LABELS[method])
         axf.plot(shortlist, 100 * recovered, color=color, lw=1.5, marker="o", ms=2.6)
     for ax in (axe, axf):
+        ax.tick_params(labelsize=5.6, pad=1)
         ax.axvline(3, color=style.GREY, lw=.5, ls=":")
-        ax.set(xlabel="Shortlist size", xticks=[1, 3, 5, 7, 10])
+        ax.set(xticks=[1, 3, 5, 7, 10])
         ax.yaxis.grid(True, color="#e5e7eb", lw=.5); ax.set_axisbelow(True)
-    axe.set_ylabel("Mean regret (points)")
-    axf.set_ylabel("Best recovered (%)", labelpad=1)
+    axe.set_ylabel("Mean regret (points)", fontsize=6, labelpad=1)
+    axf.set_ylabel("Best recovered (%)", fontsize=6, labelpad=1)
+    axf.set_xlabel("Shortlist size", fontsize=6, labelpad=1)
     axe.legend(loc="upper right", fontsize=5.4, handlelength=1, frameon=False, handletextpad=.3)
 
-    for ax in (axb, axd, axe, axf):
+    for ax in (axb, axe, axf):
         ax.spines[["top", "right"]].set_visible(False)
-    for letter, x, y, title in (("a", 1, 180, ""), ("b", 1, 97, "Regret across the 36 alcohols"),
-                                ("c", 84, 97, "One held-out alcohol and its measured yields"),
-                                ("d", 1, 42, "Six alcohols whose result changes"), ("e", 73, 42, "Regret by size"),
-                                ("f", 117, 42, "Recovery by size")):
+    for letter, x, y, title in (("a", 1, 192, ""), ("b", 1, 109, "Regret across the 36 alcohols"),
+                                ("c", 84, 109, "One held-out alcohol and its measured yields"),
+                                ("d", 1, 55, "Six alcohols whose result changes"), ("e", 112, 55, "Regret by size"),
+                                ("f", 112, 27, "Recovery by size")):
         fig.text(x / W, y / H, letter, fontsize=9, weight="bold", va="center", ha="left")
         fig.text((x + 5) / W, y / H, title, fontsize=6.8, weight="bold", va="center", ha="left")
     fig.savefig(out, metadata={"CreationDate": None, "ModDate": None})

@@ -1,0 +1,122 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{ink}{HTML}{1D2733}
+\definecolor{muted}{HTML}{556170}
+\definecolor{rule}{HTML}{DAE0E7}
+\definecolor{panel}{HTML}{F4F6F9}
+\definecolor{change}{HTML}{626C7C}
+\definecolor{changebg}{HTML}{E8EBEF}
+\definecolor{pooled}{HTML}{5402A4}
+\definecolor{pooledbg}{HTML}{EDE3F6}
+\definecolor{removed}{HTML}{C94762}
+\definecolor{added}{HTML}{1B8171}
+\definecolor{shared}{HTML}{D49321}
+
+\tikzset{
+    heading/.style={anchor=west,font=\bfseries\fontsize{10}{12}\selectfont,text=ink},
+    label/.style={anchor=west,font=\fontsize{8}{10}\selectfont,text=ink},
+    detail/.style={anchor=west,font=\fontsize{7.4}{9}\selectfont,text=muted},
+    channel/.style={anchor=west,font=\bfseries\fontsize{7.4}{9}\selectfont},
+    arrow/.style={draw=ink,line width=.65pt,-{Stealth[length=2.15mm,width=1.6mm]}},
+    bond/.style={draw=ink,line width=.65pt,line cap=round},
+}
+
+% Draw the two aromatic molecules using the orientation in the paper.
+% The argument is the atom label at the point of attachment.
+\newcommand{\phenyl}[1]{%
+    \draw[bond] (0,0) -- (-2.5,4.3) -- (0,8.6) -- (5,8.6)
+        -- (7.5,4.3) -- (5,0) -- cycle;
+    \draw[bond] (.5,7.6) -- (4.5,7.6) (6.2,4.3) -- (4.5,1.1)
+        (.5,1.1) -- (-1.3,4.3);
+    \draw[bond] (7.5,4.3) -- (10.3,4.3);
+    \node[label,inner sep=.3mm] at (10.6,4.3) {#1};
+}
+
+% Compact illustrations of the channels. Lit marks show occupancy.
+\newcommand{\bits}[5]{%
+    \begin{scope}[shift={(#1,#2)}]
+        \foreach \i in {0,...,15}{%
+            \fill[#4] (\i*1.04,0) rectangle ++(.88,4.2);
+        }
+        \foreach \i in {#5}{%
+            \fill[#3] (\i*1.04,0) rectangle ++(.88,4.2);
+        }
+    \end{scope}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[white] (0,0) rectangle (186,78);
+    \node[heading,font=\bfseries\fontsize{23}{25}\selectfont] at (2,69.5) {SynRFP};
+    \node[label,font=\fontsize{11}{14}\selectfont] at (39,69)
+        {Mapping-free reaction fingerprints};
+    \draw[rule,line width=.7pt] (3,61.5) -- (182,61.5);
+
+    \node[heading] at (3,55.8) {1\enspace Reaction};
+    \node[heading] at (46.5,55.8) {2\enspace Count environments};
+    \node[heading] at (96,55.8) {3\enspace Combine sides};
+    \node[heading] at (144,55.8) {4\enspace Sketch to bits};
+    \foreach \x in {43.1,92.4,140.2}
+        \draw[rule,line width=.55pt] (\x,11.6) -- (\x,51.4);
+
+    \node[detail] at (3,47.5) {Reactant side};
+    \node[label,text=removed] at (3,40.5) {$\mathrm{CH_3COCl}$};
+    \node[label] at (16.6,40.5) {$+$};
+    \begin{scope}[shift={(25,36.1)}]
+        \phenyl{$\mathrm{NH_2}$}
+    \end{scope}
+    \draw[arrow] (19.8,35.6) -- (19.8,31.8);
+    \node[detail] at (3,28.8) {Product side};
+    \begin{scope}[shift={(5.5,16.9)}]
+        \phenyl{$\mathrm{NHCOCH_3}$}
+    \end{scope}
+    \node[label,text=muted] at (24.5,14.7) {$+\ \mathrm{HCl}$};
+
+    \draw[arrow] (41,42.4) -- (45.2,42.4);
+    \draw[arrow] (41,22) -- (45.2,22);
+    \node[detail] at (47,47.6) {WL, path or Morgan tokens};
+    \fill[panel,rounded corners=.9mm] (47,32.4) rectangle (88.5,44);
+    \fill[panel,rounded corners=.9mm] (47,16) rectangle (88.5,27.6);
+    \node[label,font=\bfseries\fontsize{8}{10}\selectfont] at (48.5,38.2) {$C_R$};
+    \node[label,font=\bfseries\fontsize{8}{10}\selectfont] at (48.5,21.8) {$C_P$};
+    \foreach \y in {38.2,21.8}{%
+        \fill[change] (62,\y) circle (1.55);
+        \fill[shared] (67.5,\y) circle (1.55);
+        \fill[shared] (73,\y) circle (1.55);
+    }
+    \fill[removed] (78.5,38.2) circle (1.55);
+    \fill[added] (78.5,21.8) circle (1.55);
+    \fill[added] (84,21.8) circle (1.55);
+
+    \draw[arrow] (90.2,30) -- (94.4,30);
+    \node[channel,text=change] at (96,47.6) {Signed change};
+    \node[label] at (96,41.8) {$D=C_P-C_R$};
+    \node[label,text=removed] at (117.5,41.8) {$-1$};
+    \fill[removed] (125,41.8) circle (1.35);
+    \node[label,text=added] at (128.2,41.8) {$+2$};
+    \fill[added] (136.8,41.8) circle (1.35);
+    \node[channel,text=pooled] at (96,32.6) {Pooled context};
+    \node[label] at (96,26.8) {$U=C_P+C_R$};
+    \foreach \x/\shade/\amount in {119.5/change/2,125.3/shared/4,131.1/removed/1,136.9/added/2}{
+        \fill[\shade] (\x,26.8) circle (1.32);
+        \node[font=\fontsize{7}{8}\selectfont,text=muted] at (\x,22.7) {\amount};
+    }
+    \node[detail] at (96,15.2) {Shared context\enspace $S=\min(C_R,C_P)$};
+
+    \draw[arrow] (138,30) -- (142.2,30);
+    \node[detail] at (144,47.6) {Parity folding, MinHash or CWS};
+    \node[channel,text=change] at (144,36) {Change};
+    \node[channel,text=pooled] at (161.8,36) {Pooled context};
+    \bits{145.4}{27.9}{change}{changebg}{1,4,7,10,14}
+    \bits{162.5}{27.9}{pooled}{pooledbg}{0,3,4,6,9,13,15}
+    \node[detail] at (144,17.2) {$D+U$ example, 2,048 bits total};
+
+    \draw[rule,line width=.7pt] (3,10) -- (182,10);
+    \node[detail] at (3,5.3) {For reaction similarity, clustering and downstream prediction};
+    \node[detail,anchor=east] at (182,5.3) {Token counts and bit patterns are illustrative.};
+\end{tikzpicture}
+\end{document}

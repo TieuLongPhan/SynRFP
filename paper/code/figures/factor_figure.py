@@ -27,10 +27,10 @@ SRC = ROOT / "data/benchmark_refresh/source_data"
 OUT = ROOT / "figures/si/benchmark/factor_spread.pdf"
 TASKS = ["classification", "clustering", "yield", "barrier", "feasibility", "reagent", "condition"]
 # factor key, label, colour, levels in factorial_levels.csv
-FACTORS = [("mode", "Side combination", style.PRIMARY, ("D", "U", "D+U", "D+S")),
-           ("tokenizer", "Tokenizer", style.TERTIARY, ("WL", "Morgan", "Path")),
-           ("sketch", "Sketch", style.SECONDARY, ("Parity", "MinHash", "CWS")),
-           ("radius", "Radius", style.HIGHLIGHT, ("r2", "r3"))]
+FACTORS = [("mode", "Side combination", style.FACTOR_COLORS[0], ("D", "U", "D+U", "D+S")),
+           ("tokenizer", "Tokenizer", style.FACTOR_COLORS[1], ("WL", "Morgan", "Path")),
+           ("sketch", "Sketch", style.FACTOR_COLORS[2], ("Parity", "MinHash", "CWS")),
+           ("radius", "Radius", style.FACTOR_COLORS[3], ("r2", "r3"))]
 INTERACTIONS = "#cfcfcf"   # factor colours match main Fig. 2a
 SHORT = {"Morgan": "Mo", "Path": "Pa", "Parity": "P", "MinHash": "M", "CWS": "C"}
 
@@ -79,14 +79,14 @@ def landscapes(fig):
         ax.set_facecolor((1, 1, 1, 0))
         x, y = i % 4 / 4 * .975 + .01, .985 - (i // 4) * .49
         fig.text(x, y, "cdefghi"[i], fontsize=8, weight="bold", va="top")
-        fig.text(x + .022, y, title, fontsize=7.4, va="top")
+        fig.text(x + .022, y, title, fontsize=7.4, va="top", weight="bold")
 
 
 def figure(out=OUT):
     var = pd.read_csv(SRC / "construction_variance.csv").set_index("task")
     levels = pd.read_csv(SRC / "factorial_levels.csv").set_index("level")
     style.apply_style(7)
-    page = plt.figure(figsize=(176 / 25.4, 178 / 25.4))
+    page = plt.figure(figsize=(176 / 25.4, 162 / 25.4))
     fig, low = page.subfigures(2, 1, height_ratios=(82, 96), hspace=0)
     gs = fig.add_gridspec(1, 2, left=.105, right=.985, top=.89, bottom=.125, wspace=.08)
     y = np.arange(len(TASKS))
@@ -100,7 +100,7 @@ def figure(out=OUT):
         ax.barh(y, v, left=left, height=.66, color=color, lw=0, label=label)
         for yi, li, vi in zip(y, left, v):
             if vi >= 8:
-                dark = color in (style.PRIMARY, style.HIGHLIGHT, style.TERTIARY)
+                dark = color in style.FACTOR_COLORS[:2]
                 ax.text(li + vi / 2, yi, f"{vi:.0f}", ha="center", va="center", fontsize=5.8,
                         color="white" if dark else style.TEXT)
         left += v

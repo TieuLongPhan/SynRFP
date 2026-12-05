@@ -91,9 +91,9 @@ PANELS = {
 }
 
 style.apply_style(7)
-H = 96
+H = 87
 fig, axes = plt.subplots(2, 3, figsize=(176 / 25.4, H / 25.4))
-fig.subplots_adjust(left=.065, right=.998, bottom=10 / H, top=1 - 7 / H, wspace=.3, hspace=.46)
+fig.subplots_adjust(left=.065, right=.998, bottom=10 / H, top=1 - 8.8 / H, wspace=.3, hspace=.46)
 colors = [bar_color(m) for m in METHODS]
 bottom, top = axes[1, 0].get_position(), axes[0, 0].get_position()      # a takes both rows of the first column
 axes[1, 0].remove()

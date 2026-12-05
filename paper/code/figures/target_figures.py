@@ -42,7 +42,7 @@ def title(cv, x, y, letter, text):
     cv.text(x + 4.8, y, text, size=7.4, weight="bold", ha="left")
 
 
-FIRST, SECOND, AXIS = style.PURPLE, "#d97706", "#1a1a1a"
+FIRST, SECOND, AXIS = style.TEAL, "#e08a00", "#1a1a1a"      # target colours of main Fig. 5
 tint = lambda c: tuple(1 - .38 * (1 - v) for v in to_rgb(c))
 draws = np.load(ROOT / "data/target_dependence/source_data/gain_draws.npz")
 reported = pd.read_csv(ROOT / "data/review_controls/request101/D/target_gain_decomposition.csv")

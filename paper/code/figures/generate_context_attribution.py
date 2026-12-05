@@ -17,7 +17,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, Patch
 import numpy as np
@@ -303,17 +302,20 @@ def gap_panels(design, errors, pairs, averages):
     for k, (name, smiles) in enumerate(forms):
         x = slot * (k + .5)
         bromine = next(a.GetIdx() for a in Chem.MolFromSmiles(smiles).GetAtoms() if a.GetSymbol() == "Br")
-        draw_mol(cv, smiles, (x, 24.0), bond=4.2, lw=.75, fontsize=5, color=style.TEXT, right=bromine,
-                 label_scale=.42)
-        cv.text(x, 14.5, name, size=5.8, color=style.TEXT)
-    cv.ax.add_patch(FancyBboxPatch((.8, 11.0), 2 * slot - 1.6, 23.0, boxstyle="round,pad=0,rounding_size=2.2",
+        draw_mol(cv, smiles, (x, 19.5), bond=5.6, lw=.9, fontsize=6.4, color=style.TEXT, right=bromine,
+                 label_scale=.55, thesis_colors=True)
+        cv.text(x, 10.8, name, size=6.4, color=style.TEXT)
+    cv.ax.add_patch(FancyBboxPatch((.8, 7.6), 2 * slot - 1.6, 21.4, boxstyle="round,pad=0,rounding_size=2.2",
                                    fc="none", ec=style.PRIMARY, lw=.7, ls=(0, (3, 2))))
-    cv.text(slot, 7.0, "Held out together", size=6, color=style.PRIMARY)
-    cv.text(2.5 * slot, 7.0, "Kept in fitting", size=6, color=style.MUTED)
+    cv.text(slot, 3.6, "Held out together", size=6, color=style.PRIMARY)
+    cv.text(2.5 * slot, 3.6, "Kept in fitting", size=6, color=style.MUTED)
 
     points = [[gap_reduction(pair) for pair in pairs if pair["delta_class"] == row["delta_class"]]
               for row in averages[:3]]
-    style.violin_box(errors, [0, 1, 2], points, [style.PRIMARY] * 3, width=.7, box_width=.28, dot_size=14)
+    jitter = np.random.default_rng(0)
+    for k, values in enumerate(points):       # three holdouts per class: show the points themselves
+        errors.scatter(k + jitter.uniform(-.2, .2, len(values)), values, s=20, color=style.PRIMARY, alpha=.65,
+                       linewidths=0, zorder=3)
     errors.axhline(0, color=style.TEXT, lw=.6, ls=(0, (3, 3)), zorder=0)
     errors.scatter([0, 1, 2], [gap_reduction(row) for row in averages[:3]], marker="D", s=20, color="white",
                    edgecolors=style.TEXT, linewidths=.7, zorder=7)
@@ -321,41 +323,35 @@ def gap_panels(design, errors, pairs, averages):
                    linewidths=.6, zorder=7)
     errors.yaxis.grid(True, color="#e5e7eb", lw=.5); errors.set_axisbelow(True)
     errors.set_xticks([0, 1, 2, 3.1])
-    errors.set_xticklabels(["Aryl\nchlorides", "Aryl\niodides", "Aryl\nbromides", "Equal-class\nmean"], fontsize=6)
+    errors.set_xticklabels(["Aryl\nchlorides", "Aryl\niodides", "Aryl\nbromides", "Class\nmean"], fontsize=5.8)
     errors.tick_params(axis="x", length=0)
     errors.set(xlim=(-.7, 3.7), ylabel="Gap MSE reduction (points\u00b2)")
     errors.spines[["top", "right"]].set_visible(False)
 
 
-def level_panel(ax, grouped):
-    """Pooled out-of-fold R\u00b2 on grouped folds, indicators present, as shaded dots for the three encodings."""
-    shade = LinearSegmentedColormap.from_list("r2", ("#f4f2f9", "#b9a3d8", style.PRIMARY))
-    low, high = .40, .67
-    columns = (.46, .66, .86)
-    ax.set(xlim=(0, 1), ylim=(0, 1))
-    ax.axis("off")
-    for x, label in zip(columns, ("2,048-bit D", "two D\nsketches", "D+U")):
-        ax.text(x, .955, label, ha="center", va="center", fontsize=6.2, color=style.MUTED)
-    y = .83
-    for dataset, name in (("bh", "Buchwald\u2013Hartwig"), ("suzuki", "Suzuki\u2013Miyaura")):
-        ax.text(.02, y, name, fontsize=6.4, fontweight="bold", va="center")
-        y -= .14
-        for placement, label in (("S", "outside graphs"), ("R", "reactant side"), ("A", "both sides")):
+ENCODINGS = (("2,048-bit D", "#4b5563"), ("two D sketches", "#b8bfc8"), ("D+U", style.PRIMARY))
+
+
+def level_panel(axes, grouped):
+    """Pooled out-of-fold R\u00b2 on grouped folds, indicators present, as bars for the three encodings."""
+    placements = (("S", "outside graphs"), ("R", "reactant side"), ("A", "both sides"))
+    for k, (ax, (dataset, name)) in enumerate(zip(axes, (("bh", "Buchwald\u2013Hartwig"),
+                                                         ("suzuki", "Suzuki\u2013Miyaura")))):
+        for i, (placement, _) in enumerate(placements):
             sketches = contrast(grouped, dataset, "d_rehash", placement, "True")
             wide = contrast(grouped, dataset, "d2048", placement, "True")
             values = (float(wide["right_r2"]), float(sketches["right_r2"]), float(wide["left_r2"]))
-            if not all(low <= v <= high for v in values):
-                raise ValueError("A score falls outside the shading range")
             best = max(round(v, 2) for v in values)
-            ax.text(.32, y, label, fontsize=6.4, ha="right", va="center")
-            for x, value in zip(columns, values):
-                level = (value - low) / (high - low)
-                ax.scatter([x], [y], s=135, color=shade(level), edgecolors="#c9c2d6", linewidths=.4, clip_on=False)
-                ax.text(x, y, f"{value:.2f}", fontsize=5.4, ha="center", va="center",
-                        color="white" if level > .65 else style.TEXT,
+            for j, (value, (_, color)) in enumerate(zip(values, ENCODINGS)):
+                y = i + .27 * (j - 1)
+                ax.barh(y, value, height=.25, color=color, lw=0)
+                ax.text(value + .012, y, f"{value:.2f}", va="center", fontsize=5.2, color=style.TEXT,
                         fontweight="bold" if round(value, 2) == best else "normal")
-            y -= .14
-        y -= .01
+        ax.set(xlim=(0, .80), ylim=(2.5, -.5), xticks=[])
+        ax.set_yticks(range(3), [label for _, label in placements] if k == 0 else [""] * 3, fontsize=5.8)
+        ax.tick_params(axis="y", length=0, pad=2)
+        ax.spines[["top", "right", "bottom"]].set_visible(False)
+        ax.set_title(name, fontsize=6.2, fontweight="bold", pad=2)
 
 
 def plot(grouped, pairs, averages):
@@ -363,15 +359,21 @@ def plot(grouped, pairs, averages):
     screens = (("bh", "Buchwald\u2013Hartwig"), ("suzuki", "Suzuki\u2013Miyaura"))
     placements = (("S", "Conditions outside graphs"), ("R", "Conditions on reactant side"),
                   ("A", "Conditions on both sides"))
-    controls = (("d_rehash", "two D sketches", "#9aa3ad"), ("d2048", "2,048-bit D", style.TERTIARY))
-    fig = plt.figure(figsize=(160 / 25.4, 160 / 25.4), layout="constrained")
-    fig.get_layout_engine().set(w_pad=.08, h_pad=.09, wspace=.03, hspace=.03)
-    axes = fig.subplots(3, 2)
+    controls = (("d_rehash", "two D sketches", "#b8bfc8"), ("d2048", "2,048-bit D", "#4b5563"))
+    W, H = 160.0, 142.0
+    fig = plt.figure(figsize=(W / 25.4, H / 25.4))
+
+    def mm(x, y, w, h):
+        return fig.add_axes([x / W, y / H, w / W, h / H])
+
+    design, errors = mm(1.5, 104.5, 92.5, 31.5), mm(110, 109, 49.5, 27)
+    outside, reactant, both = mm(12, 55, 81, 34), mm(104, 55, 55, 34), mm(12, 7.5, 81, 34)
+    levels = (mm(114.5, 3, 20.5, 33), mm(138.5, 3, 20.5, 33))
     source = ROOT / "data" / "context_attribution" / "source_data" / "paired.csv"
     paired = pd.read_csv(source)
     paired = paired[(paired.left == "d_pooled") & (paired.split_type == "grouped")]
     xs = [0, .95, 2.35, 3.3, 5.4, 6.35, 7.75, 8.7]
-    for ax, (placement, heading) in zip((axes[1, 0], axes[1, 1], axes[2, 0]), placements):
+    for ax, (placement, heading) in zip((outside, reactant, both), placements):
         samples, colors, keys = [], [], []
         for dataset, _ in screens:
             for indicators in (True, False):
@@ -394,29 +396,28 @@ def plot(grouped, pairs, averages):
         ax.set_xticks([.47, 2.82, 5.87, 8.22])
         ax.set_xticklabels(["with\nindicators", "without", "with\nindicators", "without"], fontsize=5.6)
         for centre, (_, name) in zip((1.65, 7.05), screens):
-            ax.text(centre, -.25, name, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=6.2,
+            ax.text(centre, .985, name, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=6.2,
                     fontweight="bold")
         ax.tick_params(axis="x", length=0)
-        ax.set_xlim(-.7, 9.4); ax.set_ylim(-.3, .85)
-        ax.set_ylabel("Change in R\u00b2 with D+U", fontsize=6.5)
+        ax.set_xlim(-.7, 9.4); ax.set_ylim(-.3, .90)
+        if ax is not reactant:
+            ax.set_ylabel("Change in R\u00b2 with D+U", fontsize=6.5, labelpad=1)
         ax.spines[["top", "right"]].set_visible(False)
-    handles = [Patch(facecolor=color, label=label) for _, label, color in reversed(controls)]
+    level_panel(levels, grouped)
+    gap_panels(design, errors, pairs, averages)
+    handles = [Patch(facecolor=color, label=label) for label, color in ENCODINGS]
     handles.append(Line2D([], [], marker="D", color="white", mec=style.TEXT, ls="", markersize=4,
-                          label="pooled estimate"))
-    fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=6.2,
-               handlelength=.9, handletextpad=.4, columnspacing=1.6)
-    level_panel(axes[2, 1], grouped)
-    gap_panels(axes[0, 0], axes[0, 1], pairs, averages)
-    for ax in axes.flat:
-        ax.set_title(" ", fontsize=7, pad=6)  # room for the panel headings drawn below
-    fig.canvas.draw()
-    for k, (letter, ax) in enumerate(zip("abcdef", axes.flat)):
-        top = ax.get_position(original=True).y1
-        x = (.008, .508)[k % 2]
-        title = ("Precursor holdout (aryl bromides)", "Yield gaps, same conditions", "Conditions outside graphs",
-                 "Conditions on reactant side", "Conditions on both sides", "Pooled R\u00b2, indicators present")[k]
-        fig.text(x, top + .016, letter, fontsize=9, fontweight="bold", va="center", ha="left")
-        fig.text(x + 5 / 160, top + .016, title, fontsize=6.8, fontweight="bold", va="center", ha="left")
+                          label="pooled estimate (c to e)"))
+    # one key for c to f, on its own line between the holdout panels and the panels it describes
+    fig.text(12 / W, 99.0 / H, "Key to c\u2013f", fontsize=6.2, fontweight="bold", va="center", color=style.TEXT)
+    fig.legend(handles=handles, loc="center left", bbox_to_anchor=(29 / W, 99.0 / H), ncol=4, frameon=False,
+               fontsize=6.2, handlelength=.9, handletextpad=.4, columnspacing=2.0, borderaxespad=0)
+    titles = (("a", 1, 139, "Precursor holdout (aryl bromides)"), ("b", 97, 139, "Yield gaps, same conditions"),
+              ("c", 1, 92, "Conditions outside graphs"), ("d", 97, 92, "Conditions on reactant side"),
+              ("e", 1, 44.5, "Conditions on both sides"), ("f", 97, 44.5, "Pooled R\u00b2, indicators present"))
+    for letter, x, y, title in titles:
+        fig.text(x / W, y / H, letter, fontsize=9, fontweight="bold", va="center", ha="left")
+        fig.text((x + 5) / W, y / H, title, fontsize=6.8, fontweight="bold", va="center", ha="left")
     target = ROOT / "figures" / "main" / "context_attribution.pdf"
     fig.savefig(target, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)

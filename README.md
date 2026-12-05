@@ -13,7 +13,7 @@
 
 $$\mathbf{f}_{\Theta,\omega,\Xi}(G \to H) = \mathcal{S}_{\Xi}\Bigl(\operatorname{Comb}_{\omega}\bigl(\Psi_{\Theta}(G),\, \Psi_{\Theta}(H)\bigr)\Bigr)$$
 
-![SynRFP workflow](https://raw.githubusercontent.com/TieuLongPhan/SynRFP/main/doc/figure/synrfp.png)
+![SynRFP workflow](doc/figure/synrfp.png)
 
 ## Paper
 
@@ -28,7 +28,7 @@ Source data, plotting scripts and a map from each figure and table to its inputs
 | Encode a reaction or reuse its token counts | [Python entry points](synrfp/encode/core.py), [batch encoding](synrfp/encode/batch.py) |
 | Follow a fingerprint through the code | [Reaction parser](synrfp/graph/reaction.py) → [tokenizers](synrfp/tokenizers/) → [count combination](synrfp/encode/engine.py) → [sketchers](synrfp/sketchers/) |
 | Inspect tokenizer and sketch construction | [Encoder components](synrfp/encode/components.py) |
-| Find the paper's data and protocols | [Benchmark release index](Experiments/README.md) |
+| Reproduce the paper's figures and analyses | [Paper reproduction guide](paper/README.md) |
 | Test a change or build the API documentation | [Maintainer scripts](scripts/README.md), [unit tests](tests/), [Sphinx sources](doc/) |
 
 ## 🔬 Framework Architecture
@@ -115,7 +115,7 @@ pip install "synrfp[parallel]"
 
 ### Install from Source (Development)
 ```bash
-git clone --branch exp/reproducible-benchmark https://github.com/TieuLongPhan/SynRFP.git
+git clone https://github.com/TieuLongPhan/SynRFP.git
 cd SynRFP
 pip install -e ".[dev,parallel]"
 ```

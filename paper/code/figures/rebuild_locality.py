@@ -14,18 +14,20 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 from style import schwaller_style as style
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/locality"
 FIGURE = ROOT / "figures/si/locality/bounds.pdf"
-DELTA, POOLED = style.PRIMARY, "#a75a00"
+DELTA = "#4b5563"                 # D is grey throughout, as in Fig. 1
+DENSITY = LinearSegmentedColormap.from_list("density", ["white", "#374151"])
 
 
 def reaction_distribution(ax, successful):
     """Each reaction: local fraction in U against the lower bound for D."""
     hb = ax.hexbin(successful.union_fraction, successful.lower, gridsize=(34, 34), extent=(0, 1, 0, 1),
-                   bins="log", cmap=style.SEQUENTIAL, mincnt=1, linewidths=0)
+                   bins="log", cmap=DENSITY, mincnt=1, linewidths=0)
     ax.plot((0, 1), (0, 1), "--", color=style.MUTED, lw=.85)
     ax.set(xlim=(0, 1), ylim=(0, 1), xticks=(0, .25, .5, .75, 1), yticks=(0, .25, .5, .75, 1),
            xlabel=r"Local fraction ($U$)", ylabel=r"Lower bound ($D$)")
@@ -94,7 +96,7 @@ def main():
 
     style.apply_style(8)
     fig, (distribution, by_class) = plt.subplots(
-        1, 2, figsize=(176 / 25.4, 58 / 25.4), layout="constrained",
+        1, 2, figsize=(176 / 25.4, 52 / 25.4), layout="constrained",
     )
     reaction_distribution(distribution, successful)
     class_comparison(by_class, classes)

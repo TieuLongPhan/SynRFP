@@ -88,7 +88,7 @@ print("without HTE OS", s[summary.source != "hte_os_suzuki_lc_area"].mean().roun
 print("always D+U minus always D", gain.mean().round(2), interval.round(2))
 
 style.apply_style(7)
-PRIMARY, OTHER = style.PURPLE, "#9ca3af"
+PRIMARY, OTHER = style.DARK_BLUE, style.LIGHT_BLUE      # reagent placement, not a channel
 fig = plt.figure(figsize=(6.9, 1.78))
 grid = fig.add_gridspec(1, 2, width_ratios=[5, 3.2], wspace=.28)
 for ax, task, ylabel, title, letter in (
